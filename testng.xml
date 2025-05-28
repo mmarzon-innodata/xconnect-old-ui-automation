@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CrossBrowserSuite" parallel="tests" thread-count="2">
+    <!-- Accura Tests -->
+    <test name="Accura Test">
+        <classes>
+            <class name="org.innodata.TestRunWebDriverCucumber"/>
+        </classes>
+    </test>
+</suite>
+
