@@ -42,7 +42,7 @@ public class BaseStep {
         String phpSession = TestConfigManager.getPhpSessId();
 
         driver.manage().window().maximize();
-        driver.get(url);
+        driver.get(url + "/login");
         driver.manage().deleteAllCookies();
 
 //        driver.manage().addCookie(new Cookie.Builder("ci_session", ciSession).path("/").build());
