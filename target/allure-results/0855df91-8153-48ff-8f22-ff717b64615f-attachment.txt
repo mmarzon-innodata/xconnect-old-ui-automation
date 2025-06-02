@@ -1,0 +1,25 @@
+Mon Jun 02 16:48:57 SGT 2025 FINE: https://synergy-profile.innodata.com/GlobalSourcing/login - [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o
+Mon Jun 02 16:48:57 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:48:57 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:48:57 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:48:57 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:48:58 SGT 2025 SEVERE: https://synergy-profile.innodata.com/GlobalSourcing/login - Not signed in with the identity provider.
+Mon Jun 02 16:48:58 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:48:58 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:48:59 SGT 2025 FINE: https://synergy-profile.innodata.com/GlobalSourcing/login - [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:48:59 SGT 2025 SEVERE: https://synergy-profile.innodata.com/GlobalSourcing/login - Not signed in with the identity provider.
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:48:59 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:49:00 SGT 2025 FINE: https://synergy-profile.innodata.com/GlobalSourcing/login - [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o
+Mon Jun 02 16:49:00 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:49:00 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182526 123.9196879
+Mon Jun 02 16:49:00 SGT 2025 SEVERE: https://synergy-profile.innodata.com/GlobalSourcing/login - Not signed in with the identity provider.
+Mon Jun 02 16:49:00 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:49:00 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:49:01 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Mon Jun 02 16:49:01 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Baybay, Eastern Visayas, PH"
+Mon Jun 02 16:49:02 SGT 2025 SEVERE: https://accounts.google.com/gsi/client 73:88 "[GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token."
