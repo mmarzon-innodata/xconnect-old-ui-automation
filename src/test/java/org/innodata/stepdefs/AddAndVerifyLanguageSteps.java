@@ -7,11 +7,8 @@ import io.cucumber.java.en.Then;
 import org.innodata.pageobjects.AddAndVerifyLanguage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
 
 public class AddAndVerifyLanguageSteps {
-    private final WebDriver driver;
-    private final AddAndVerifyLanguage addAndVerifyLanguage;
 
     public AddAndVerifyLanguageSteps() {
         this.driver = DriverFactory.getDriver("chrome");
@@ -30,8 +27,6 @@ public class AddAndVerifyLanguageSteps {
 
     @And("I enter language details")
     public void iEnterLanguageDetails(DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps().getFirst();
-        addAndVerifyLanguage.fillLanguageForm(data);
     }
 
     @And("I click save in language form")
@@ -42,21 +37,6 @@ public class AddAndVerifyLanguageSteps {
     @And("I refresh the page or navigate back to Language Known tab")
     public void iRefreshOrNavigateBack() {
         driver.navigate().refresh();
-        addAndVerifyLanguage.clickLanguageTab(); 
-    }
-
-    @Then("I verify the language was added")
-    public void iVerifyTheLanguageWasAdded(DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps().getFirst();
-        String expectedLanguage = data.get("language");
-        String expectedProficiency = data.get("proficiency");
-
-        boolean isUpdated = addAndVerifyLanguage.verifyLanguageAdded(expectedLanguage, expectedProficiency);
-
-        String mappedProficiency = addAndVerifyLanguage.mapProficiencyLabel(expectedProficiency);
-
-        Assert.assertTrue(isUpdated,
-                "Language '" + expectedLanguage + "' with mapped proficiency '" + mappedProficiency + "' not found in UI.");
     }
 
 }

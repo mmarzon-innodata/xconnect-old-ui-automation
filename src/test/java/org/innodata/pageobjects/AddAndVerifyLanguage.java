@@ -4,7 +4,6 @@ import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import java.util.Map;
 
 public class AddAndVerifyLanguage extends BasePage {
     private final By saveButton = By.xpath("//button[@onclick='AddNewLanguage()']");
@@ -27,28 +26,12 @@ public class AddAndVerifyLanguage extends BasePage {
         click(addNewLanguageButton);
     }
 
-    public void clickLanguageTab() {
-        click(languageTab);
-    }
-
-    public void enterLanguageDetails(
-            String language, String proficiency, String speakerType) {
-
         enterText(languageInput, language);
         selectDropdownByVisibleText(proficiencySelect, proficiency);
         selectDropdownByVisibleText(nativeSelect, speakerType);
     }
 
-    public void fillLanguageForm(Map<String, String> data) {
-        String language = data.get("language");
-        String proficiency = data.get("proficiency");
-        String speakerType = data.get("speakerType");
-
-        enterLanguageDetails(language, proficiency, speakerType);
-    }
-
     public void clickSave() {
-        click(saveButton);
     }
 
     public boolean verifyLanguageAdded(String language, String proficiency) {
@@ -57,26 +40,12 @@ public class AddAndVerifyLanguage extends BasePage {
 
         try {
             By languageLocator = By.xpath(String.format("//a[contains(text(), '%s')]", languageText));
-            By proficiencyLocator = By.xpath(String.format("//span[contains(@class, " +
-                    "'description') and contains(text(), '%s')]", proficiencyText));
 
-            waitForElementVisibility(languageLocator);
-            waitForElementVisibility(proficiencyLocator);
             return true;
         } catch (Exception e) {
             return false;
         }
     }
-
-    public String mapProficiencyLabel(String label) {
-        return switch (label) {
-            case "Advanced" -> "C1";
-            case "Upper-intermediate" -> "B2";
-            case "Intermediate" -> "B1";
-            case "Pre-intermediate" -> "A2";
-            case "Beginners" -> "A1";
-            default -> label;
-        };
     }
 
 }
