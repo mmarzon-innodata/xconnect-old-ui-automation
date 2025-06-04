@@ -20,24 +20,21 @@ public class EditLanguagePage extends BasePage{
     public void navigateToLanguageKnownTab(){
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");
 
-        // Wait for the tab element to be visible/clickable
-        wait.until(ExpectedConditions.elementToBeClickable(languageKnownTab)).click();
+        click(languageKnownTab);
 
     }
     public void clickEditButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(editIcon)).click();
+        click(editIcon);
     }
 
     public void editLanguageKnown(String language, String proficiency) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(languageList)).clear();
-        driver.findElement(languageList).sendKeys(language);
+        enterText(languageList, language);
 
-        Select proficiencyDropdown = new Select(driver.findElement(By.id("Proficiency")));
-        proficiencyDropdown.selectByVisibleText(proficiency);
+        selectDropdownByVisibleText(proficiencySelect, proficiency);
     }
 
     public void clickSaveButton(){
-        wait.until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+        click(saveButton);
     }
 
 
@@ -48,10 +45,7 @@ public class EditLanguagePage extends BasePage{
 
         try {
             By languageLocator = By.xpath(String.format("//a[contains(text(), '%s')]", languageText));
-            By proficiencyLocator = By.xpath(String.format("//span[contains(@class, 'description') and contains(text(), '%s')]", proficiencyText));
-
-            wait.until(ExpectedConditions.visibilityOfElementLocated(languageLocator));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(proficiencyLocator));
+            selectDropdownByVisibleText(languageLocator, proficiencyText);
             return true;
         } catch (Exception e) {
             return false;
