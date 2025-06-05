@@ -13,3 +13,16 @@ Feature: Edit Language Known
     Examples:
       | language | proficiency |
       | Japanese    | Advanced  |
+
+  Scenario Outline: Language should be deletable from the list
+    Given I am in the Language Known Tab
+    Then I click the delete button
+    When I delete the language
+      | language |
+      | <language> |
+    Then The "<language>" should no longer appear in the list
+    And I should see a success message confirming deletion
+
+    Examples:
+    |language|
+    |Japanese|

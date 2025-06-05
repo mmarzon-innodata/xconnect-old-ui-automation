@@ -9,6 +9,9 @@ import org.innodata.pageobjects.EditLanguagePage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.testng.Assert;
+import org.openqa.selenium.NoSuchElementException;
+
 
 import java.util.Map;
 
@@ -61,5 +64,28 @@ public class EditLanguageSteps {
         }
 
     }
+    @Then("I click the delete button")
+    public void clickDeleteButton() {
+        editLanguagePage.clickFirstDeleteIcon();
+    }
+
+    @When("I delete the language")
+    public void deleteLanguage(io.cucumber.datatable.DataTable dataTable) {
+        editLanguagePage.confirmDelete();
+    }
+
+    @Then("The {string} should no longer appear in the list")
+    public void verifyLanguageIsDeleted(String language) {
+        boolean isPresent = editLanguagePage.isLanguagePresent(language);
+        Assert.assertFalse(isPresent, "Language '" + language + "' should have been deleted, but it still appears.");
+    }
+
+    @And("I should see a success message confirming deletion")
+    public void verifySuccessMessage() {
+        boolean isSuccess = editLanguagePage.isSuccessNotificationDisplayed();
+        Assert.assertTrue(isSuccess, "Success notification not displayed after deletion.");
+    }
+
+
 
 }
