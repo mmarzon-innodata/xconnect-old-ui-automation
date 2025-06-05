@@ -1,0 +1,22 @@
+Wed Jun 04 18:56:16 SGT 2025 SEVERE: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 0:0 Uncaught SyntaxError: Identifier 'resendBtn' has already been declared
+Wed Jun 04 18:56:16 SGT 2025 FINE: https://synergy-profile.innodata.com/GlobalSourcing/login - [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o
+Wed Jun 04 18:56:16 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 335:14 "IP Address:" "139.135.79.170"
+Wed Jun 04 18:56:16 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 338:14 "Location:" "Bais, Central Visayas, PH"
+Wed Jun 04 18:56:16 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/loginvalidate.js 342:12 "Precise Location:" 10.3182398 123.9197019
+Wed Jun 04 18:56:16 SGT 2025 SEVERE: https://synergy-profile.innodata.com/GlobalSourcing/login - Not signed in with the identity provider.
+Wed Jun 04 18:56:19 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/chat.js 1299:14 "Status updated to: online"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "Birthday"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "Gender"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "CivilStatus"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "Phone"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "Availability"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "Schedule"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "RatePref"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "BeneficiaryName"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "BeneficiaryAddress"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "AccountNo"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "BankName"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "BankAddress"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 "SwiftCode"
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 ""
+Wed Jun 04 18:56:21 SGT 2025 INFO: https://synergy-profile.innodata.com/GlobalSourcing/Asset/js/Profile.js 741:19 ""
