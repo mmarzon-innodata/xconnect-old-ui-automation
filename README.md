@@ -1,5 +1,58 @@
 # Test Automation Framework
 
+## 📑 Table of Contents
+
+1. [📋 Description](#-description)
+    - [🎯 Purpose](#-purpose)
+    - [🏢 Target Audience](#-target-audience)
+    - [🔧 Key Capabilities](#-key-capabilities)
+    - [🌟 Benefits](#-benefits)
+    - [🚀 Technology Stack](#-technology-stack)
+
+2. [🏗️ Framework Architecture](#️-framework-architecture)
+
+3. [📁 Project Structure](#-project-structure)
+
+4. [🚀 Getting Started](#-getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+    - [Running Tests](#running-tests)
+
+5. [🔧 Configuration](#-configuration)
+    - [Test Configuration](#test-configuration-testconfigproperties)
+    - [Allure Reporting](#allure-reporting-allureproperties)
+
+6. [📝 Writing Tests](#-writing-tests)
+    - [Feature Files](#feature-files)
+    - [Page Objects](#page-objects)
+    - [Step Definitions](#step-definitions)
+
+7. [🛠️ Key Features](#️-key-features)
+    - [Cross-Browser Testing](#cross-browser-testing)
+    - [Screenshot on Failure](#screenshot-on-failure)
+    - [Video Recording](#video-recording)
+    - [Wait Strategies](#wait-strategies)
+    - [Parallel Execution](#parallel-execution)
+
+8. [📊 Reporting](#-reporting)
+    - [Allure Reports](#allure-reports)
+    - [Cucumber Reports](#cucumber-reports)
+
+9. [🔍 Best Practices](#-best-practices)
+    - [Page Object Guidelines](#page-object-guidelines)
+    - [Test Organization](#test-organization)
+    - [Error Handling](#error-handling)
+
+10. [🚥 CI/CD Integration](#-cicd-integration)
+    - [Jenkins Pipeline Example](#jenkins-pipeline-example)
+    - [GitHub Actions Example](#github-actions-example)
+
+11. [🤝 Contributing](#-contributing)
+
+12. [📞 Support](#-support)
+
+---
+
 ## 📋 Description
 
 This is a **comprehensive, enterprise-grade test automation framework** designed for web application testing using **Behavior-Driven Development (BDD)** principles. Built with Java, Selenium WebDriver, and Cucumber, this framework provides a robust foundation for creating, executing, and maintaining automated tests at scale.
