@@ -3,9 +3,8 @@ package org.innodata.pageobjects;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.testng.Assert;
+import java.util.Map;
 
 public class AddAndVerifyLanguage extends BasePage {
     private final By saveButton = By.xpath("//button[@onclick='AddNewLanguage()']");
@@ -14,17 +13,6 @@ public class AddAndVerifyLanguage extends BasePage {
     private final By languageInput = By.id("sLanguage");
     private final By proficiencySelect = By.id("Proficiency");
     private final By nativeSelect = By.id("Native");
-
-    private String mapProficiencyLabel(String label) {
-        switch (label) {
-            case "Advanced": return "CEFR-level C1 (advanced)";
-            case "Upper-intermediate": return "CEFR-level B2 (upper-intermediate)";
-            case "Intermediate": return "CEFR-level B1 (intermediate)";
-            case "Pre-intermediate": return "CEFR-level A2 (pre-intermediate)";
-            case "Beginners": return "CEFR-level A1 (beginners)";
-            default: return label;
-        }
-    }
 
     public AddAndVerifyLanguage(WebDriver driver) {
         super(driver);
@@ -39,14 +27,26 @@ public class AddAndVerifyLanguage extends BasePage {
         click(addNewLanguageButton);
     }
 
+    public void clickLanguageTab() {
+        click(languageTab);
+    }
+
     public void enterLanguageDetails(String language, String proficiency, String speakerType) {
         enterText(languageInput, language);
         selectDropdownByVisibleText(proficiencySelect, proficiency);
         selectDropdownByVisibleText(nativeSelect, speakerType);
     }
 
+    public void fillLanguageForm(Map<String, String> data) {
+        String language = data.get("language");
+        String proficiency = data.get("proficiency");
+        String speakerType = data.get("speakerType");
+
+        enterLanguageDetails(language, proficiency, speakerType);
+    }
+
     public void clickSave() {
-        wait.until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+        click(saveButton);
     }
 
     public boolean verifyLanguageAdded(String language, String proficiency) {
@@ -64,8 +64,16 @@ public class AddAndVerifyLanguage extends BasePage {
             return false;
         }
     }
-    public void clickLanguageTab() {
-        wait.until(ExpectedConditions.elementToBeClickable(languageTab)).click();
+
+    public String mapProficiencyLabel(String label) {
+        return switch (label) {
+            case "Advanced" -> "C1";
+            case "Upper-intermediate" -> "B2";
+            case "Intermediate" -> "B1";
+            case "Pre-intermediate" -> "A2";
+            case "Beginners" -> "A1";
+            default -> label;
+        };
     }
 
 }

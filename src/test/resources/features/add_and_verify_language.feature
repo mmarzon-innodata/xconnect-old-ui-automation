@@ -11,7 +11,7 @@ Feature: Language Known Tab Feature
     Examples:
       | language | proficiency     | speakerType |
       | Filipino | Advanced        | Native      |
-      | English  | Advanced        | Non-Native  |
+      | English  | Upper-intermediate        | Non-Native  |
 
   Scenario Outline: Verify the added language details are correctly displayed
     Given I am on the Language Known tab
@@ -26,6 +26,6 @@ Feature: Language Known Tab Feature
 
     Examples:
       | language | proficiency | speakerType |
-      | Filipino | Advanced    | Native      |
-      | English  | Advanced    | Non-Native  |
+      | Filipino | Intermediate    | Native      |
+      | English  | Pre-intermediate    | Non-Native  |
 
