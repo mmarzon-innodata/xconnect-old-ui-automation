@@ -16,6 +16,8 @@ public class WorkExperiencePage extends BasePage{
    private final By editExperienceButton = By.xpath("//*[@id='dvExperience']/div/div[2]/div/h3/i[1]");
    private final By successNotification = By.xpath("//div[@class='toast-message' and contains(text(), " +
            "'The work experience has been saved successfully')]");
+    private final By deletionNotification = By.xpath("//div[@class='toast-message' and contains(text(), " +
+            "'The work experience has been deleted successfully')]");
    private final By errorToast = By.cssSelector("div.toast.toast-error");
 
     public WorkExperiencePage(WebDriver driver) { super(driver);}
@@ -40,7 +42,6 @@ public class WorkExperiencePage extends BasePage{
     public void clickingSaveButton(){ click(btnSaveExperience); }
 
     public void verifySuccessNotification() {
-
         try {
             WebElement errorMessage = waitForElementVisibility(errorToast);
 
@@ -53,7 +54,7 @@ public class WorkExperiencePage extends BasePage{
 
         boolean isSuccessMessageDisplayed = waitForElementVisibility(successNotification).isDisplayed();
         Assert.assertTrue(isSuccessMessageDisplayed,
-                "Success notification was not displayed after saving experience");
+                "Success notification was not displayed after saving work experience");
     }
 
     public void clickEditExperienceButton(){ click(editExperienceButton); }
@@ -96,6 +97,22 @@ public class WorkExperiencePage extends BasePage{
         By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteExperience']/div/div/div[3]/button[2]");
         waitForElementVisibility(confirmDeleteButton);
         click(confirmDeleteButton);
+    }
+
+    public void verifyDeletionSuccessNotification() {
+        try {
+            WebElement errorMessage = waitForElementVisibility(errorToast);
+
+            if(errorMessage.isDisplayed()) {
+                Assert.fail("Error Message: " + errorMessage.getText());
+            }
+        } catch (Exception e) {
+            System.out.println("No error message was found when saving work experience. Proceed.");
+        }
+
+        boolean isSuccessMessageDisplayed = waitForElementVisibility(deletionNotification).isDisplayed();
+        Assert.assertTrue(isSuccessMessageDisplayed,
+                "Success notification was not displayed after deleting work experience");
     }
 
     public boolean isWorkExperiencePresent(String jobTitle) {
