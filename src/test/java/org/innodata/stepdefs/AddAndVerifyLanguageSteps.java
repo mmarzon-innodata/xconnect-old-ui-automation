@@ -7,10 +7,11 @@ import io.cucumber.java.en.Then;
 import org.innodata.pageobjects.AddAndVerifyLanguage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 
 public class AddAndVerifyLanguageSteps {
-    private WebDriver driver;
-    private AddAndVerifyLanguage addAndVerifyLanguage;
+    private final WebDriver driver;
+    private final AddAndVerifyLanguage addAndVerifyLanguage;
 
     public AddAndVerifyLanguageSteps() {
         this.driver = DriverFactory.getDriver("chrome");
@@ -29,12 +30,8 @@ public class AddAndVerifyLanguageSteps {
 
     @And("I enter language details")
     public void iEnterLanguageDetails(DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps().get(0);
-        String language = data.get("language");
-        String proficiency = data.get("proficiency");
-        String speakerType = data.get("speakerType");
-
-        addAndVerifyLanguage.enterLanguageDetails(language, proficiency, speakerType);
+        Map<String, String> data = dataTable.asMaps().getFirst();
+        addAndVerifyLanguage.fillLanguageForm(data);
     }
 
     @And("I click save in language form")
@@ -42,25 +39,24 @@ public class AddAndVerifyLanguageSteps {
         addAndVerifyLanguage.clickSave();
     }
 
-    @Then("I verify the language was added")
-    public void iVerifyTheLanguageWasAdded(DataTable dataTable) {
-
-        Map<String, String> data = dataTable.asMaps().get(0);
-        String language = data.get("language");
-        String proficiency = data.get("proficiency");
-        String speakerType = data.get("speakerType");
-
-        boolean isUpdated = addAndVerifyLanguage.verifyLanguageAdded(language, proficiency);
-        if (!isUpdated) {
-            throw new AssertionError("Language '" + language + "' with proficiency '" + proficiency + "' not found in UI.");
-        }
-
-    }
-
     @And("I refresh the page or navigate back to Language Known tab")
     public void iRefreshOrNavigateBack() {
         driver.navigate().refresh();
-        addAndVerifyLanguage.clickLanguageTab(); // added this method below
+        addAndVerifyLanguage.clickLanguageTab(); 
+    }
+
+    @Then("I verify the language was added")
+    public void iVerifyTheLanguageWasAdded(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps().getFirst();
+        String expectedLanguage = data.get("language");
+        String expectedProficiency = data.get("proficiency");
+
+        boolean isUpdated = addAndVerifyLanguage.verifyLanguageAdded(expectedLanguage, expectedProficiency);
+
+        String mappedProficiency = addAndVerifyLanguage.mapProficiencyLabel(expectedProficiency);
+
+        Assert.assertTrue(isUpdated,
+                "Language '" + expectedLanguage + "' with mapped proficiency '" + mappedProficiency + "' not found in UI.");
     }
 
 }
