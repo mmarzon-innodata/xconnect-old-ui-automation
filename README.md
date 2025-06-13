@@ -1,5 +1,3 @@
-git rebase --skip# Test Automation Framework
-
 ## 📑 Table of Contents
 
 1. [📋 Description](#-description)
