@@ -1,10 +1,7 @@
 package org.innodata.pageobjects;
 
 import org.innodata.utils.TestConfigManager;
-import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.*;
 import org.testng.Assert;
 
 public class WorkExperiencePage extends BasePage{
@@ -17,6 +14,9 @@ public class WorkExperiencePage extends BasePage{
    private final By workExperienceTab = By.id("WorkExperience-Tab");
    private final By btnSaveExperience = By.xpath("//*[@id='mdl-Experience']/div/div/div[3]/button[2]");
    private final By editExperienceButton = By.xpath("//*[@id='dvExperience']/div/div[2]/div/h3/i[1]");
+   private final By successNotification = By.xpath("//div[@class='toast-message' and contains(text(), " +
+           "'The work experience has been saved successfully')]");
+   private final By errorToast = By.cssSelector("div.toast.toast-error");
 
     public WorkExperiencePage(WebDriver driver) { super(driver);}
 
@@ -27,7 +27,8 @@ public class WorkExperiencePage extends BasePage{
 
     public void clickAddNewExperienceButton(){ click(btnAddNewExperience); }
 
-    public void inputWorkExperience(String jobTitle, String companyName, String dateJoined, String dateLeft, String jobDescription){
+    public void inputWorkExperience(
+            String jobTitle, String companyName, String dateJoined, String dateLeft, String jobDescription){
         enterText(titleFields, jobTitle);
         enterText(companyNameFields, companyName);
         selectDropdownByVisibleText(dateJoinSelect, dateJoined);
@@ -39,7 +40,20 @@ public class WorkExperiencePage extends BasePage{
     public void clickingSaveButton(){ click(btnSaveExperience); }
 
     public void verifySuccessNotification() {
-        Assert.assertTrue(successNotification(), "Success notification was not displayed after saving experience");
+
+        try {
+            WebElement errorMessage = waitForElementVisibility(errorToast);
+
+            if(errorMessage.isDisplayed()) {
+                Assert.fail("Error Message: " + errorMessage.getText());
+            }
+        } catch (Exception e) {
+            System.out.println("No error message was found when saving work experience. Proceed.");
+        }
+
+        boolean isSuccessMessageDisplayed = waitForElementVisibility(successNotification).isDisplayed();
+        Assert.assertTrue(isSuccessMessageDisplayed,
+                "Success notification was not displayed after saving experience");
     }
 
     public void clickEditExperienceButton(){ click(editExperienceButton); }
@@ -48,23 +62,35 @@ public class WorkExperiencePage extends BasePage{
 
     public void isWorkExperienceUpdated(String expectedCompanyName) {
         try {
-            By companyLocator = By.xpath("//div[@id='dvExperience']//div[@class='time-label']/span[contains(normalize-space(.), '" + expectedCompanyName + "')]");
+            By companyLocator = By.xpath("//div[@id='dvExperience']" +
+                    "//div[@class='time-label']/span[contains(normalize-space(.), '"
+                    + expectedCompanyName + "')]");
+
             waitForElementVisibility(companyLocator);
             String actualCompanyName = driver.findElement(companyLocator).getText().trim();
             System.out.println("Found company name: '" + actualCompanyName + "'");
 
 
-            Assert.assertEquals(actualCompanyName, expectedCompanyName, "Company name did not update correctly.");
+            Assert.assertEquals(actualCompanyName, expectedCompanyName,
+                    "Company name did not update correctly.");
         } catch (Exception e) {
-            e.printStackTrace();
             Assert.fail("Updated work experience details were not found on the page. Exception: " + e.getMessage());
         }
     }
+
     public void clickDeleteWorkExperienceIcon(String jobTitle) {
-        By deleteIconLocator = By.xpath("//h3[contains(@class, 'timeline-header') and contains(., '" + jobTitle + "')]//i[contains(@class, 'bi-archive')]");
-        waitForElementVisibility(deleteIconLocator);
-        click(deleteIconLocator);
+        By deleteIconLocator = By.xpath(String.format(
+                "//div[@class='timeline-item'][.//h3[contains(normalize-space(), '%s')]]" +
+                        "//i[contains(@class, 'bi-archive')]", jobTitle));
+
+        try {
+            WebElement element = waitForElementVisibility(deleteIconLocator);
+            element.click();
+        } catch (Exception e) {
+            Assert.fail("Delete icon is not present with it's job title: " + jobTitle);
+        }
     }
+
 
     public void confirmDelete() {
         By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteExperience']/div/div/div[3]/button[2]");
@@ -73,16 +99,21 @@ public class WorkExperiencePage extends BasePage{
     }
 
     public boolean isWorkExperiencePresent(String jobTitle) {
-        By jobTitleLocator = By.xpath("//h3[@class='timeline-header' and contains(normalize-space(), '" + jobTitle + "')]");
+        By jobTitleLocator = By.xpath("//h3[@class='timeline-header' " +
+                "and contains(normalize-space(), '" + jobTitle + "')]");
+
         try {
-            wait.until(ExpectedConditions.invisibilityOfElementLocated(jobTitleLocator));
+            WebElement element = waitForElementVisibility(jobTitleLocator);
+            return element.isDisplayed();
+
+        } catch (Exception e) {
+            Assert.fail("Error verifying the added work experience for job title: " + jobTitle);
             return false;
-        } catch (TimeoutException e) {
-            return true;
         }
     }
+
     public boolean errorNotification() {
-        By errorToast = By.cssSelector(".toast-error");
+
         try {
             waitForElementVisibility(errorToast);
             return true;
@@ -90,7 +121,5 @@ public class WorkExperiencePage extends BasePage{
             return false;
         }
     }
-
-
 
 }
