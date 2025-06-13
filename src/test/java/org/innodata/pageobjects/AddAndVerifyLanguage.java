@@ -31,7 +31,9 @@ public class AddAndVerifyLanguage extends BasePage {
         click(languageTab);
     }
 
-    public void enterLanguageDetails(String language, String proficiency, String speakerType) {
+    public void enterLanguageDetails(
+            String language, String proficiency, String speakerType) {
+
         enterText(languageInput, language);
         selectDropdownByVisibleText(proficiencySelect, proficiency);
         selectDropdownByVisibleText(nativeSelect, speakerType);
@@ -55,10 +57,11 @@ public class AddAndVerifyLanguage extends BasePage {
 
         try {
             By languageLocator = By.xpath(String.format("//a[contains(text(), '%s')]", languageText));
-            By proficiencyLocator = By.xpath(String.format("//span[contains(@class, 'description') and contains(text(), '%s')]", proficiencyText));
+            By proficiencyLocator = By.xpath(String.format("//span[contains(@class, " +
+                    "'description') and contains(text(), '%s')]", proficiencyText));
 
-            wait.until(ExpectedConditions.visibilityOfElementLocated(languageLocator));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(proficiencyLocator));
+            waitForElementVisibility(languageLocator);
+            waitForElementVisibility(proficiencyLocator);
             return true;
         } catch (Exception e) {
             return false;
