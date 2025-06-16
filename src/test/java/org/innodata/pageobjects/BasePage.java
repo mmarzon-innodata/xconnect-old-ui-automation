@@ -463,4 +463,15 @@ public class BasePage {
         }
     }
 
+    protected boolean successNotification() {
+        By successToast = By.cssSelector(".toast-success");
+        try {
+            waitForElementVisibility(successToast);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
 }
