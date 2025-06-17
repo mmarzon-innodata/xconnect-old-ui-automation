@@ -1,0 +1,33 @@
+Feature: Work Preferences Tab Feature
+
+  Scenario Outline: Fill and Verify Work Preferences Tab
+    Given I am in the work preferences tab
+
+    Then I fill-in the availability details
+      | hoursPerDay   | schedule     |
+      | <hoursPerDay> | <schedule>   |
+
+    And I fill-in the rate details
+      | rate   | ratePref  |
+      | <rate> | <ratePref>|
+
+    And I select job interests
+      | jobInterests        |
+      | <jobInterests>      |
+      | <jobInterests2>      |
+
+    And I verify the availability details
+      | hoursPerDay   | schedule     |
+      | <hoursPerDay> | <schedule>   |
+
+    And I verify the rate details
+      | rate   | ratePref  |
+      | <rate> | <ratePref>|
+
+    And I verify the selected job interests
+      | <jobInterests> |
+      | <jobInterests2> |
+
+    Examples:
+      | hoursPerDay | schedule     | rate  | ratePref | jobInterests        | jobInterests2 |
+      | 8           | Night Shift  | 100.0 | per Hour | Accounting  | Agriculture   |
