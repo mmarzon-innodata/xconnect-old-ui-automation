@@ -57,11 +57,9 @@ public class BankAccountInfoPage extends BasePage {
             Assert.assertEquals(actualAccountNumber, expectedAccountNumber, "Account number did not update correctly.");
             Assert.assertEquals(actualBankName, expectedBankName, "Bank name did not update correctly.");
         } catch (Exception e) {
-            e.printStackTrace();
             Assert.fail("Updated bank account details were not found on the page. Exception: " + e.getMessage());
         }
     }
-
 
 
 }

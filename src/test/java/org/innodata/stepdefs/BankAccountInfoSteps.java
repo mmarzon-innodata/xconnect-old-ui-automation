@@ -12,12 +12,10 @@ import org.openqa.selenium.WebDriver;
 import java.util.Map;
 
 public class BankAccountInfoSteps {
-    private WebDriver driver;
-    private BankAccountInfoPage bankAccountInfoPage;
+    private final BankAccountInfoPage bankAccountInfoPage;
 
     public BankAccountInfoSteps() {
         WebDriver driver = DriverFactory.getDriver("chrome");
-        this.driver = driver;
         bankAccountInfoPage = new BankAccountInfoPage(driver);
     }
 
@@ -26,7 +24,7 @@ public class BankAccountInfoSteps {
 
     @Then("I enter all the fields")
     public void enterAccountInfoFields(DataTable dataTable){
-        Map<String, String> bankAccountInfo = dataTable.asMaps().get(0);
+        Map<String, String> bankAccountInfo = dataTable.asMaps().getFirst();
 
         String beneficiaryName = bankAccountInfo.get("beneficiaryName");
         String beneficiaryAddress = bankAccountInfo.get("beneficiaryAddress");
@@ -46,7 +44,7 @@ public class BankAccountInfoSteps {
 
     @Then("I modify the bank details")
     public void modifyBankDetails(DataTable dataTable){
-        Map<String, String> data = dataTable.asMaps().get(0);
+        Map<String, String> data = dataTable.asMaps().getFirst();
         String accountNumber = data.get("accountNumber");
         String bankName = data.get("bankName");
         bankAccountInfoPage.updateBankAccountDetails(accountNumber, bankName);
@@ -55,7 +53,7 @@ public class BankAccountInfoSteps {
 
     @And("I should see the updated bank account details")
     public void verifyUpdatedBankDetails(DataTable dataTable){
-        Map<String, String> updatedDetails = dataTable.asMaps().get(0);
+        Map<String, String> updatedDetails = dataTable.asMaps().getFirst();
         String accountNumber = updatedDetails.get("accountNumber").trim();
         String bankName = updatedDetails.get("bankName").trim();
         bankAccountInfoPage.isBankAccountUpdated(accountNumber, bankName);
