@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class EducationInfoSteps {
     private WebDriver driver;
-    private EducationInfoPage educationInfoTab;
+    private final EducationInfoPage educationInfoTab;
     private String resolveEmpty(String value) {
         return "[empty]".equalsIgnoreCase(value.trim()) ? "" : value;
     }
@@ -35,7 +35,7 @@ public class EducationInfoSteps {
 
     @When("I input all the fields")
     public void inputEducationFields(DataTable dataTable){
-        Map<String, String> educationHistory = dataTable.asMaps().get(0);
+        Map<String, String> educationHistory = dataTable.asMaps().getFirst();
         String school = educationHistory.get("school");
         String address = educationHistory.get("address");
         String course = educationHistory.get("course");
@@ -59,7 +59,7 @@ public class EducationInfoSteps {
 
     @When("I modify the education history details")
     public void modifyEducationHistory(DataTable dataTable){
-        Map<String, String> educHistory = dataTable.asMaps().get(0);
+        Map<String, String> educHistory = dataTable.asMaps().getFirst();
         String editCourse = educHistory.get("course");
         String editHighestLevel = educHistory.get("highestLevel");
         educationInfoTab.updateEducationHistory(editCourse, editHighestLevel);
@@ -67,7 +67,7 @@ public class EducationInfoSteps {
 
     @Then("I should see the updated education history")
     public void verifyUpdatedEducationHistory(DataTable dataTable){
-        Map<String, String> educHistory = dataTable.asMaps().get(0);
+        Map<String, String> educHistory = dataTable.asMaps().getFirst();
         String updatedCourse = educHistory.get("course").trim();
         String updatedHighestLevel = educHistory.get("highestLevel").trim();
         educationInfoTab.isEducationHistoryUpdated(updatedCourse, updatedHighestLevel);
@@ -75,7 +75,7 @@ public class EducationInfoSteps {
 
     @When("I click the delete education details")
     public void deleteEducationDetails(DataTable dataTable){
-        Map<String, String> data = dataTable.asMaps().get(0);
+        Map<String, String> data = dataTable.asMaps().getFirst();
         String deletedCourse = data.get("course");
         educationInfoTab.clickDeleteEducIcon(deletedCourse);
         educationInfoTab.confirmDeleteEducation();
@@ -90,7 +90,7 @@ public class EducationInfoSteps {
 
     @When("I fill-in missing education details")
     public void fillInMissingEducationDetails(DataTable dataTable){
-        Map<String, String> data = dataTable.asMaps().get(0);
+        Map<String, String> data = dataTable.asMaps().getFirst();
 
         String school = resolveEmpty(data.get("school"));
         String address = resolveEmpty(data.get("address"));

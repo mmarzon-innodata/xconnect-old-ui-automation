@@ -19,13 +19,14 @@ Feature: Education Tab Feature
       |course|highestLevel|
       |<course>|<highestLevel>|
       And I click on save button
+      Then I should see a success message for my added education
       Then I should see the updated education history
       |course|highestLevel|
       |<course>|<highestLevel>|
 
       Examples:
       |course|highestLevel|
-      |Computer Science  |Masteral|
+      |Computer Science|Masteral|
 
     Scenario Outline: Verify that the user can delete education history
       Given I am in the Education Tab Feature
