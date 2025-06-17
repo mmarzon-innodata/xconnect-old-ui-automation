@@ -424,7 +424,6 @@ public class BasePage {
         }
     }
 
-
     protected void verifyFilesExist(List<String> relativePathsInTarget) {
         Assert.assertNotNull(relativePathsInTarget, "The file path list cannot be null");
         Assert.assertFalse(relativePathsInTarget.isEmpty(), "The file path list cannot be empty");
@@ -449,20 +448,6 @@ public class BasePage {
             throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
-//
-//    protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
-//        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
-//        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
-//
-//        try {
-//            WebElement dropdownElement = driver.findElement(dropdownLocator);
-//            Select select = new Select(dropdownElement);
-//            select.selectByVisibleText(visibleText);
-//        } catch (Exception e) {
-//            throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
-//        }
-//    }
-//
 
     protected void selectNativeDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
