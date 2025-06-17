@@ -436,19 +436,33 @@ public class BasePage {
     }
 
 
+//    protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
+//        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
+//        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
+//
+//        try {
+//            click(dropdownLocator);
+//            String optionNameXpath = String.format("//option[text()='%s']", visibleText);
+//            click(By.xpath(optionNameXpath));
+//
+//        } catch (Exception e) {
+//            throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
+//        }
+//    }
+
     protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
         Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
 
         try {
-            click(dropdownLocator);
-            String optionNameXpath = String.format("//option[text()='%s']", visibleText);
-            click(By.xpath(optionNameXpath));
-
+            WebElement dropdownElement = driver.findElement(dropdownLocator);
+            Select select = new Select(dropdownElement);
+            select.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
+
 
     protected void selectNativeDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
@@ -462,5 +476,26 @@ public class BasePage {
             throw new RuntimeException("Failed to select '" + visibleText + "' from native <select> dropdown: " + dropdownLocator, e);
         }
     }
+
+    protected boolean successNotification() {
+        By successToast = By.cssSelector(".toast-success");
+        try {
+            waitForElementVisibility(successToast);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+// waits until a specific element is no longer visible
+    protected void waitForElementInvisibility(By locator) {
+        handleWait(
+                () -> wait.until(ExpectedConditions.invisibilityOfElementLocated(locator)),
+                "Element still visible: " + locator
+        );
+    }
+
+
+
+
 
 }
