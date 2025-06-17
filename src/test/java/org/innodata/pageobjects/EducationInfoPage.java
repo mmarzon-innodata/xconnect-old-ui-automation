@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
+import java.util.List;
 
 public class EducationInfoPage extends BasePage {
     private final By schoolNameInput = By.id("School");
@@ -72,7 +73,28 @@ public class EducationInfoPage extends BasePage {
     }
 
     public void iClickEditEducationButton() {
-        click(editEducationButton);
+        int maxRetries = 3;
+        boolean clicked = false;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                boolean isEditButtonPresent = waitForElementVisibility(editEducationButton).isDisplayed();
+
+                if (isEditButtonPresent) {
+                    click(editEducationButton);
+                    clicked = true;
+                    break;
+                } else {
+                    click(educationTab);
+                }
+            } catch (Exception e) {
+                click(educationTab);
+            }
+        }
+
+        if (!clicked) {
+            Assert.fail("Failed to click the Edit Education button after 3 attempts.");
+        }
     }
 
     public void updateEducationHistory(String course, String highestLevel) {
@@ -85,25 +107,36 @@ public class EducationInfoPage extends BasePage {
             String actualHighestLevel = waitForElementVisibility(highestLevelLocator).getText().trim();
             String actualCourse = waitForElementVisibility(courseLocator).getText().trim();
 
-            System.out.println("Expected Highest Level: " + expectedHighestLevel + ", Found: " + actualHighestLevel);
-            System.out.println("Expected Course: " + expectedCourse + ", Found: " + actualCourse);
-
             Assert.assertEquals(actualHighestLevel, expectedHighestLevel, "Highest level did not update correctly.");
             Assert.assertEquals(actualCourse, expectedCourse, "Course did not update correctly.");
         } catch (Exception e) {
-            e.printStackTrace();
             Assert.fail("Updated education history details were not found on the page. Exception: " + e.getMessage());
         }
 
     }
 
     public void clickDeleteEducIcon(String course) {
-        By deleteIconLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3[contains(text(), '" + course + "')]/i[2]");
-        try {
-            WebElement element = waitForElementVisibility(deleteIconLocator);
-            element.click();
-        } catch (Exception e) {
-            Assert.fail("Delete icon is not visible for course: " + course + ". Exception: " + e.getMessage());
+        int maxRetries = 3;
+        boolean clicked = false;
+
+        By deleteIconLocator = By.xpath(
+                "//*[@id='dvEducation']/div/div[2]/div/h3[contains(text(), '" + course + "')]/i[2]");
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                WebElement element = waitForElementVisibility(deleteIconLocator);
+                element.click();
+                clicked = true;
+                break;
+            } catch (Exception e) {
+                System.out.println("Attempt " + attempt + ": Failed to click delete icon for course '" + course + "'. Retrying...");
+                // Optional: Navigate back to education tab or refresh DOM if needed
+                click(educationTab);
+            }
+        }
+
+        if (!clicked) {
+            Assert.fail("Failed to click the delete icon for course '" + course + "' after 3 attempts.");
         }
     }
 
