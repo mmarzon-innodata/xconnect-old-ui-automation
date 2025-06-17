@@ -23,7 +23,10 @@ public class BankAccountInfoPage extends BasePage {
         click(bankAccountTab);
     }
 
-    public void inputBankAccountInfo(String beneficiaryName, String beneficiaryAddress, String accountNumber, String bankName, String bankAddress, String swiftCode){
+    public void inputBankAccountInfo(
+            String beneficiaryName, String beneficiaryAddress, String accountNumber,
+            String bankName, String bankAddress, String swiftCode) {
+
         enterText(beneficiaryNameInput, beneficiaryName);
         enterText(beneficiaryAddressInput, beneficiaryAddress);
         enterText(accountNoInput, accountNumber);
@@ -45,20 +48,21 @@ public class BankAccountInfoPage extends BasePage {
 
     public void isBankAccountUpdated(String expectedAccountNumber, String expectedBankName) {
         try {
-            waitForElementVisibility(accountNoInput);
-            waitForElementVisibility(bankNameInput);
-
-            String actualAccountNumber = driver.findElement(accountNoInput).getAttribute("value").trim();
-            String actualBankName = driver.findElement(bankNameInput).getAttribute("value").trim();
+            String actualAccountNumber = waitForElementVisibility(accountNoInput)
+                    .getAttribute("value").trim();
+            String actualBankName = waitForElementVisibility(bankNameInput)
+                    .getAttribute("value").trim();
 
             System.out.println("Found account number: '" + actualAccountNumber + "'");
             System.out.println("Found bank name: '" + actualBankName + "'");
 
-            Assert.assertEquals(actualAccountNumber, expectedAccountNumber, "Account number did not update correctly.");
-            Assert.assertEquals(actualBankName, expectedBankName, "Bank name did not update correctly.");
+            Assert.assertEquals(actualAccountNumber, expectedAccountNumber,
+                    "Account number did not update correctly.");
+            Assert.assertEquals(actualBankName, expectedBankName,
+                    "Bank name did not update correctly.");
         } catch (Exception e) {
-            e.printStackTrace();
-            Assert.fail("Updated bank account details were not found on the page. Exception: " + e.getMessage());
+            Assert.fail("Updated bank account details were not found on the page. " +
+                    "Exception: " + e.getMessage());
         }
     }
 

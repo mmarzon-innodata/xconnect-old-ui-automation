@@ -486,6 +486,7 @@ public class BasePage {
             return false;
         }
     }
+
 // waits until a specific element is no longer visible
     protected void waitForElementInvisibility(By locator) {
         handleWait(
@@ -493,9 +494,5 @@ public class BasePage {
                 "Element still visible: " + locator
         );
     }
-
-
-
-
 
 }
