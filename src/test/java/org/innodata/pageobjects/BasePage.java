@@ -436,33 +436,33 @@ public class BasePage {
     }
 
 
-//    protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
-//        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
-//        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
-//
-//        try {
-//            click(dropdownLocator);
-//            String optionNameXpath = String.format("//option[text()='%s']", visibleText);
-//            click(By.xpath(optionNameXpath));
-//
-//        } catch (Exception e) {
-//            throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
-//        }
-//    }
-
     protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
         Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
 
         try {
-            WebElement dropdownElement = driver.findElement(dropdownLocator);
-            Select select = new Select(dropdownElement);
-            select.selectByVisibleText(visibleText);
+            click(dropdownLocator);
+            String optionNameXpath = String.format("//option[text()='%s']", visibleText);
+            click(By.xpath(optionNameXpath));
+
         } catch (Exception e) {
             throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
-
+//
+//    protected void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
+//        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
+//        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
+//
+//        try {
+//            WebElement dropdownElement = driver.findElement(dropdownLocator);
+//            Select select = new Select(dropdownElement);
+//            select.selectByVisibleText(visibleText);
+//        } catch (Exception e) {
+//            throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
+//        }
+//    }
+//
 
     protected void selectNativeDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
