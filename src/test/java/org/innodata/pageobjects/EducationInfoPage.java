@@ -4,10 +4,14 @@ import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-public class EducationInfoPage extends BasePage{
+import java.time.Duration;
+
+public class EducationInfoPage extends BasePage {
     private final By schoolNameInput = By.id("School");
     private final By schoolAddressInput = By.id("SchoolAddress");
     private final By courseInput = By.id("Course");
@@ -20,19 +24,28 @@ public class EducationInfoPage extends BasePage{
     private final By educationTab = By.id("Education-Tab");
     private final By addNewEducationButton = By.xpath("//*[@id=\"Education\"]/button[1]");
     private final By editEducationButton = By.xpath("//*[@id=\"dvEducation\"]/div/div[2]/div/h3/i[1]");
+    private final By errorToast = By.cssSelector(".toast-error");
+    private final By successNotification = By.cssSelector("div.toast.toast-success > div.toast-message");
+    private final By highestLevelLocator = By.xpath("//*[@id=\"dvEducation\"]/div/div[1]/span");
+    private final By courseLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3");
+    private final By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteEducation']/div/div/div[3]/button[2]");
 
 
+    public EducationInfoPage(WebDriver driver) {
+        super(driver);
+    }
 
-    public EducationInfoPage(WebDriver driver) { super(driver);}
-
-    public void navigateToEducationTab(){
+    public void navigateToEducationTab() {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");
         click(educationTab);
     }
-    public void iClickOnAddNewEducationButton(){ click(addNewEducationButton); }
+
+    public void iClickOnAddNewEducationButton() {
+        click(addNewEducationButton);
+    }
 
     public void iInputEducationFields(String school, String address, String course, String major, String field,
-                                      String highestLevel,String gpa, String yearGraduated){
+                                      String highestLevel, String gpa, String yearGraduated) {
         enterText(schoolNameInput, school);
         enterText(schoolAddressInput, address);
         enterText(courseInput, course);
@@ -42,29 +55,35 @@ public class EducationInfoPage extends BasePage{
         enterText(gpaInput, gpa);
         selectDropdownByVisibleText(selectYearGrad, yearGraduated);
     }
-    public void iClickOnTheSaveEducationButton(){ click(saveEducButton); }
 
-    public void verifySuccessNotif() {
-        Assert.assertTrue(successNotification(), "Success notification was not displayed");
+    public void iClickOnTheSaveEducationButton() {
+        click(saveEducButton);
     }
 
-    public void iClickEditEducationButton(){ click(editEducationButton); }
+    public void verifySuccessNotif() {
+        try {
+            Thread.sleep(1000);
+            WebElement toast = waitForElementVisibility(successNotification);
+            System.out.println("Toast Message: " + toast.getText());
+            Assert.assertTrue(toast.isDisplayed(), "Success notification was not displayed");
+        } catch (Exception e) {
+            Assert.fail("Success message did not appear. Exception: " + e.getMessage());
+        }
+    }
 
-    public void updateEducationHistory(String course, String highestLevel){
+    public void iClickEditEducationButton() {
+        click(editEducationButton);
+    }
+
+    public void updateEducationHistory(String course, String highestLevel) {
         enterText(courseInput, course);
         selectDropdownByVisibleText(selectHighestLevel, highestLevel);
     }
 
-    public void isEducationHistoryUpdated(String expectedCourse, String expectedHighestLevel){
-        try{
-            By highestLevelLocator = By.xpath("//*[@id=\"dvEducation\"]/div/div[1]/span");
-            By courseLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3");
-
-            waitForElementVisibility(highestLevelLocator);
-            waitForElementVisibility(courseLocator);
-
-            String actualHighestLevel = driver.findElement(highestLevelLocator).getText().trim();
-            String actualCourse = driver.findElement(courseLocator).getText().trim();
+    public void isEducationHistoryUpdated(String expectedCourse, String expectedHighestLevel) {
+        try {
+            String actualHighestLevel = waitForElementVisibility(highestLevelLocator).getText().trim();
+            String actualCourse = waitForElementVisibility(courseLocator).getText().trim();
 
             System.out.println("Expected Highest Level: " + expectedHighestLevel + ", Found: " + actualHighestLevel);
             System.out.println("Expected Course: " + expectedCourse + ", Found: " + actualCourse);
@@ -76,32 +95,37 @@ public class EducationInfoPage extends BasePage{
             Assert.fail("Updated education history details were not found on the page. Exception: " + e.getMessage());
         }
 
-        }
+    }
 
-
-    public void clickDeleteEducIcon(String course){
-            By deleteIconLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3[contains(text(), '" + course + "')]/i[2]");
-            waitForElementVisibility(deleteIconLocator);
-            click(deleteIconLocator);
+    public void clickDeleteEducIcon(String course) {
+        By deleteIconLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3[contains(text(), '" + course + "')]/i[2]");
+        try {
+            WebElement element = waitForElementVisibility(deleteIconLocator);
+            element.click();
+        } catch (Exception e) {
+            Assert.fail("Delete icon is not visible for course: " + course + ". Exception: " + e.getMessage());
         }
+    }
 
     public void confirmDeleteEducation() {
-        By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteEducation']/div/div/div[3]/button[2]");
         waitForElementVisibility(confirmDeleteButton);
         click(confirmDeleteButton);
     }
 
-    public boolean isEducationCoursePresent(String course) {
+    public void isEducationCourseDeleted(String course) {
         By courseLocator = By.xpath("//*[@id='dvEducation']//h3[contains(normalize-space(), '" + course + "')]");
         try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
             wait.until(ExpectedConditions.invisibilityOfElementLocated(courseLocator));
-            return false; // course is NOT present = deleted
+            // If wait passes, course is deleted
         } catch (TimeoutException e) {
-            return true; // still visible
+            Assert.fail("The course '" + course + "' is still visible after deletion attempt.");
+        } catch (Exception e) {
+            Assert.fail("Unexpected error while verifying course deletion: " + e.getMessage());
         }
     }
+
     public void errorMessageNotification() {
-        By errorToast = By.cssSelector(".toast-error");
         try {
             waitForElementVisibility(errorToast);
             Assert.assertTrue(true, "Error toast is visible.");

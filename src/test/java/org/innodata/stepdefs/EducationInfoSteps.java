@@ -83,10 +83,7 @@ public class EducationInfoSteps {
     }
 
     @Then("The {string} should no longer display in the list")
-    public void verifyDeletedEducationDetails(String course){
-        boolean isPresent = educationInfoTab.isEducationCoursePresent(course);
-        Assert.assertFalse(isPresent, "The course '" + course + "' was still found on the page after deletion.");
-    }
+    public void verifyDeletedEducationDetails(String course) { educationInfoTab.isEducationCourseDeleted(course); }
 
     @And("I should see a success message for deletion of education details")
     public void isSuccessNotifDisplayed(){ educationInfoTab.verifySuccessNotif(); }
