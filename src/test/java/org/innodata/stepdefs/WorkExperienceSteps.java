@@ -81,6 +81,7 @@ public class WorkExperienceSteps {
         String jobTitle = data.get("jobTitle");
         workExperiencePage.clickDeleteWorkExperienceIcon(jobTitle);
         workExperiencePage.confirmDelete();
+        workExperiencePage.verifyDeletionSuccessNotification();
     }
 
     @Then("The {string} should no longer display")
@@ -105,7 +106,6 @@ public class WorkExperienceSteps {
     public void errorMessageDisplay() {
         Assert.assertTrue(workExperiencePage.errorNotification(), "Error notification was not displayed");
     }
-
 
 }
 
