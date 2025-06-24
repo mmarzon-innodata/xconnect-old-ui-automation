@@ -7,7 +7,7 @@ import org.testng.annotations.Parameters;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/language.feature"
+                "src/test/resources/features/skills_trainings.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {
