@@ -31,7 +31,7 @@ public class PersonalInfoSteps {
 
         String firstName = personalDetails.get("firstName");
         String lastName = personalDetails.get("lastName");
-        String birthDate = personalDetails.get("birthData");
+        String birthDate = personalDetails.get("birthDate");
         String gender = personalDetails.get("gender");
         String civilStatus = personalDetails.get("civilStatus");
 
@@ -55,7 +55,7 @@ public class PersonalInfoSteps {
 
         String country = personalDetails.get("country");
         String city = personalDetails.get("city");
-        String postalCode = personalDetails.get("postalCode");
+        String postalCode = personalDetails.get("postCode");
 
         personalInfoPage.enterAddressDetails(country, city, postalCode);
     }
@@ -65,13 +65,18 @@ public class PersonalInfoSteps {
         personalInfoPage.clickNext();
     }
 
+    @Then("navigate back to personal info tab")
+    public void navigateBackToPersonalInfoTab() {
+        personalInfoPage.navigateToPersonalInfoTab();
+    }
+
     @And("I verify the personal details")
     public void iVerifyThePersonalDetails(DataTable dataTable) {
         Map<String, String> personalDetails = dataTable.asMaps().getFirst();
 
         String firstName = personalDetails.get("firstName");
         String lastName = personalDetails.get("lastName");
-        String birthDate = personalDetails.get("birthData");
+        String birthDate = personalDetails.get("birthDate");
         String gender = personalDetails.get("gender");
         String civilStatus = personalDetails.get("civilStatus");
 
@@ -95,7 +100,7 @@ public class PersonalInfoSteps {
 
         String country = personalDetails.get("country");
         String city = personalDetails.get("city");
-        String postalCode = personalDetails.get("postalCode");
+        String postalCode = personalDetails.get("postCode");
 
         personalInfoPage.verifyAddressDetails(country, city, postalCode);
     }

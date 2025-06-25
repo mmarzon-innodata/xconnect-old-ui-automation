@@ -8,15 +8,21 @@ import org.innodata.utils.DriverFactory;
 import org.innodata.utils.JcodecRecorder;
 import org.innodata.utils.Screenshot;
 import org.innodata.utils.TestConfigManager;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 
 import java.awt.*;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Duration;
 import java.util.List;
 
 public class BaseStep {
@@ -49,6 +55,16 @@ public class BaseStep {
         driver.manage().addCookie(new Cookie.Builder("PHPSESSID", phpSession).path("/").build());
 
         driver.get(url + "/crowdindex");
+        try {
+            String headerNav = "nav.app-header.navbar.navbar-expand.bg-body";
+
+            WebElement element = new WebDriverWait(driver, Duration.ofSeconds(15))
+                    .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(headerNav)));
+            Assert.assertTrue(element.isDisplayed(), "Did not successfully log in");
+        } catch (Exception e) {
+            DriverFactory.quitDriver();
+            Assert.fail("Did not successfully log in");
+        }
     }
 
     @After(order = 2)

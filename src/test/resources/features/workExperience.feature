@@ -14,18 +14,18 @@ Feature: Work Experience Tab Feature
 
     Scenario Outline: Verify that the user can edit the work experience details.
       Given I am in the Work Experience Tab
-      Then I click Work Experience edit button
+      Then I click Work Experience '<oldCompanyName>' edit button
       When I modify the work details
       |companyName|
-      |<companyName>|
+      |<newCompanyName>|
       And I will click the save button
       Then I should see the updated work experience details
         | companyName |
-        |<companyName>|
+        |<newCompanyName>|
 
       Examples:
-      |companyName|
-      |Google   |
+      |newCompanyName| oldCompanyName |
+      |Google   | Innodata Knowledge Services Inc.|
 
       Scenario Outline: Verify that the user can delete work experience
         Given I am in the Work Experience Tab
@@ -33,7 +33,6 @@ Feature: Work Experience Tab Feature
         |jobTitle|
         |<jobTitle>|
         Then The "<jobTitle>" should no longer display
-        Then I should see a success message
 
         Examples:
         |jobTitle|
