@@ -405,6 +405,18 @@ public class BasePage {
         }
     }
 
+    // Simpler method to enter text into a field using sendKeys()
+    protected void enterTextSimple(By locator, String text) {
+        Assert.assertNotNull(locator, "The locator cannot be null");
+        Assert.assertNotNull(text, "The text cannot be null");
+
+        try {
+            waitForElementVisibility(locator).sendKeys(text);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to enter text into element: " + locator, e);
+        }
+    }
+
     protected void uploadFiles(By locator, List<String> relativePathsInTarget) {
         Assert.assertNotNull(locator, "The locator cannot be null");
         verifyFilesExist(relativePathsInTarget); // new method reused
@@ -440,9 +452,11 @@ public class BasePage {
         Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
 
         try {
-            click(dropdownLocator);
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            dropdownElement.click();
             String optionNameXpath = String.format("//option[text()='%s']", visibleText);
-            click(By.xpath(optionNameXpath));
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionNameXpath));
+            optionElement.click();
 
         } catch (Exception e) {
             throw new RuntimeException("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);

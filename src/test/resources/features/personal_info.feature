@@ -11,6 +11,7 @@ Feature: Personal Info Tab Feature
       | country | city | postCode |
       |<country>|<city>|<postCode>|
     Then I click the next button and verify
+    Then navigate back to personal info tab
     And I verify the personal details
       | firstName | lastName | birthDate | gender | civilStatus |
       |<firstName>|<lastName>|<birthDate>|<gender>|<civilStatus>|
@@ -23,4 +24,4 @@ Feature: Personal Info Tab Feature
 
     Examples:
     | firstName | lastName | birthDate | gender | civilStatus | emailAddress | phoneNumber | country | city | postCode |
-    | Marzon | Marvin | 10/23/1994 | Male | Single | sample@sample.com | 0956231245123 | Philippines | Cebu City | 6000|
+    | Marzon | Marvin | 10/23/1994 | Male | Single | marvinmarzon@gmail.com | 0956231245123 | Philippines | Cebu City | 6000|

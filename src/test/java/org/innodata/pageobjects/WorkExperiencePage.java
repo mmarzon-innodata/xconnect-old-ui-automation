@@ -33,9 +33,9 @@ public class WorkExperiencePage extends BasePage{
             String jobTitle, String companyName, String dateJoined, String dateLeft, String jobDescription){
         enterText(titleFields, jobTitle);
         enterText(companyNameFields, companyName);
-        selectDropdownByVisibleText(dateJoinSelect, dateJoined);
+        customSelect(dateJoinSelect, dateJoined, String.valueOf(1));
         waitForElementVisibility(dateLeftSelect);
-        selectDropdownByVisibleText(dateLeftSelect, dateLeft);
+        customSelect(dateLeftSelect, dateLeft, String.valueOf(2));
         enterText(jobDescriptionFields, jobDescription);
     }
 
@@ -43,21 +43,23 @@ public class WorkExperiencePage extends BasePage{
 
     public void verifySuccessNotification() {
         try {
-            WebElement errorMessage = waitForElementVisibility(errorToast);
-
-            if(errorMessage.isDisplayed()) {
-                Assert.fail("Error Message: " + errorMessage.getText());
-            }
+            Assert.assertTrue(isElementVisible(successNotification),
+                    "Success notification was not displayed after saving work experience");
         } catch (Exception e) {
-            System.out.println("No error message was found when saving work experience. Proceed.");
+            Assert.assertTrue(isElementVisible(errorToast),
+                    "Error on verifying the success notification.");
         }
-
-        boolean isSuccessMessageDisplayed = waitForElementVisibility(successNotification).isDisplayed();
-        Assert.assertTrue(isSuccessMessageDisplayed,
-                "Success notification was not displayed after saving work experience");
     }
 
-    public void clickEditExperienceButton(){ click(editExperienceButton); }
+    public void clickEditExperienceButton(String companyName){
+        String editButtonXpath = String.format("//i[contains(@onclick, '%s')]", companyName);
+        try {
+            WebElement element = waitForElementVisibility(By.xpath(editButtonXpath));
+            element.click();
+        } catch (Exception e) {
+            Assert.fail("Edit icon is not present with it's company name: " + companyName);
+        }
+    }
 
     public void updateCompanyName(String companyName){ enterText(companyNameFields, companyName); }
 
@@ -69,9 +71,6 @@ public class WorkExperiencePage extends BasePage{
 
             waitForElementVisibility(companyLocator);
             String actualCompanyName = driver.findElement(companyLocator).getText().trim();
-            System.out.println("Found company name: '" + actualCompanyName + "'");
-
-
             Assert.assertEquals(actualCompanyName, expectedCompanyName,
                     "Company name did not update correctly.");
         } catch (Exception e) {
@@ -83,7 +82,6 @@ public class WorkExperiencePage extends BasePage{
         By deleteIconLocator = By.xpath(String.format(
                 "//div[@class='timeline-item'][.//h3[contains(normalize-space(), '%s')]]" +
                         "//i[contains(@class, 'bi-archive')]", jobTitle));
-
         try {
             WebElement element = waitForElementVisibility(deleteIconLocator);
             element.click();
@@ -101,32 +99,18 @@ public class WorkExperiencePage extends BasePage{
 
     public void verifyDeletionSuccessNotification() {
         try {
-            WebElement errorMessage = waitForElementVisibility(errorToast);
-
-            if(errorMessage.isDisplayed()) {
-                Assert.fail("Error Message: " + errorMessage.getText());
-            }
+            Assert.assertTrue(isElementVisible(deletionNotification),
+                    "Success notification was not displayed after deleting work experience");
         } catch (Exception e) {
-            System.out.println("No error message was found when saving work experience. Proceed.");
+            Assert.fail("Error verifying the deleted message notification.");
         }
 
-        boolean isSuccessMessageDisplayed = waitForElementVisibility(deletionNotification).isDisplayed();
-        Assert.assertTrue(isSuccessMessageDisplayed,
-                "Success notification was not displayed after deleting work experience");
     }
 
     public boolean isWorkExperiencePresent(String jobTitle) {
-        By jobTitleLocator = By.xpath("//h3[@class='timeline-header' " +
-                "and contains(normalize-space(), '" + jobTitle + "')]");
-
-        try {
-            WebElement element = waitForElementVisibility(jobTitleLocator);
-            return element.isDisplayed();
-
-        } catch (Exception e) {
-            Assert.fail("Error verifying the added work experience for job title: " + jobTitle);
-            return false;
-        }
+        String jobTitleXpath = String.format("//h3[@class='timeline-header' " +
+                "and contains(normalize-space(.), '%s')]", jobTitle);
+        return isElementVisible(By.xpath(jobTitleXpath));
     }
 
     public boolean errorNotification() {
@@ -136,6 +120,20 @@ public class WorkExperiencePage extends BasePage{
             return true;
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    private void customSelect(By dropdownLocator, String visibleText, String postfix) {
+        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
+
+        try {
+            click(dropdownLocator);
+            String optionXpath = String.format("(//option[text()='%s'])[%s]", visibleText, postfix);
+            click(By.xpath(optionXpath));
+
+        } catch (Exception e) {
+            Assert.fail("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
 

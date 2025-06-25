@@ -1,0 +1,37 @@
+Feature: Profile Documents Tab Feature
+
+  Scenario Outline: Verify that the user is able to upload attachments
+    When I am in the profile documents tab
+    Then added new attachment document for the profile
+    | attachment | documentType | validityDate|
+    |<attachment>|<documentType>|<validityDate>|
+    Then verify the uploaded document
+      | attachment | documentType |
+      |<attachment>|<documentType>|
+
+    Examples:
+      | attachment | documentType | validityDate |
+      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |
+
+  Scenario Outline: Verify that the user can view the uploaded attachments
+    When I am in the profile documents tab
+    Then verify the uploaded document
+      | attachment | documentType |
+      |<attachment>|<documentType>|
+
+    Examples:
+      | attachment | documentType | validityDate |
+      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |
+
+  Scenario Outline: Verify that the user can delete uploaded attachments
+    When I am in the profile documents tab
+    And deleted the document attached
+      | attachment | documentType |
+      |<attachment>|<documentType>|
+    Then the deleted attachment should be remove
+      | attachment | documentType |
+      |<attachment>|<documentType>|
+
+    Examples:
+      | attachment | documentType | validityDate |
+      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |

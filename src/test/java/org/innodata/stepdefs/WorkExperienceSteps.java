@@ -15,12 +15,10 @@ import org.testng.Assert;
 import java.util.Map;
 
 public class WorkExperienceSteps {
-    private WebDriver driver;
-    private WorkExperiencePage workExperiencePage;
+    private final WorkExperiencePage workExperiencePage;
 
     public WorkExperienceSteps() {
         WebDriver driver = DriverFactory.getDriver("chrome");
-        this.driver = driver;
         workExperiencePage = new WorkExperiencePage(driver);
     }
     private String resolveEmpty(String value) {
@@ -36,7 +34,7 @@ public class WorkExperienceSteps {
 
     @When("I fill-in all the fields")
     public void fillInWorkExperienceFields(DataTable dataTable){
-        Map<String, String> workExperience = dataTable.asMaps().get(0);
+        Map<String, String> workExperience = dataTable.asMaps().getFirst();
 
         String jobTitle = workExperience.get("jobTitle");
         String companyName = workExperience.get("companyName");
@@ -55,9 +53,9 @@ public class WorkExperienceSteps {
         workExperiencePage.verifySuccessNotification();
     }
 
-    @Then("I click Work Experience edit button")
-    public void clickWorkExperienceEditButton() {
-        workExperiencePage.clickEditExperienceButton();
+    @Then("I click Work Experience '(.+)' edit button$")
+    public void clickWorkExperienceEditButton(String companyName) {
+        workExperiencePage.clickEditExperienceButton(companyName);
     }
 
     @When("I modify the work details")

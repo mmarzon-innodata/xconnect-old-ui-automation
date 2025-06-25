@@ -1,5 +1,6 @@
 package org.innodata.pageobjects;
 
+import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -35,6 +36,10 @@ public class BoxProfilePage extends BasePage {
     private final By profileOverviewParagraph = By.id("dpProfileOverview");
 
     public BoxProfilePage(WebDriver driver) { super(driver); }
+
+    public void navigateToProfilePage() {
+        navigateTo(TestConfigManager.getUrl() + "/UserProfile");
+    }
 
     /*
     * Upload Photo Section

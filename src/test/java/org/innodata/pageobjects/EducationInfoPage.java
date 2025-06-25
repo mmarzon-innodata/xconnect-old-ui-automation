@@ -54,7 +54,7 @@ public class EducationInfoPage extends BasePage {
         selectDropdownByVisibleText(selectFields, field);
         selectDropdownByVisibleText(selectHighestLevel, highestLevel);
         enterText(gpaInput, gpa);
-        selectDropdownByVisibleText(selectYearGrad, yearGraduated);
+        customSelect(selectYearGrad, yearGraduated);
     }
 
     public void iClickOnTheSaveEducationButton() {
@@ -164,6 +164,20 @@ public class EducationInfoPage extends BasePage {
             Assert.assertTrue(true, "Error toast is visible.");
         } catch (Exception e) {
             Assert.fail("Expected error toast was not displayed.");
+        }
+    }
+
+    private void customSelect(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
+
+        try {
+            click(dropdownLocator);
+            String optionXpath = String.format("(//option[text()='%s'])[3]", visibleText);
+            click(By.xpath(optionXpath));
+
+        } catch (Exception e) {
+            Assert.fail("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
 

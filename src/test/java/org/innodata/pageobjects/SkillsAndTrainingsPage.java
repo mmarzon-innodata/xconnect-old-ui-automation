@@ -14,17 +14,19 @@ public class SkillsAndTrainingsPage extends BasePage {
 
     // New Skills form locator
     private final By newSKillFormH4 = By.xpath("//h4[contains(text(), 'New Skills')]");
-    private final By skillNameTextbox = By.cssSelector("input#txtSkills");
-    private final By proficiencySelect = By.cssSelector("select#txtProficiency");
+    private final By skillNameTextbox = By.id("txtSkills");
+    private final By proficiencySelect = By.id("txtProficiency");
 
-    private final By saveButton = By.xpath("//button[text()='Save']");
-    private final By deleteButton = By.xpath("//button[text()='Delete']");
+    private final By saveButton = By.xpath("(//button[text()='Save'])[4]");
+    private final By deleteButton = By.xpath("(//button[text()='Delete'])[3]");
+    private final By closeButton = By.xpath("(//button[text()='Close'])[8]");
 
     // Message prompt locators
     private final By successfulAddedMessageText = By.xpath("//div[contains(text(), " +
             "'The skills has been saved successfully')]");
-    private final By getSuccessfulDeletedMessageText = By.xpath("//div[contains(text(), " +
+    private final By successfulDeletedMessageText = By.xpath("//div[contains(text(), " +
             "'The skill has been deleted successfully')]");
+    private final By emptySkillNotification = By.xpath("//div[contains(text(), 'Please select a skill before saving')]");
 
 
     public SkillsAndTrainingsPage(WebDriver driver) { super(driver); }
@@ -33,6 +35,10 @@ public class SkillsAndTrainingsPage extends BasePage {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");
 
         click(skillTrainingTab);
+    }
+
+    public void clickDeleteButton() {
+        click(deleteButton);
     }
 
     public void editSkillTraining(String skillTrainingName) {
@@ -95,8 +101,15 @@ public class SkillsAndTrainingsPage extends BasePage {
         Assert.assertTrue(isHeaderPresent, "The New Skill form is not present");
 
         enterText(skillNameTextbox, skillTrainingName);
-        selectDropdownByVisibleText(proficiencySelect, proficiency);
+        customSelect(proficiencySelect, proficiency);
         click(saveButton);
+        click(closeButton);
+    }
+
+    public void verifyTheAddedNewSkill(String skill) {
+        By addedSkillXpath = By.xpath(String.format("//span[@class='username']/a[text()='%s']", skill));
+
+        Assert.assertTrue(isElementVisible(addedSkillXpath), "The added new skill cannot be verified");
     }
 
     public void verifyTheSuccessfulAddedMessage() {
@@ -107,11 +120,29 @@ public class SkillsAndTrainingsPage extends BasePage {
     }
 
     public void verifyTheSuccessfulDeletedMessage() {
-        boolean isMessagePresent = waitForElementVisibility(
-                getSuccessfulDeletedMessageText).isDisplayed();
+        boolean isMessagePresent = isElementVisible(successfulDeletedMessageText);
 
         Assert.assertTrue(isMessagePresent,
                 "The success message is present. Cannot verify if deletion successful");
+    }
+
+    public void verifyAddedNewSkillErrorMessage() {
+        Assert.assertTrue(isElementVisible(emptySkillNotification),
+                "The error message of empty skill input is not present");
+    }
+
+    private void customSelect(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "The visible text to select cannot be null");
+
+        try {
+            click(dropdownLocator);
+            String optionXpath = String.format("(//option[text()='%s'])[2]", visibleText);
+            click(By.xpath(optionXpath));
+
+        } catch (Exception e) {
+            Assert.fail("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
+        }
     }
 
 

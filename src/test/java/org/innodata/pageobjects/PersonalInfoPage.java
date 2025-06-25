@@ -5,6 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+
 public class PersonalInfoPage extends BasePage {
     private final By firstNameInput = By.id("FirstName");
     private final By lastNameInput = By.id("LastName");
@@ -18,7 +21,7 @@ public class PersonalInfoPage extends BasePage {
     private final By postalCodeInput = By.id("PostalCode");
 
     private final By nextButton = By.xpath("(//button[text()='Next'])[1]");
-    private final By personalInfoTabButton = By.cssSelector("a#Personal-Tab.nav-link.active");
+    private final By personalInfoTabButton = By.id("Personal-Tab");
 
     public PersonalInfoPage(WebDriver driver) { super(driver);}
 
@@ -28,10 +31,6 @@ public class PersonalInfoPage extends BasePage {
 
     public void clickNext() {
         click(nextButton);
-    }
-
-    public void clickPersonalInfoTab() {
-        click(personalInfoTabButton);
     }
 
     public void enterPersonalDetails(String firstName, String lastName, String birthDate,
@@ -56,35 +55,32 @@ public class PersonalInfoPage extends BasePage {
 
     public void verifyPersonalDetails(String firstName, String lastName, String birthDate,
                                       String gender, String civilStatus) {
-
         Assert.assertNotNull(firstName, "First name is null");
         Assert.assertNotNull(lastName, "Last name is null");
         Assert.assertNotNull(birthDate, "Birth date is null");
         Assert.assertNotNull(gender, "Gender is null");
         Assert.assertNotNull(civilStatus, "Civil status is null");
 
-        String firstNameInputValue = waitForElementVisibility(firstNameInput)
-                .getAttribute("value");
-        String lastNameInputValue = waitForElementVisibility(lastNameInput)
-                .getAttribute("value");
-        String birthDateInputValue = waitForElementVisibility(birthDateInput)
-                .getAttribute("value");
-        String genderSelectValue = waitForElementVisibility(genderSelect)
-                .getAttribute("value");
-        String civilStatusSelectValue = waitForElementVisibility(civilStatusSelect)
-                .getAttribute("value");
+        String firstNameInputValue = waitForElementVisibility(firstNameInput).getAttribute("value");
+        String lastNameInputValue = waitForElementVisibility(lastNameInput).getAttribute("value");
+        String birthDateInputValue = waitForElementVisibility(birthDateInput).getAttribute("value");
+        String genderSelectValue = waitForElementVisibility(genderSelect).getAttribute("value");
+        String civilStatusSelectValue = waitForElementVisibility(civilStatusSelect).getAttribute("value");
 
-        Assert.assertEquals(firstNameInputValue, firstName,
-                "First name does not match");
-        Assert.assertEquals(lastNameInputValue, lastName,
-                "Last name does not match");
-        Assert.assertEquals(birthDateInputValue, birthDate,
-                "Birth date does not match");
-        Assert.assertEquals(genderSelectValue, gender,
-                "Gender does not match");
-        Assert.assertEquals(civilStatusSelectValue, civilStatus,
-                "Civil status does not match");
+        Assert.assertEquals(firstNameInputValue, firstName, "First name does not match");
+        Assert.assertEquals(lastNameInputValue, lastName, "Last name does not match");
 
+        try {
+            // Normalize both dates to MM/dd/yyyy format
+            String expectedDate = normalizeDateToMMddyyyy(birthDate);
+            String actualDate = normalizeDateToMMddyyyy(birthDateInputValue);
+            Assert.assertEquals(actualDate, expectedDate, "Birth date does not match");
+        } catch (ParseException e) {
+            throw new RuntimeException("Failed to parse birth date values", e);
+        }
+
+        Assert.assertEquals(genderSelectValue, gender, "Gender does not match");
+        Assert.assertEquals(civilStatusSelectValue, civilStatus, "Civil status does not match");
     }
 
     public void verifyContactDetails(String emailAddress, String phoneNumber) {
@@ -113,5 +109,19 @@ public class PersonalInfoPage extends BasePage {
         Assert.assertEquals(countryInputValue, country);
         Assert.assertEquals(cityInputValue, city);
         Assert.assertEquals(postalCodeInputValue, postalCode);
+    }
+
+    private String normalizeDateToMMddyyyy(String dateStr) throws ParseException {
+        if (dateStr.contains("/")) {
+            // Already in MM/dd/yyyy format
+            return new SimpleDateFormat("MM/dd/yyyy").format(
+                    new SimpleDateFormat("MM/dd/yyyy").parse(dateStr));
+        } else if (dateStr.contains("-")) {
+            // Convert from yyyy-MM-dd
+            return new SimpleDateFormat("MM/dd/yyyy").format(
+                    new SimpleDateFormat("yyyy-MM-dd").parse(dateStr));
+        } else {
+            throw new ParseException("Unrecognized date format: " + dateStr, 0);
+        }
     }
 }
