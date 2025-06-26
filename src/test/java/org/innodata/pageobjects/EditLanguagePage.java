@@ -3,10 +3,7 @@ package org.innodata.pageobjects;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import java.time.Duration;
+import org.testng.Assert;
 
 public class EditLanguagePage extends BasePage{
 
@@ -24,25 +21,21 @@ public class EditLanguagePage extends BasePage{
 
     public void navigateToLanguageKnownTab(){
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");
-
         click(languageKnownTab);
-
     }
+
     public void clickEditButton() {
         click(editIcon);
     }
 
     public void editLanguageKnown(String language, String proficiency) {
         enterText(languageList, language);
-
         selectDropdownByVisibleText(proficiencySelect, proficiency);
     }
 
     public void clickSaveButton(){
         click(saveButton);
     }
-
-
 
     public boolean isLanguageUpdated(String language, String proficiency) {
         String languageText = "Language: " + language;
@@ -53,32 +46,24 @@ public class EditLanguagePage extends BasePage{
             By proficiencyLocator = By.xpath(String.format("//span[contains(@class, " +
                     "'description') and contains(text(), '%s')]", proficiencyText));
 
-            waitForElementVisibility(languageLocator);
-            waitForElementVisibility(proficiencyLocator);
-            return true;
+            return isElementVisible(languageLocator) && isElementVisible(proficiencyLocator);
         } catch (Exception e) {
-            return false;
+            Assert.fail(String.format("Error on verifying language update given " +
+                    "the language'%s' and proficiency '%s'", language, proficiency));
         }
+        return false;
     }
 
-    private String mapProficiencyLabel(String label) {
-        switch (label) {
-            case "Advanced":
-                return "CEFR-level C1 (advanced)";
-            case "Upper-intermediate":
-                return "CEFR-level B2 (upper-intermediate)";
-            case "Intermediate":
-                return "CEFR-level B1 (intermediate)";
-            case "Pre-intermediate":
-                return "CEFR-level A2 (pre-intermediate)";
-            case "Beginners":
-                return "CEFR-level A1 (beginners)";
-            default:
-                return label;
-        }
-
-
-    }
+//    private String mapProficiencyLabel(String label) {
+//        return switch (label) {
+//            case "Advanced" -> "CEFR-level C1 (advanced)";
+//            case "Upper-intermediate" -> "CEFR-level B2 (upper-intermediate)";
+//            case "Intermediate" -> "CEFR-level B1 (intermediate)";
+//            case "Pre-intermediate" -> "CEFR-level A2 (pre-intermediate)";
+//            case "Beginners" -> "CEFR-level A1 (beginners)";
+//            default -> label;
+//        };
+//    }
     public void clickFirstDeleteIcon() {
         click(deleteIcon);
     }
@@ -107,11 +92,14 @@ public class EditLanguagePage extends BasePage{
         }
     }
 
-
-
-
-
-
-
-
+    public String mapProficiencyLabel(String label) {
+        return switch (label) {
+            case "Advanced" -> "C1";
+            case "Upper-intermediate" -> "B2";
+            case "Intermediate" -> "B1";
+            case "Pre-intermediate" -> "A2";
+            case "Beginners" -> "A1";
+            default -> label;
+        };
+    }
 }
