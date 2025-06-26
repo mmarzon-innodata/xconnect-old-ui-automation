@@ -6,8 +6,10 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 import java.util.Collections;
+import java.util.Objects;
 
 public class BoxProfilePage extends BasePage {
+    private String oldProfilePhotoSrc;
 
     // Profile Photo locators
     private final By profilePhotoImage = By.id("FreelancerPhoto");
@@ -26,14 +28,16 @@ public class BoxProfilePage extends BasePage {
     private final By jobTitleLabel = By.id("dpPositionTitle");
     private final By editJobTitle = By.xpath("(//i[@class='bi bi-pencil-square'])[1]");
     private final By jobTitleTextarea = By.id("uPositionTitle");
-    private final By updateButton = By.xpath("(//button[text()='Update'])[1]");
+    private final By updateButton = By.xpath("//button[@onclick='UpdatePositionTitle()']");
+    private final By jobTitleSuccessMessage = By.xpath("//div[contains(text(), 'The position title has been saved successfully')]");
 
     // Profile Overview locators
     private final By profileOverviewFormH4= By.xpath("//h4[contains(text(), 'Profile Overview')]");
     private final By editProfileOverview = By.xpath("(//i[@class='bi bi-pencil-square'])[2]");
     private final By profileOverviewTextarea = By.id("uProfileOverview");
-    private final By profileOverviewUpdateButton = By.xpath("(//button[text()='Update'])[2]");
+    private final By profileOverviewUpdateButton = By.xpath("//button[@onclick='UpdateProfileOverview()']");
     private final By profileOverviewParagraph = By.id("dpProfileOverview");
+    private final By profileOverviewSuccessMessage = By.xpath("//div[contains(text(), 'The Profile Overview has been saved successfully')]");
 
     public BoxProfilePage(WebDriver driver) { super(driver); }
 
@@ -47,15 +51,24 @@ public class BoxProfilePage extends BasePage {
     public void clickPhotoToUpload() { click(profilePhotoImage); }
 
     public void uploadFreelanceProfilePhoto(String file) {
+        String oldPhotoSrc = waitForElementVisibility(profilePhotoImage).getAttribute("src");
+        Assert.assertNotNull(oldPhotoSrc, "The profile photo file source is none");
+
+//        this.oldProfilePhotoSrc = oldPhotoSrc;
+
+        verifyFilesExist(Collections.singletonList(file));
         uploadFiles(uploadPhotoFile, Collections.singletonList(file));
         click(uploadPhotoButton);
     }
 
-    public void verifyTheUploadedFile(String file) {
+    public void verifyTheUploadedPhotoFile(String file) {
+        navigateToProfilePage();
         String sourceFile = waitForElementVisibility(
                 profilePhotoImage).getAttribute("src");
         Assert.assertFalse(sourceFile.contains("images/default-user.png"),
                 "The image source is file contains the default image. Cannot be verify");
+//        Assert.assertNotEquals(sourceFile, oldProfilePhotoSrc,
+//                "The profile photo did not changed");
     }
 
     /*
@@ -88,15 +101,29 @@ public class BoxProfilePage extends BasePage {
 
     public void clickEditJobTitle() { click(editJobTitle); }
 
-    private void updateJobTitle(String jobTitle) {
+    public void updateJobTitle(String jobTitle) {
         enterText(jobTitleTextarea, jobTitle);
         click(updateButton);
     }
 
     public void verifyTheJobTitle(String jobTitle) {
-        String actualJobTitle = waitForElementVisibility(jobTitleLabel).getText();
+        Assert.assertTrue(isElementVisible(jobTitleSuccessMessage),
+                "The job title updates success message is not present");
 
-        Assert.assertEquals(jobTitle, actualJobTitle, "Cannot verify the job title");
+        String actualJobTitle = null;
+        int maxRetries = 3;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                actualJobTitle = waitForElementVisibility(jobTitleLabel).getText();
+                if (!Objects.equals(actualJobTitle, jobTitle)) {
+                   navigateToProfilePage();
+                }
+            } catch (Exception e) {
+                Assert.fail("Error on verifying the job title: " + jobTitle);
+            }
+        }
+        Assert.assertEquals(actualJobTitle, jobTitle, "Cannot verify the job title in three tries");
     }
 
     /*
@@ -111,10 +138,25 @@ public class BoxProfilePage extends BasePage {
     }
 
     public void verifyTheProfileOverview(String overview) {
-        String actualOverview = waitForElementVisibility(profileOverviewParagraph).getText();
+        Assert.assertTrue(isElementVisible(profileOverviewSuccessMessage),
+                "The profile overview updates success message is not present");
+
+        String actualOverview = null;
+        int maxRetries = 3;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                actualOverview = waitForElementVisibility(profileOverviewParagraph).getText();
+                if (!Objects.equals(actualOverview, overview)) {
+                    navigateToProfilePage();
+                }
+            } catch (Exception e) {
+                Assert.fail("Error on verifying the job overview: " + overview);
+            }
+        }
 
         Assert.assertEquals(actualOverview, overview,
-                "The Profile Overview information cannot be verified");
+                "The Profile Overview information cannot be verified in after three tries");
     }
 
     public void clickEditProfileOverview() { click(editProfileOverview); }
