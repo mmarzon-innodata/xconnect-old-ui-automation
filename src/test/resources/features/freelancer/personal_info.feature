@@ -24,4 +24,4 @@ Feature: Personal Info Tab Feature
 
     Examples:
     | firstName | lastName | birthDate | gender | civilStatus | emailAddress | phoneNumber | country | city | postCode |
-    | Marvin | Marvin | 10/23/1994 | Male | Single | marvinmarzon@gmail.com | 0956231245123 | Philippines | Cebu City | 6000|
+    | Marvin | Marvin | 10/23/1994 | Male | Single | sample@sample.com | 0956231245123 | Philippines | Cebu City | 6000|

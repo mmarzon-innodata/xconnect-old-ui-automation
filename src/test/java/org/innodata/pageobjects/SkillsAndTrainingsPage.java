@@ -3,7 +3,6 @@ package org.innodata.pageobjects;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
 public class SkillsAndTrainingsPage extends BasePage {
@@ -18,7 +17,7 @@ public class SkillsAndTrainingsPage extends BasePage {
     private final By proficiencySelect = By.id("txtProficiency");
 
     private final By saveButton = By.xpath("(//button[text()='Save'])[4]");
-    private final By deleteButton = By.xpath("(//button[text()='Delete'])[3]");
+    private final By deleteButton = By.xpath("//button[@onclick='DeleteSkills()']");
     private final By closeButton = By.xpath("(//button[text()='Close'])[8]");
 
     // Message prompt locators
