@@ -1,9 +1,7 @@
-package org.innodata;
+package org.innodata.runners;
 
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
 
 @CucumberOptions(
         features = {
@@ -25,5 +23,5 @@ import org.testng.annotations.Parameters;
         }
 )
 
-public class TestRunWebDriverCucumber extends AbstractTestNGCucumberTests {
+public class TestRunFreelancerSide extends AbstractTestNGCucumberTests {
 }
