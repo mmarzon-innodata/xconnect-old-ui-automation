@@ -3,7 +3,7 @@
     <!-- Accura Tests -->
     <test name="Accura Test">
         <classes>
-            <class name="org.innodata.TestRunWebDriverCucumber"/>
+            <class name="org.innodata.runners.TestRunFreelancerSide"/>
         </classes>
     </test>
 </suite>
