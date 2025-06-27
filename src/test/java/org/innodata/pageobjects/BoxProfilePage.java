@@ -8,6 +8,8 @@ import org.testng.Assert;
 import java.util.Collections;
 import java.util.Objects;
 
+import static org.innodata.utils.ImageComparison.compareImageFromPathAndUrl;
+
 public class BoxProfilePage extends BasePage {
     private String oldProfilePhotoSrc;
 
@@ -62,13 +64,28 @@ public class BoxProfilePage extends BasePage {
     }
 
     public void verifyTheUploadedPhotoFile(String file) {
-        navigateToProfilePage();
         String sourceFile = waitForElementVisibility(
                 profilePhotoImage).getAttribute("src");
+        boolean isImageMatch = false;
+        int maxRetries = 3;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                isImageMatch = compareImageFromPathAndUrl(
+                        TestConfigManager.getFilePath() + file, sourceFile);
+                if (!isImageMatch) {
+                    navigateToProfilePage();
+                }
+            } catch (Exception e) {
+                Assert.fail("Error on verification when updating the profile photo");
+            }
+        }
         Assert.assertFalse(sourceFile.contains("images/default-user.png"),
-                "The image source is file contains the default image. Cannot be verify");
-//        Assert.assertNotEquals(sourceFile, oldProfilePhotoSrc,
-//                "The profile photo did not changed");
+                "The image source is file contains the default image");
+
+        Assert.assertNotEquals(sourceFile, oldProfilePhotoSrc, "The profile photo did not changed");
+        Assert.assertTrue(isImageMatch,
+                "The original and uploaded image did not match, possibly the profile image did not update");
     }
 
     /*
