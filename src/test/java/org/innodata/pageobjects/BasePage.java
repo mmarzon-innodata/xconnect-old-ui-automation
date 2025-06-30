@@ -29,6 +29,62 @@ public class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
+    protected void closeAllExceptCurrentWindow() {
+        String currentHandle = driver.getWindowHandle();
+        Set<String> handles = driver.getWindowHandles();
+
+        for (String handle : handles) {
+            if (!handle.equals(currentHandle)) {
+                driver.switchTo().window(handle);
+                driver.close();
+            }
+        }
+
+        driver.switchTo().window(currentHandle);
+        System.out.println("🧹 Closed all windows except the current one.");
+    }
+
+    protected void switchToWindowByUrl(String partialUrl, int timeoutSeconds) {
+        boolean switched = new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds)).until(driver -> {
+            for (String handle : driver.getWindowHandles()) {
+                driver.switchTo().window(handle);
+                if (driver.getCurrentUrl().contains(partialUrl)) {
+                    return true;
+                }
+            }
+            return false;
+        });
+
+        if (switched) {
+            System.out.println("✅ Switched to tab with URL containing: " + partialUrl);
+        } else {
+            throw new RuntimeException("❌ No window found with URL containing: " + partialUrl);
+        }
+    }
+
+    protected void switchToWindowByTitle(String expectedTitle, int timeoutSeconds) {
+        new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds)).until(driver -> {
+            Set<String> windowHandles = driver.getWindowHandles();
+            for (String handle : windowHandles) {
+                driver.switchTo().window(handle);
+                if (driver.getTitle().contains(expectedTitle)) {
+                    return true;
+                }
+            }
+            return false;
+        });
+        System.out.println("✅ Switched to window with title: " + expectedTitle);
+    }
+
+    protected void switchToOriginalWindow() {
+        if (originalWindowHandle == null) {
+            throw new IllegalStateException("Original window handle is not stored. Did you call storeOriginalWindowHandle()?");
+        }
+
+        driver.switchTo().window(originalWindowHandle);
+        System.out.println("🔄 Switched back to original tab.");
+    }
+
     // Store original window handle before opening a new tab
     protected String originalWindowHandle;
 
