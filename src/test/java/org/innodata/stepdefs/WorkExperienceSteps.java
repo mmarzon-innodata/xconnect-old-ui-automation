@@ -46,7 +46,13 @@ public class WorkExperienceSteps {
 
     }
     @And("I will click the save button")
-    public void iClickSaveButton(){ workExperiencePage.clickingSaveButton(); }
+    public void iClickSaveButton(){
+        workExperiencePage.clickingSaveButton();
+        workExperiencePage.clickingCloseButton();
+    }
+
+    @And("click the next button of work experience")
+    public void clickTheNextButtonOfWorkExperience() { workExperiencePage.clickNextButton(); }
 
     @Then("I should see a success message")
     public void successMessageDisplay(){

@@ -39,6 +39,9 @@ public class BankAccountInfoSteps {
     @When("I am going to click save button")
     public void iClickOnSaveButton(){ bankAccountInfoPage.iClickSaveButton(); }
 
+//    @And("click the next button of bank account")
+//    public void clickTheNextButtonOfBankAccount() { bankAccountInfoPage }
+
     @And("I should see a success notification")
     public void isSuccessNotificationDisplay(){ bankAccountInfoPage.verifySuccessNotification(); }
 

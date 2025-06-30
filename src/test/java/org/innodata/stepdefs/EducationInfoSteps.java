@@ -49,7 +49,13 @@ public class EducationInfoSteps {
                 field, highestLevel, gpa, yearGraduated);
     }
     @And("I click on save button")
-    public void iSaveEducationHistory(){ educationInfoTab.iClickOnTheSaveEducationButton(); }
+    public void iSaveEducationHistory(){
+        educationInfoTab.iClickOnTheSaveEducationButton();
+        educationInfoTab.iClickOnTheCloseEducationButton();
+    }
+
+    @And("click the next button of education")
+    public void clickTheNextButtonOfEducation() { educationInfoTab.clickNextButton(); }
 
     @Then("I should see a success message for my added education")
     public void verifySuccessMessageForAddedEducation(){ educationInfoTab.verifySuccessNotif(); }

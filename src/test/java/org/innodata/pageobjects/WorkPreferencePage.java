@@ -13,6 +13,8 @@ public class WorkPreferencePage extends BasePage {
     private final By rateInput = By.id("Rate");
     private final By ratePrefSelect = By.id("RatePref");
     private final By workPreferencesTab = By.id("WorkPref-Tab");
+    private final By nextButton = By.xpath("(//button[text()='Next'])[4]");
+    private final By successMessage = By.xpath("//div[contains(text(), 'The record is successfully updated')]");
 
     public WorkPreferencePage(WebDriver driver) {
         super(driver);
@@ -35,10 +37,16 @@ public class WorkPreferencePage extends BasePage {
 
     public void selectJobInterests(String... interests) {
         for (String interest : interests) {
+            System.out.println("Interest: "+ interest);
             By checkbox = By.xpath("//label[contains(.,'" + interest.trim() + "')]/input[@type='checkbox']");
             WebElement element = waitForElementVisibility(checkbox);
             if (!element.isSelected()) element.click();
         }
+    }
+
+    public void clickNextButtonAndVerify() {
+        click(nextButton);
+        Assert.assertTrue(isElementVisible(successMessage), "The success message is not present.");
     }
 
     public void verifyAvailabilityDetails(String expectedHours, String expectedSchedule) {

@@ -48,11 +48,12 @@ public class BaseStep {
         String phpSession = TestConfigManager.getPhpSessId();
 
         driver.manage().window().maximize();
-        driver.get(url + "/login");
+        driver.get(url + "/crowdindex");
         driver.manage().deleteAllCookies();
 
 //        driver.manage().addCookie(new Cookie.Builder("ci_session", ciSession).path("/").build());
         driver.manage().addCookie(new Cookie.Builder("PHPSESSID", phpSession).path("/").build());
+//        driver.manage().addCookie(new Cookie.Builder("PHPSESSID", admin_PhpSession).path("/").build());
 
         driver.get(url + "/crowdindex");
         try {
