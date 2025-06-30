@@ -24,9 +24,7 @@ public class AddAndVerifyLanguageSteps {
     }
 
     @And("I click Add New Language")
-    public void iClickAddNewLanguage() {
-        addAndVerifyLanguage.clickAddNewLanguage();
-    }
+    public void iClickAddNewLanguage() { addAndVerifyLanguage.clickAddNewLanguage(); }
 
     @And("I enter language details")
     public void iEnterLanguageDetails(DataTable dataTable) {
@@ -37,7 +35,11 @@ public class AddAndVerifyLanguageSteps {
     @And("I click save in language form")
     public void iClickSaveInLanguageForm() {
         addAndVerifyLanguage.clickSave();
+        addAndVerifyLanguage.clickClose();
     }
+
+    @And("click the next button of language tab")
+    public void clickTheNextButtonOfLanguageTab() { addAndVerifyLanguage.clickNextButton(); }
 
     @And("I refresh the page or navigate back to Language Known tab")
     public void iRefreshOrNavigateBack() {

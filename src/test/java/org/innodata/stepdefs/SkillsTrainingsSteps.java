@@ -75,4 +75,7 @@ public class SkillsTrainingsSteps {
     @Then("the system should not add empty skills")
     public void theSystemShouldNotAddEmptySkills() { skillsAndTrainingsPage.verifyAddedNewSkillErrorMessage(); }
 
+    @And("click the next button of skill training")
+    public void clickTheNextButtonOfSkillTraining() { skillsAndTrainingsPage.clickNextButton(); }
+
 }

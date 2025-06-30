@@ -59,6 +59,9 @@ public class WorkPreferenceSteps {
         workPreferencePage.selectJobInterests(jobInterests.toArray(new String[0]));
     }
 
+    @Then("click the next button of work pref and verify")
+    public void clickTheNextButtonToSaveAndVerifySuccess() { workPreferencePage.clickNextButtonAndVerify(); }
+
     @And("I verify the availability details")
     public void iVerifyAvailabilityDetails(DataTable dataTable) {
         Map<String, String> availability = dataTable.asMaps().getFirst();
@@ -66,6 +69,7 @@ public class WorkPreferenceSteps {
         String hoursPerDay = availability.get("hoursPerDay");
         String schedule = availability.get("schedule");
 
+        workPreferencePage.navigateToWorkPreferencesTab();
         workPreferencePage.verifyAvailabilityDetails(hoursPerDay, schedule);
     }
 

@@ -57,4 +57,7 @@ public class DocumentsSteps {
 
         documentsPage.verifyUploadFileNotPresent(attachment, documentType);
     }
+
+    @And("click the save and preview button of documents tab")
+    public void clickTheSaveAndPreviewButtonOfDocumentsTab() { documentsPage.clickSaveAndPreviewButton(); }
 }

@@ -13,6 +13,8 @@ public class AddAndVerifyLanguage extends BasePage {
     private final By languageInput = By.id("sLanguage");
     private final By proficiencySelect = By.id("Proficiency");
     private final By nativeSelect = By.id("Native");
+    private final By closeButton = By.xpath("(//button[text()='Close'])[4]");
+    private final By nextButton = By.xpath("//button[@onclick='MovetoWorkPref()']");
 
     public AddAndVerifyLanguage(WebDriver driver) {
         super(driver);
@@ -47,9 +49,9 @@ public class AddAndVerifyLanguage extends BasePage {
         enterLanguageDetails(language, proficiency, speakerType);
     }
 
-    public void clickSave() {
-        click(saveButton);
-    }
+    public void clickSave() { click(saveButton); }
+    public void clickClose() { click(closeButton); }
+    public void clickNextButton() { click(nextButton); }
 
     public boolean verifyLanguageAdded(String language, String proficiency) {
         String languageText = "Language: " + language;
@@ -78,5 +80,4 @@ public class AddAndVerifyLanguage extends BasePage {
             default -> label;
         };
     }
-
 }

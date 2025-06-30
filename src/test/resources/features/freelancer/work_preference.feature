@@ -15,7 +15,7 @@ Feature: Work Preferences Tab Feature
       | jobInterests        |
       | <jobInterests>      |
       | <jobInterests2>      |
-
+    Then click the next button to save
     And I verify the availability details
       | hoursPerDay   | schedule     |
       | <hoursPerDay> | <schedule>   |

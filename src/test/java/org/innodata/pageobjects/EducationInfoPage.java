@@ -31,6 +31,8 @@ public class EducationInfoPage extends BasePage {
     private final By courseLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3");
     private final By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteEducation']/div/div/div[3]/button[2]");
 
+    private final By closeButton = By.xpath("(//button[text()='Close'])[10]");
+    private final By nextButton = By.xpath("//button[@onclick='MovetoBankInfo()']");
 
     public EducationInfoPage(WebDriver driver) {
         super(driver);
@@ -57,9 +59,8 @@ public class EducationInfoPage extends BasePage {
         customSelect(selectYearGrad, yearGraduated);
     }
 
-    public void iClickOnTheSaveEducationButton() {
-        click(saveEducButton);
-    }
+    public void iClickOnTheSaveEducationButton() { click(saveEducButton); }
+    public void iClickOnTheCloseEducationButton() { click(closeButton); }
 
     public void verifySuccessNotif() {
         try {
@@ -180,6 +181,8 @@ public class EducationInfoPage extends BasePage {
             Assert.fail("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
+
+    public void clickNextButton() { click(nextButton); }
 
 }
 

@@ -19,6 +19,7 @@ public class SkillsAndTrainingsPage extends BasePage {
     private final By saveButton = By.xpath("(//button[text()='Save'])[4]");
     private final By deleteButton = By.xpath("//button[@onclick='DeleteSkills()']");
     private final By closeButton = By.xpath("(//button[text()='Close'])[8]");
+    private final By nextButton = By.xpath("//button[@onclick='MovetoEducation()']");
 
     // Message prompt locators
     private final By successfulAddedMessageText = By.xpath("//div[contains(text(), " +
@@ -144,5 +145,6 @@ public class SkillsAndTrainingsPage extends BasePage {
         }
     }
 
+    public void clickNextButton() { click(nextButton); }
 
 }

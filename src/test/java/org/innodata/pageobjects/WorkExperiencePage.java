@@ -19,6 +19,8 @@ public class WorkExperiencePage extends BasePage{
     private final By deletionNotification = By.xpath("//div[@class='toast-message' and contains(text(), " +
             "'The work experience has been deleted successfully')]");
    private final By errorToast = By.cssSelector("div.toast.toast-error");
+   private final By nextButton = By.xpath("//button[@onclick='MovetoSkills()']");
+   private final By closeButton = By.xpath("(//button[text()='Close'])[6]");
 
     public WorkExperiencePage(WebDriver driver) { super(driver);}
 
@@ -40,6 +42,7 @@ public class WorkExperiencePage extends BasePage{
     }
 
     public void clickingSaveButton(){ click(btnSaveExperience); }
+    public void clickingCloseButton() { click(closeButton); }
 
     public void verifySuccessNotification() {
         try {
@@ -136,5 +139,7 @@ public class WorkExperiencePage extends BasePage{
             Assert.fail("Failed to select '" + visibleText + "' from dropdown: " + dropdownLocator, e);
         }
     }
+
+    public void clickNextButton() { click(nextButton); }
 
 }

@@ -18,6 +18,7 @@ public class DocumentsPage extends BasePage {
     private final By addButton = By.xpath("//button[text()='Add']");
     private final By deleteButton = By.xpath("(//button[text()='Delete'])[6]");
     private final By successfulDeleteMessage = By.xpath("//div[contains(text(), 'The document has deleted successfully')]");
+    private final By saveAndPreviewButton = By.xpath("//a[contains(text(), 'Save & Preview')]");
 
     public DocumentsPage(WebDriver driver) { super(driver); }
 
@@ -77,5 +78,7 @@ public class DocumentsPage extends BasePage {
             Assert.fail("Deleting the document is not successful");
         }
     }
+
+    public void clickSaveAndPreviewButton() { click(saveAndPreviewButton); }
 
 }
