@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.DocumentsPage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -12,10 +13,11 @@ import java.util.Map;
 
 public class DocumentsSteps {
     private final DocumentsPage documentsPage;
+    private final TestContext testContext;
 
     public DocumentsSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        documentsPage = new DocumentsPage(driver);
+        this.testContext = TestContext.getInstance();
+        this.documentsPage = new DocumentsPage();
     }
 
     @When("I am in the profile documents tab")

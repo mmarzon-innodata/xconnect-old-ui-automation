@@ -16,8 +16,8 @@ public class AddAndVerifyLanguage extends BasePage {
     private final By closeButton = By.xpath("(//button[text()='Close'])[4]");
     private final By nextButton = By.xpath("//button[@onclick='MovetoWorkPref()']");
 
-    public AddAndVerifyLanguage(WebDriver driver) {
-        super(driver);
+    public AddAndVerifyLanguage() {
+        super();
     }
 
     public void navigateToLanguageTab() {

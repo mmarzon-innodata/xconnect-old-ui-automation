@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CrossBrowserSuite" parallel="tests" thread-count="2">
+
+    <!-- CRITICAL: Each test must have unique name and different browser parameter -->
+
+    <!-- Chrome Tests - Freelancer -->
+<!--    <test name="Chrome-Freelancer-Tests" preserve-order="false">-->
+<!--        <parameter name="browser" value="chrome"/>-->
+<!--        <parameter name="execution.mode" value="local"/>-->
+<!--        <parameter name="headless" value="false"/>-->
+<!--        <classes>-->
+<!--            <class name="org.innodata.runners.TestRunFreelancerSide"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+    <!-- Edge Tests - Admin -->
+    <test name="Edge-Admin-Tests" preserve-order="false">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="execution.mode" value="local"/>
+        <parameter name="headless" value="false"/>
+        <classes>
+            <class name="org.innodata.runners.TestRunFreelancerSide"/>
+        </classes>
+    </test>
+
+</suite>

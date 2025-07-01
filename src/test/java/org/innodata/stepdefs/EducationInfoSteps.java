@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.EducationInfoPage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -14,16 +15,12 @@ import javax.xml.crypto.Data;
 import java.util.Map;
 
 public class EducationInfoSteps {
-    private WebDriver driver;
+    private final TestContext testContext;
     private final EducationInfoPage educationInfoTab;
-    private String resolveEmpty(String value) {
-        return "[empty]".equalsIgnoreCase(value.trim()) ? "" : value;
-    }
 
     public EducationInfoSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        this.driver = driver;
-        educationInfoTab = new EducationInfoPage(driver);
+        this.testContext = TestContext.getInstance();
+        this.educationInfoTab = new EducationInfoPage();
     }
 
 
@@ -113,5 +110,9 @@ public class EducationInfoSteps {
     @Then("I should see an error message when adding empty fields")
     public void isErrorNotifDisplayed(){
         educationInfoTab.errorMessageNotification();
+    }
+
+    private String resolveEmpty(String value) {
+        return "[empty]".equalsIgnoreCase(value.trim()) ? "" : value;
     }
 }

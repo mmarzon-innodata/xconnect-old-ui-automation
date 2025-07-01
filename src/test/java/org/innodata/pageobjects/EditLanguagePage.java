@@ -17,7 +17,7 @@ public class EditLanguagePage extends BasePage{
 
 
 
-    public EditLanguagePage(WebDriver driver) { super(driver);}
+    public EditLanguagePage() { super();}
 
     public void navigateToLanguageKnownTab(){
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");
@@ -75,7 +75,7 @@ public class EditLanguagePage extends BasePage{
     public boolean isLanguagePresent(String language) {
         By languageAnchor = By.xpath("//a[text()='Language: " + language + "']");
         try {
-            wait.until(ExpectedConditions.invisibilityOfElementLocated(languageAnchor));
+            waitForElementInvisibility(languageAnchor);
             return false;
         } catch (TimeoutException e) {
             return true;

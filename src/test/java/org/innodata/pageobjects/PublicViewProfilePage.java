@@ -23,7 +23,7 @@ public class PublicViewProfilePage extends BasePage {
     private final By empHistoryCompanyName = By.xpath("(//div[@class='time-label']//span)");
 
 
-    public PublicViewProfilePage(WebDriver driver) { super(driver); }
+    public PublicViewProfilePage() { super(); }
 
     private Map<String, String> getEducationData() {
         String[] lines = waitForElementVisibility(educationsData).getText().split("\\n");

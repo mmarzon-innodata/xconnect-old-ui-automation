@@ -1,0 +1,231 @@
+package org.innodata.utils;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.function.Supplier;
+
+/**
+ * Utility class for WebElement interactions and waits
+ */
+public class WebElementUtils {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    public WebElementUtils(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(TestConfigManager.getExplicitWait()));
+    }
+
+    // Wait methods
+    public WebElement waitForElementVisibility(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        return handleWait(
+                () -> wait.until(ExpectedConditions.visibilityOfElementLocated(locator)),
+                "Failed to wait for element visibility: " + locator
+        );
+    }
+
+    public WebElement waitForElementToBeClickable(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        return handleWait(
+                () -> wait.until(ExpectedConditions.elementToBeClickable(locator)),
+                "Failed to wait for element to be clickable: " + locator
+        );
+    }
+
+    public List<WebElement> waitForElementsVisibility(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        return handleWait(
+                () -> wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator)),
+                "Failed to wait for elements visibility: " + locator
+        );
+    }
+
+    public void waitUntilElementNotVisible(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        handleWait(
+                () -> wait.until(ExpectedConditions.invisibilityOfElementLocated(locator)),
+                "Failed to wait for element to become invisible: " + locator
+        );
+    }
+
+    public WebElement fluentWaitForElementToBeClickable(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        return new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(30))
+                .pollingEvery(Duration.ofMillis(500))
+                .ignoring(NoSuchElementException.class, StaleElementReferenceException.class)
+                .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    public WebElement fluentWaitForElementVisibility(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        return new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(30))
+                .pollingEvery(Duration.ofMillis(500))
+                .ignoring(NoSuchElementException.class, StaleElementReferenceException.class)
+                .until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public boolean isElementVisible(By locator) {
+        try {
+            return waitForElementVisibility(locator).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void waitForElementInvisibility(By locator) {
+        handleWait(
+                () -> wait.until(ExpectedConditions.invisibilityOfElementLocated(locator)),
+                "Element still visible: " + locator
+        );
+    }
+
+    // Click methods
+    public void click(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        
+        try {
+            WebElement element = waitForElementToBeClickable(locator);
+            element.click();
+        } catch (Exception e1) {
+            try {
+                WebElement element = waitForElementToBeClickable(locator);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            } catch (Exception e2) {
+                throw new RuntimeException("Failed to click element: " + locator, e2);
+            }
+        }
+    }
+
+    public void click(By primaryLocator, By fallbackLocator) {
+        Assert.assertNotNull(primaryLocator, "Primary locator cannot be null");
+        Assert.assertNotNull(fallbackLocator, "Fallback locator cannot be null");
+
+        try {
+            WebElement primaryElement = waitForElementToBeClickable(primaryLocator);
+            primaryElement.click();
+        } catch (Exception e1) {
+            System.err.println("Primary click failed. Trying fallback. Reason: " + e1.getMessage());
+            try {
+                WebElement fallbackElement = waitForElementToBeClickable(fallbackLocator);
+                fallbackElement.click();
+
+                WebElement primaryElement = waitForElementToBeClickable(primaryLocator);
+                primaryElement.click();
+            } catch (Exception e2) {
+                throw new RuntimeException("Failed to click using both primary and fallback locators.", e2);
+            }
+        }
+    }
+
+    public void jsClick(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        
+        try {
+            WebElement element = waitForElementToBeClickable(locator);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        } catch (Exception e) {
+            throw new RuntimeException("JavaScript click failed: " + locator, e);
+        }
+    }
+
+    // Text input methods
+    public void enterText(By locator, String text) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        Assert.assertNotNull(text, "Text cannot be null");
+        
+        try {
+            WebElement element = waitForElementVisibility(locator);
+            Actions actions = new Actions(driver);
+            actions.moveToElement(element)
+                    .click()
+                    .keyDown(Keys.CONTROL)
+                    .sendKeys("a")
+                    .keyUp(Keys.CONTROL)
+                    .sendKeys(Keys.DELETE)
+                    .sendKeys(text)
+                    .build()
+                    .perform();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to enter text: " + locator, e);
+        }
+    }
+
+    public void enterTextSimple(By locator, String text) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        Assert.assertNotNull(text, "Text cannot be null");
+        
+        try {
+            waitForElementVisibility(locator).sendKeys(text);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to enter text: " + locator, e);
+        }
+    }
+
+    // Dropdown methods
+    public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+        
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            dropdownElement.click();
+            String optionXpath = String.format("//option[text()='%s']", visibleText);
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
+        }
+    }
+
+    public void selectNativeDropdownByVisibleText(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+        
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            Select dropdown = new Select(dropdownElement);
+            dropdown.selectByVisibleText(visibleText);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
+        }
+    }
+
+    // Utility methods
+    public boolean successNotification() {
+        By successToast = By.cssSelector(".toast-success");
+        try {
+            waitForElementVisibility(successToast);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // Error handling helper
+    private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
+        try {
+            return waitAction.get();
+        } catch (NoSuchElementException e) {
+            throw new RuntimeException("Element not found. " + errorMessage, e);
+        } catch (TimeoutException e) {
+            throw new RuntimeException("Timeout occurred. " + errorMessage, e);
+        } catch (ElementNotInteractableException e) {
+            throw new RuntimeException("Element not interactable. " + errorMessage, e);
+        } catch (StaleElementReferenceException e) {
+            throw new RuntimeException("Stale element reference. " + errorMessage, e);
+        } catch (Exception e) {
+            throw new RuntimeException("Unexpected error. " + errorMessage, e);
+        }
+    }
+}

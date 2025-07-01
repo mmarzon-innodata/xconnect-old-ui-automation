@@ -15,7 +15,7 @@ public class BankAccountInfoPage extends BasePage {
     private final By saveButton = By.xpath("//*[@id=\"frmBankAccount\"]/div[7]/div/button");
     private final By bankAccountTab = By.id("BankAccount-Tab");
 
-    public BankAccountInfoPage(WebDriver driver) { super(driver);}
+    public BankAccountInfoPage() { super();}
 
     public void navigateToBankAccountInfoTab(){
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

@@ -104,6 +104,8 @@
             <artifactId>webdrivermanager</artifactId>
             <version>${driverManager.version}</version>
         </dependency>
+
+        <!-- Video Recording -->
         <dependency>
             <groupId>org.jcodec</groupId>
             <artifactId>jcodec</artifactId>
@@ -115,12 +117,20 @@
             <version>0.2.5</version>
         </dependency>
 
+        <!-- Screenshot -->
         <dependency>
             <groupId>ru.yandex.qatools.ashot</groupId>
             <artifactId>ashot</artifactId>
             <version>1.5.4</version>
         </dependency>
 
+        <!-- Annotations -->
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>RELEASE</version>
+            <scope>compile</scope>
+        </dependency>
 
     </dependencies>
 
@@ -136,23 +146,34 @@
                 </configuration>
             </plugin>
 
-            <!-- Surefire for TestNG + Cucumber + Allure -->
+            <!-- FIXED: Surefire for TestNG + Cucumber + Allure -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.1.2</version>
                 <configuration>
-                    <parallel>classes</parallel>
+                    <!-- CRITICAL: Use 'tests' for parallel execution to ensure TestNG parameters work -->
+                    <parallel>tests</parallel>
                     <threadCount>4</threadCount>
                     <suiteXmlFiles>
                         <suiteXmlFile>testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <useFile>true</useFile>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+
+                    <!-- CRITICAL: Only set non-conflicting system properties -->
+                    <!-- DO NOT set browser or execution.mode here - let TestNG XML handle it -->
                     <systemPropertyVariables>
-                        <browser>${browser}</browser>
                         <allure.results.directory>target/allure-results</allure.results.directory>
                     </systemPropertyVariables>
+
+                    <!-- CRITICAL: Preserve TestNG parameter passing -->
+                    <properties>
+                        <property>
+                            <name>usedefaultlisteners</name>
+                            <value>false</value>
+                        </property>
+                    </properties>
                 </configuration>
             </plugin>
 

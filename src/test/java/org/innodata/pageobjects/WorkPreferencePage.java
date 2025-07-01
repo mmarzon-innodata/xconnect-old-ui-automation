@@ -16,8 +16,8 @@ public class WorkPreferencePage extends BasePage {
     private final By nextButton = By.xpath("(//button[text()='Next'])[4]");
     private final By successMessage = By.xpath("//div[contains(text(), 'The record is successfully updated')]");
 
-    public WorkPreferencePage(WebDriver driver) {
-        super(driver);
+    public WorkPreferencePage() {
+        super();
     }
 
     public void navigateToWorkPreferencesTab() {

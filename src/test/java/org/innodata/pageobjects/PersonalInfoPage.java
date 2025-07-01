@@ -23,7 +23,7 @@ public class PersonalInfoPage extends BasePage {
     private final By nextButton = By.xpath("(//button[text()='Next'])[1]");
     private final By personalInfoTabButton = By.id("Personal-Tab");
 
-    public PersonalInfoPage(WebDriver driver) { super(driver);}
+    public PersonalInfoPage() { super();}
 
     public void navigateToPersonalInfoTab() {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

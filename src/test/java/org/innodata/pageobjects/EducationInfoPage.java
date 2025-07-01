@@ -34,8 +34,8 @@ public class EducationInfoPage extends BasePage {
     private final By closeButton = By.xpath("(//button[text()='Close'])[10]");
     private final By nextButton = By.xpath("//button[@onclick='MovetoBankInfo()']");
 
-    public EducationInfoPage(WebDriver driver) {
-        super(driver);
+    public EducationInfoPage() {
+        super();
     }
 
     public void navigateToEducationTab() {

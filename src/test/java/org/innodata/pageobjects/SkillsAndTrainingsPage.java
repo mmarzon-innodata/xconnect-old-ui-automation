@@ -29,7 +29,7 @@ public class SkillsAndTrainingsPage extends BasePage {
     private final By emptySkillNotification = By.xpath("//div[contains(text(), 'Please select a skill before saving')]");
 
 
-    public SkillsAndTrainingsPage(WebDriver driver) { super(driver); }
+    public SkillsAndTrainingsPage() { super(); }
 
     public void navigateToSkillTrainingTab() {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

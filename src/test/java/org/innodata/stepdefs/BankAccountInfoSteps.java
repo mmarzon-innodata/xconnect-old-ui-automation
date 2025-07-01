@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.BankAccountInfoPage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -12,11 +13,12 @@ import org.openqa.selenium.WebDriver;
 import java.util.Map;
 
 public class BankAccountInfoSteps {
+    private final TestContext testContext;
     private final BankAccountInfoPage bankAccountInfoPage;
 
     public BankAccountInfoSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        bankAccountInfoPage = new BankAccountInfoPage(driver);
+        this.testContext = TestContext.getInstance();
+        this.bankAccountInfoPage = new BankAccountInfoPage();
     }
 
     @Given("I am in the Bank Account Info Tab")
