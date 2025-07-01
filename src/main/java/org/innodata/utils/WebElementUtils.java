@@ -143,23 +143,31 @@ public class WebElementUtils {
     public void enterText(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");
         Assert.assertNotNull(text, "Text cannot be null");
-        
+
         try {
             WebElement element = waitForElementVisibility(locator);
+
+            // Scroll and focus the element using JavaScript
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
+
+            // Optional: click if needed (only after focus)
+            element.click();
+
+            // Clear via Actions
             Actions actions = new Actions(driver);
-            actions.moveToElement(element)
-                    .click()
-                    .keyDown(Keys.CONTROL)
+            actions.keyDown(Keys.CONTROL)
                     .sendKeys("a")
                     .keyUp(Keys.CONTROL)
                     .sendKeys(Keys.DELETE)
                     .sendKeys(text)
-                    .build()
                     .perform();
+
         } catch (Exception e) {
-            throw new RuntimeException("Failed to enter text: " + locator, e);
+            throw new RuntimeException("Failed to enter text into: " + locator, e);
         }
     }
+
 
     public void enterTextSimple(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");

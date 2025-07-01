@@ -43,10 +43,9 @@ public class PersonalInfoSteps {
     public void iFillInTheContactsDetails(DataTable dataTable) {
         Map<String, String> personalDetails = dataTable.asMaps().getFirst();
 
-        String emailAddress = personalDetails.get("emailAddress");
         String phoneNumber = personalDetails.get("phoneNumber");
 
-        personalInfoPage.enterContactDetails(emailAddress, phoneNumber);
+        personalInfoPage.enterContactDetails(phoneNumber);
     }
 
     @And("I fill-in the address details")

@@ -52,6 +52,4 @@ public class BoxProfileSteps {
     public void theProfilePhotoShouldBeAvailable(String photoFile) {
         boxProfilePage.verifyTheUploadedPhotoFile(photoFile);
     }
-
-
 }

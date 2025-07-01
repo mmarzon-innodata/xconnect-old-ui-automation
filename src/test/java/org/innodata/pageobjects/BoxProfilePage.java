@@ -17,6 +17,7 @@ public class BoxProfilePage extends BasePage {
     private final By profilePhotoImage = By.id("FreelancerPhoto");
     private final By uploadPhotoFile = By.cssSelector("input#photo");
     private final By uploadPhotoButton = By.xpath("(//button[text()='Upload'])[1]");
+    private final By uploadCloseButton = By.xpath("(//button[text()='Close'])[1]");
 
     // Upload CV locators
     private final By profilePercentage = By.xpath("(//div[@id='progressBar'])[1]");
@@ -61,6 +62,7 @@ public class BoxProfilePage extends BasePage {
         verifyFilesExist(Collections.singletonList(file));
         uploadFiles(uploadPhotoFile, Collections.singletonList(file));
         click(uploadPhotoButton);
+        waitUntilElementNotVisible(uploadCloseButton);
     }
 
     public void verifyTheUploadedPhotoFile(String file) {
