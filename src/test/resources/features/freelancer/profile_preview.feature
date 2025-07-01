@@ -1,5 +1,6 @@
 Feature: Profile Preview or Public View
 
+  @freelancer
   Scenario: Verify the public view or the profile view information
     Given I am in the profile page
     Then I fill-in the personal details

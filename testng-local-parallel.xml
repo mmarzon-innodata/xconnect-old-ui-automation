@@ -4,22 +4,26 @@
     <!-- CRITICAL: Each test must have unique name and different browser parameter -->
 
     <!-- Chrome Tests - Freelancer -->
-<!--    <test name="Chrome-Freelancer-Tests" preserve-order="false">-->
-<!--        <parameter name="browser" value="chrome"/>-->
-<!--        <parameter name="execution.mode" value="local"/>-->
-<!--        <parameter name="headless" value="false"/>-->
-<!--        <classes>-->
-<!--            <class name="org.innodata.runners.TestRunFreelancerSide"/>-->
-<!--        </classes>-->
-<!--    </test>-->
-
-    <!-- Edge Tests - Admin -->
-    <test name="Edge-Admin-Tests" preserve-order="false">
-        <parameter name="browser" value="firefox"/>
+    <test name="Chrome-Freelancer-Regression-Tests" preserve-order="false">
+        <parameter name="browser" value="chrome"/>
         <parameter name="execution.mode" value="local"/>
         <parameter name="headless" value="false"/>
         <classes>
             <class name="org.innodata.runners.TestRunFreelancerSide"/>
+            <class name="org.innodata.runners.TestRunAdminSide"/>
+            <class name="org.innodata.runners.TestRunMixedContext"/>
+        </classes>
+    </test>
+
+    <!-- Edge Tests - Freelancer -->
+    <test name="Edge-Freelancer-Regression-Tests" preserve-order="false">
+        <parameter name="browser" value="edge"/>
+        <parameter name="execution.mode" value="local"/>
+        <parameter name="headless" value="false"/>
+        <classes>
+            <class name="org.innodata.runners.TestRunFreelancerSide"/>
+            <class name="org.innodata.runners.TestRunAdminSide"/>
+            <class name="org.innodata.runners.TestRunMixedContext"/>
         </classes>
     </test>
 

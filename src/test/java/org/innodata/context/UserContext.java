@@ -69,39 +69,20 @@ public class UserContext {
     private void authenticateAdmin(String baseUrl) {
         String adminPhpSession = TestConfigManager.getAdminPhpSessId();
         
-        driver.get(baseUrl + "/admin");
+        driver.get(baseUrl + "/dashboard");
         driver.manage().addCookie(new Cookie.Builder("PHPSESSID", adminPhpSession).path("/").build());
-        driver.get(baseUrl + "/admin");
-        
-        // Verify admin authentication - try multiple possible selectors
-        try {
-            verifyAuthentication(By.cssSelector(".admin-header"), "Admin");
-        } catch (Exception e1) {
-            try {
-                verifyAuthentication(By.cssSelector(".admin-nav"), "Admin");
-            } catch (Exception e2) {
-                try {
-                    verifyAuthentication(By.cssSelector("nav.admin-navbar"), "Admin");
-                } catch (Exception e3) {
-                    // Fallback - check if URL contains admin or page title
-                    if (driver.getCurrentUrl().contains("/admin") || 
-                        driver.getTitle().toLowerCase().contains("admin")) {
-                        System.out.println("Admin authentication verified via URL/title");
-                        return;
-                    }
-                    throw new RuntimeException("Admin authentication failed", e3);
-                }
-            }
-        }
+        driver.get(baseUrl + "/dashboard");
+
+        verifyAuthentication(By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body"), "Admin");
     }
 
     private void authenticateClient(String baseUrl) {
         String clientPhpSession = TestConfigManager.getClientPhpSessId();
-        
+
         driver.get(baseUrl + "/client");
         driver.manage().addCookie(new Cookie.Builder("PHPSESSID", clientPhpSession).path("/").build());
         driver.get(baseUrl + "/client");
-        
+
         // Verify client authentication
         try {
             verifyAuthentication(By.cssSelector(".client-header"), "Client");

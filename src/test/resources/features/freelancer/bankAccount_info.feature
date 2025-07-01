@@ -1,4 +1,6 @@
 Feature: Bank Account Info Feature
+
+  @freelancer
   Scenario Outline: Verify that the user can add back account info
     Given I am in the Bank Account Info Tab
     Then I enter all the fields
@@ -11,6 +13,7 @@ Feature: Bank Account Info Feature
       | beneficiaryName | beneficiaryAddress | accountNumber | bankName       | bankAddress       | swiftCode |
       | John Doe        | 123 Elm Street     | 1234567890    | ABC Bank       | 456 Oak Avenue    | ABCDUS33  |
 
+  @freelancer
     Scenario Outline: Verify that the user can update the bank account information
       Given I am in the Bank Account Info Tab
       Then I modify the bank details

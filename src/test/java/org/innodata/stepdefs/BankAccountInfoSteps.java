@@ -7,8 +7,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
 import org.innodata.pageobjects.BankAccountInfoPage;
-import org.innodata.utils.DriverFactory;
-import org.openqa.selenium.WebDriver;
 
 import java.util.Map;
 
