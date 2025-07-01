@@ -11,12 +11,13 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class AddAndVerifyLanguageSteps {
-    private final TestContext testContext;
     private final AddAndVerifyLanguage addAndVerifyLanguage;
+    private final WebDriver driver;
 
     public AddAndVerifyLanguageSteps() {
-        this.testContext = TestContext.getInstance();
+        TestContext testContext = TestContext.getInstance();
         this.addAndVerifyLanguage = new AddAndVerifyLanguage();
+        this.driver = testContext.getDriver();
     }
 
     @Given("I am on the Language Known tab")
@@ -44,7 +45,7 @@ public class AddAndVerifyLanguageSteps {
 
     @And("I refresh the page or navigate back to Language Known tab")
     public void iRefreshOrNavigateBack() {
-        addAndVerifyLanguage.navigateToLanguageTab();
+        driver.navigate().refresh();
         addAndVerifyLanguage.clickLanguageTab(); 
     }
 
