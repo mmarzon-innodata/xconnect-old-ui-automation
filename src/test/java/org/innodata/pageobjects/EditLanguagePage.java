@@ -92,7 +92,7 @@ public class EditLanguagePage extends BasePage{
         }
     }
 
-    public String mapProficiencyLabel(String label) {
+    private String mapProficiencyLabel(String label) {
         return switch (label) {
             case "Advanced" -> "C1";
             case "Upper-intermediate" -> "B2";

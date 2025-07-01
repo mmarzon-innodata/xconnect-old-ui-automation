@@ -42,8 +42,7 @@ public class PersonalInfoPage extends BasePage {
         selectDropdownByVisibleText(civilStatusSelect, civilStatus);
     }
 
-    public void enterContactDetails(String emailAddress, String phoneNumber) {
-        enterText(emailAddressInput, emailAddress);
+    public void enterContactDetails(String phoneNumber) {
         enterText(phoneNumberInput, phoneNumber);
     }
 
