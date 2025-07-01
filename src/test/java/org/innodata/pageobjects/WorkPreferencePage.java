@@ -66,6 +66,11 @@ public class WorkPreferencePage extends BasePage {
         }
     }
 
+    public void clickToSave() {
+        clickNextButtonAndVerify();
+        navigateToWorkPreferencesTab();
+    }
+
     private String getValue(By locator) {
         return waitForElementVisibility(locator).getAttribute("value");
     }

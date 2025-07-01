@@ -1,4 +1,6 @@
 Feature: Education Tab Feature
+
+  @freelancer
   Scenario Outline: Verify that the user can add education history
     Given I am in the Education Tab Feature
     Then I click Add New Education button
@@ -12,44 +14,47 @@ Feature: Education Tab Feature
       |school|address|course|major|field|highestLevel|gpa|yearGraduated|
       |CTU|Cebu City|BSIT|Computer Programming|Information Technology|Bachelor|90|2023|
 
-    Scenario Outline: Verify that the user can edit the added education history
-      Given I am in the Education Tab Feature
-      Then I click the edit education history button
-      When I modify the education history details
+  @freelancer
+  Scenario Outline: Verify that the user can edit the added education history
+    Given I am in the Education Tab Feature
+    Then I click the edit education history button
+    When I modify the education history details
       |course|highestLevel|
       |<course>|<highestLevel>|
-      And I click on save button
-      Then I should see a success message for my added education
-      Then I should see the updated education history
+    And I click on save button
+    Then I should see a success message for my added education
+    Then I should see the updated education history
       |course|highestLevel|
       |<course>|<highestLevel>|
 
-      Examples:
+    Examples:
       |course|highestLevel|
       |Computer Science|Masteral|
 
-    Scenario Outline: Verify that the user can delete education history
-      Given I am in the Education Tab Feature
-      When I click the delete education details
+  @freelancer
+  Scenario Outline: Verify that the user can delete education history
+    Given I am in the Education Tab Feature
+    When I click the delete education details
       |course|
       |<course>|
-      Then The "<course>" should no longer display in the list
-      And I should see a success message for deletion of education details
+    Then The "<course>" should no longer display in the list
+    And I should see a success message for deletion of education details
 
-      Examples:
-        |course|
-        |Computer Science|
+    Examples:
+      |course|
+      |Computer Science|
 
-    Scenario Outline: Verify that the user cannot add empty education history
-      Given I am in the Education Tab Feature
-      Then I click Add New Education button
-      When I fill-in missing education details
+  @freelancer
+  Scenario Outline: Verify that the user cannot add empty education history
+    Given I am in the Education Tab Feature
+    Then I click Add New Education button
+    When I fill-in missing education details
         |school|address|course|major|field|highestLevel|gpa|yearGraduated|
         |<school>|<address>|<course>|<major>|<field>|<highestLevel>|<gpa>|<yearGraduated>|
-      And I click on save button
-      Then I should see an error message when adding empty fields
+    And I click on save button
+    Then I should see an error message when adding empty fields
 
-      Examples:
+    Examples:
         |school|address|course|major|field|highestLevel|gpa|yearGraduated|
         |[empty]|Cebu City|BSIT|Computer Programming|Information Technology|Bachelor|90|2023|
 

@@ -1,5 +1,6 @@
 Feature: Job Title, Profile Overview
 
+  @freelancer
   Scenario Outline: Verify and update the profile job title
     When I am in the profile page
     And update the job title '<updateJobTitle>'
@@ -11,6 +12,7 @@ Feature: Job Title, Profile Overview
     | Software QA Engineer    |
     | Quality Analyst         |
 
+  @freelancer
   Scenario Outline: Verify that the user can update profile overview
     When I am in the profile page
     And update the profile overview to '<updateProfileOverview>'
@@ -22,6 +24,7 @@ Feature: Job Title, Profile Overview
     | This a second test update of the profile overview |
     | This a third test update of the profile overview |
 
+  @freelancer
   Scenario Outline: Verify that user can upload profile photo
     When I am in the profile page
     And upload the profile photo '<photoFile>'

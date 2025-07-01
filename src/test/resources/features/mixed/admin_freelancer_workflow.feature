@@ -1,7 +1,7 @@
 Feature: Mixed Admin and Freelancer Workflow
 
   @mixed
-  Scenario: Admin approves freelancer profile after freelancer completes it
+  Scenario: Freelancer profile after freelancer completes it
     # Freelancer creates profile
     Given I am logged in as a freelancer
     And I am in the personal info tab

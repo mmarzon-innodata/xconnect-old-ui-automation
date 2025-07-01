@@ -64,6 +64,9 @@ public class WorkPreferenceSteps {
     @Then("click the next button of work pref and verify")
     public void clickTheNextButtonToSaveAndVerifySuccess() { workPreferencePage.clickNextButtonAndVerify(); }
 
+    @Then("click the next button to save")
+    public void clickTheNextButtonToSave() { workPreferencePage.clickToSave(); }
+
     @And("I verify the availability details")
     public void iVerifyAvailabilityDetails(DataTable dataTable) {
         Map<String, String> availability = dataTable.asMaps().getFirst();

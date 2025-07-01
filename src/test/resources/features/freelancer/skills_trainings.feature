@@ -1,5 +1,6 @@
 Feature: Skills and Trainings Tab Feature
 
+  @freelancer
   Scenario Outline: Verify that the user can add skills/training
     When I am in the skill training tab
     Then add the new skill by clicking the add new button
@@ -13,6 +14,7 @@ Feature: Skills and Trainings Tab Feature
     | skill | proficiency |
     | tango | Advanced  |
 
+  @freelancer
   Scenario Outline: Verify that the user can edit the added skills/training.
     When I am in the skill training tab
     Then click the edit icon on the desired '<skill>'
@@ -26,6 +28,7 @@ Feature: Skills and Trainings Tab Feature
       | skill | proficiency | skillReplacement |
       | tango | Advanced    | tangoStar        |
 
+  @freelancer
   Scenario Outline: Verify that the user can delete skills/training.
     When I am in the skill training tab
     Then click the delete icon on the desired '<skill>'
@@ -36,6 +39,7 @@ Feature: Skills and Trainings Tab Feature
       | skill | proficiency |
       | tangoStar | Advanced    |
 
+  @freelancer
   Scenario: Verify that the user cannot add empty skills.
     When I am in the skill training tab
     Then add the new skill by clicking the add new button

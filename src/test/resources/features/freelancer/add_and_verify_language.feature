@@ -1,5 +1,6 @@
 Feature: Language Known Tab Feature
 
+  @freelancer
   Scenario Outline: Verify user can add new language
     Given I am on the Language Known tab
     And I click Add New Language
@@ -13,6 +14,7 @@ Feature: Language Known Tab Feature
       | Filipino | Advanced        | Native      |
       | English  | Advanced        | Non-Native  |
 
+  @freelancer
   Scenario Outline: Verify the added language details are correctly displayed
     Given I am on the Language Known tab
     And I click Add New Language

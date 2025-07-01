@@ -1,4 +1,6 @@
 Feature: Personal Info Tab Feature
+
+  @freelancer
   Scenario Outline: Fill and Verify Personal Info Tab
     Given I am in the personal info tab
     Then I fill-in the personal details

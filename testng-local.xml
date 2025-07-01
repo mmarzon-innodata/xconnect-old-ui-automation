@@ -5,25 +5,14 @@
     <parameter name="execution.mode" value="local"/>
     <parameter name="headless" value="false"/>
 
-    <!-- Chrome Local Tests -->
-<!--    <test name="Chrome Local - Freelancer Tests">-->
-<!--        <parameter name="browser" value="chrome"/>-->
-<!--        <parameter name="execution.mode" value="local"/>-->
-<!--        <classes>-->
-<!--            <class name="org.innodata.runners.TestRunFreelancerSide"/>-->
-<!--            <class name="org.innodata.runners.TestRunAdminSide"/>-->
-<!--            <class name="org.innodata.runners.TestRunMixedContext"/>-->
-<!--        </classes>-->
-<!--    </test>-->
-
     <!-- Firefox Local Tests -->
     <test name="Firefox Local - Admin Tests">
         <parameter name="browser" value="firefox"/>
         <parameter name="execution.mode" value="local"/>
         <classes>
             <class name="org.innodata.runners.TestRunFreelancerSide"/>
-<!--            <class name="org.innodata.runners.TestRunAdminSide"/>-->
-<!--            <class name="org.innodata.runners.TestRunMixedContext"/>-->
+            <class name="org.innodata.runners.TestRunAdminSide"/>
+            <class name="org.innodata.runners.TestRunMixedContext"/>
         </classes>
     </test>
 

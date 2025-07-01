@@ -1,5 +1,6 @@
 Feature: Work Preferences Tab Feature
 
+  @freelancer
   Scenario Outline: Fill and Verify Work Preferences Tab
     Given I am in the work preferences tab
 

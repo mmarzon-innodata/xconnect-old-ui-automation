@@ -1,4 +1,6 @@
 Feature: Edit Language Known
+
+  @freelancer
   Scenario Outline: Changes should be saved and reflected in the UI
     Given I am in the Language Known Tab
     Then I click the edit button
@@ -14,6 +16,7 @@ Feature: Edit Language Known
       | language | proficiency |
       | Japanese    | Advanced  |
 
+  @freelancer
   Scenario Outline: Language should be deletable from the list
     Given I am in the Language Known Tab
     Then I click the delete button
