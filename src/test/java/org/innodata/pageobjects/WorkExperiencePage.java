@@ -22,7 +22,7 @@ public class WorkExperiencePage extends BasePage{
    private final By nextButton = By.xpath("//button[@onclick='MovetoSkills()']");
    private final By closeButton = By.xpath("(//button[text()='Close'])[6]");
 
-    public WorkExperiencePage(WebDriver driver) { super(driver);}
+    public WorkExperiencePage() { super();}
 
     public void navigateToLanguageKnownTab(){
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

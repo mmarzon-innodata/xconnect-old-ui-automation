@@ -6,6 +6,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.EditLanguagePage;
 import org.innodata.pageobjects.WorkExperiencePage;
 import org.innodata.utils.DriverFactory;
@@ -16,10 +17,11 @@ import java.util.Map;
 
 public class WorkExperienceSteps {
     private final WorkExperiencePage workExperiencePage;
+    private final TestContext testContext;
 
     public WorkExperienceSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        workExperiencePage = new WorkExperiencePage(driver);
+        this.testContext = TestContext.getInstance();
+        this.workExperiencePage = new WorkExperiencePage();
     }
     private String resolveEmpty(String value) {
         return "[empty]".equalsIgnoreCase(value.trim()) ? "" : value;

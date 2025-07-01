@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.WorkPreferencePage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -14,10 +15,11 @@ import java.util.Map;
 
 public class WorkPreferenceSteps {
     private final WorkPreferencePage workPreferencePage;
+    private final TestContext testContext;
 
     public WorkPreferenceSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        workPreferencePage = new WorkPreferencePage(driver);
+        this.testContext = TestContext.getInstance();
+        this.workPreferencePage = new WorkPreferencePage();
     }
 
     @Given("I am in the work preferences tab")

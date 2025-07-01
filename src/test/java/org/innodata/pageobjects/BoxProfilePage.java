@@ -41,7 +41,7 @@ public class BoxProfilePage extends BasePage {
     private final By profileOverviewParagraph = By.id("dpProfileOverview");
     private final By profileOverviewSuccessMessage = By.xpath("//div[contains(text(), 'The Profile Overview has been saved successfully')]");
 
-    public BoxProfilePage(WebDriver driver) { super(driver); }
+    public BoxProfilePage() { super(); }
 
     public void navigateToProfilePage() {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

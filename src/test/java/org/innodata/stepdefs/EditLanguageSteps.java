@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.EditLanguagePage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -16,13 +17,12 @@ import org.openqa.selenium.NoSuchElementException;
 import java.util.Map;
 
 public class EditLanguageSteps {
-    private WebDriver driver;
+    private final TestContext testContext;
     private EditLanguagePage editLanguagePage;
 
     public EditLanguageSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        this.driver = driver;
-        editLanguagePage = new EditLanguagePage(driver);
+        this.testContext = TestContext.getInstance();
+        editLanguagePage = new EditLanguagePage();
     }
 
 

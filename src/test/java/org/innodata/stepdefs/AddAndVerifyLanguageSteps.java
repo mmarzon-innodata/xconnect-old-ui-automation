@@ -4,18 +4,19 @@ import java.util.Map;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.AddAndVerifyLanguage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class AddAndVerifyLanguageSteps {
-    private final WebDriver driver;
+    private final TestContext testContext;
     private final AddAndVerifyLanguage addAndVerifyLanguage;
 
     public AddAndVerifyLanguageSteps() {
-        this.driver = DriverFactory.getDriver("chrome");
-        this.addAndVerifyLanguage = new AddAndVerifyLanguage(this.driver);
+        this.testContext = TestContext.getInstance();
+        this.addAndVerifyLanguage = new AddAndVerifyLanguage();
     }
 
     @Given("I am on the Language Known tab")
@@ -41,7 +42,7 @@ public class AddAndVerifyLanguageSteps {
 
     @And("I refresh the page or navigate back to Language Known tab")
     public void iRefreshOrNavigateBack() {
-        driver.navigate().refresh();
+        addAndVerifyLanguage.navigateToLanguageTab();
         addAndVerifyLanguage.clickLanguageTab(); 
     }
 

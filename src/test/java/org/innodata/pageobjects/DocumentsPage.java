@@ -20,7 +20,7 @@ public class DocumentsPage extends BasePage {
     private final By successfulDeleteMessage = By.xpath("//div[contains(text(), 'The document has deleted successfully')]");
     private final By saveAndPreviewButton = By.xpath("//a[contains(text(), 'Save & Preview')]");
 
-    public DocumentsPage(WebDriver driver) { super(driver); }
+    public DocumentsPage() { super(); }
 
     public void navigateToDocumentsTab() {
         navigateTo(TestConfigManager.getUrl() + "/UserProfile");

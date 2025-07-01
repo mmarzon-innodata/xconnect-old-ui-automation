@@ -3,16 +3,18 @@ package org.innodata.stepdefs;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.BoxProfilePage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
 
 public class BoxProfileSteps {
     private final BoxProfilePage boxProfilePage;
+    private final TestContext testContext;
 
     public BoxProfileSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        boxProfilePage = new BoxProfilePage(driver);
+        this.testContext = TestContext.getInstance();
+        this.boxProfilePage = new BoxProfilePage();
     }
 
     @When("I am in the profile page")

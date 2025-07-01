@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import org.innodata.context.TestContext;
 import org.innodata.pageobjects.PersonalInfoPage;
 import org.innodata.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
@@ -11,13 +12,12 @@ import org.openqa.selenium.WebDriver;
 import java.util.Map;
 
 public class PersonalInfoSteps {
-    private WebDriver driver;
-    private PersonalInfoPage personalInfoPage;
+    private final TestContext testContext;
+    private final PersonalInfoPage personalInfoPage;
 
     public PersonalInfoSteps() {
-        WebDriver driver = DriverFactory.getDriver("chrome");
-        this.driver = driver;
-        personalInfoPage = new PersonalInfoPage(driver);
+        this.testContext = TestContext.getInstance();
+        this.personalInfoPage = new PersonalInfoPage();
     }
 
     @Given("I am in the personal info tab")
