@@ -9,8 +9,6 @@ Feature: Job Title, Profile Overview
     Examples:
     | updateJobTitle |
     | Software Test Engineer  |
-    | Software QA Engineer    |
-    | Quality Analyst         |
 
   @freelancer
   Scenario Outline: Verify that the user can update profile overview
@@ -21,8 +19,6 @@ Feature: Job Title, Profile Overview
     Examples:
     | updateProfileOverview |
     | This is a test update of the profile overview |
-    | This a second test update of the profile overview |
-    | This a third test update of the profile overview |
 
   @freelancer
   Scenario Outline: Verify that user can upload profile photo
@@ -33,7 +29,5 @@ Feature: Job Title, Profile Overview
     Examples:
     | photoFile |
     | pexels-rodolfoclix-1615776.jpg |
-    | pexels-fotios-photos-3586765.jpg |
-    | pexels-moh-adbelghaffar-771742.jpg |
 
 

@@ -12,7 +12,7 @@ Feature: Skills and Trainings Tab Feature
 
     Examples:
     | skill | proficiency |
-    | tango | Advanced  |
+    | Playwright | Advanced  |
 
   @freelancer
   Scenario Outline: Verify that the user can edit the added skills/training.
@@ -26,18 +26,17 @@ Feature: Skills and Trainings Tab Feature
 
     Examples:
       | skill | proficiency | skillReplacement |
-      | tango | Advanced    | tangoStar        |
+      | Playwright  | Advanced    | Cypress        |
 
   @freelancer
   Scenario Outline: Verify that the user can delete skills/training.
     When I am in the skill training tab
-    Then click the delete icon on the desired '<skill>'
-    And click the delete button of the prompt message
+    And click the delete icon on the desired '<skill>'
     Then a pop up-notification should be display for the success deletion
 
     Examples:
       | skill | proficiency |
-      | tangoStar | Advanced    |
+      | Cypress | Advanced    |
 
   @freelancer
   Scenario: Verify that the user cannot add empty skills.

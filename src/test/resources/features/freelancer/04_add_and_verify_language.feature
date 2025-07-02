@@ -12,7 +12,7 @@ Feature: Language Known Tab Feature
     Examples:
       | language | proficiency     | speakerType |
       | Filipino | Advanced        | Native      |
-      | English  | Advanced        | Non-Native  |
+      | English  | Upper-intermediate        | Non-Native  |
 
   @freelancer
   Scenario Outline: Verify the added language details are correctly displayed
@@ -28,6 +28,6 @@ Feature: Language Known Tab Feature
 
     Examples:
       | language | proficiency | speakerType |
-      | Filipino | Advanced    | Native      |
-      | English  | Advanced    | Non-Native  |
+      | Filipino | Intermediate    | Native      |
+      | English  | Pre-intermediate    | Non-Native  |
 

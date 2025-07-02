@@ -64,10 +64,8 @@ public class EducationInfoPage extends BasePage {
 
     public void verifySuccessNotif() {
         try {
-            Thread.sleep(1000);
-            WebElement toast = waitForElementVisibility(successNotification);
-            System.out.println("Toast Message: " + toast.getText());
-            Assert.assertTrue(toast.isDisplayed(), "Success notification was not displayed");
+            Assert.assertTrue(isElementVisible(successNotification),
+                    "Success notification was not displayed");
         } catch (Exception e) {
             Assert.fail("Success message did not appear. Exception: " + e.getMessage());
         }

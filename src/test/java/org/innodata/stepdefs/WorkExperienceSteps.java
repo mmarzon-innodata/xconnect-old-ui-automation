@@ -48,10 +48,10 @@ public class WorkExperienceSteps {
 
     }
     @And("I will click the save button")
-    public void iClickSaveButton(){
-        workExperiencePage.clickingSaveButton();
-        workExperiencePage.clickingCloseButton();
-    }
+    public void iClickSaveButton(){ workExperiencePage.clickingSaveButton(); }
+
+    @And("click the close button of work experience")
+    public void clickTheCloseButtonOfWorkExperience() { workExperiencePage.clickingCloseButton(); }
 
     @And("click the next button of work experience")
     public void clickTheNextButtonOfWorkExperience() { workExperiencePage.clickNextButton(); }

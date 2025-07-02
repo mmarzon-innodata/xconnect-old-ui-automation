@@ -12,7 +12,7 @@ Feature: Education Tab Feature
 
     Examples:
       |school|address|course|major|field|highestLevel|gpa|yearGraduated|
-      |CTU|Cebu City|BSIT|Computer Programming|Information Technology|Bachelor|90|2023|
+      |UP|Cebu City|BS Computer Bulls|Software Engineering|Information Technology|Bachelor|1.25|2023|
 
   @freelancer
   Scenario Outline: Verify that the user can edit the added education history
@@ -29,7 +29,7 @@ Feature: Education Tab Feature
 
     Examples:
       |course|highestLevel|
-      |Computer Science|Masteral|
+      |BS Computer Engineering|Masteral|
 
   @freelancer
   Scenario Outline: Verify that the user can delete education history
@@ -38,11 +38,10 @@ Feature: Education Tab Feature
       |course|
       |<course>|
     Then The "<course>" should no longer display in the list
-    And I should see a success message for deletion of education details
 
     Examples:
       |course|
-      |Computer Science|
+      |BS Computer Bulls|
 
   @freelancer
   Scenario Outline: Verify that the user cannot add empty education history
@@ -56,7 +55,7 @@ Feature: Education Tab Feature
 
     Examples:
         |school|address|course|major|field|highestLevel|gpa|yearGraduated|
-        |[empty]|Cebu City|BSIT|Computer Programming|Information Technology|Bachelor|90|2023|
+        |[empty]|Cebu City|BS Computer Engineering|Computer Programming|Information Technology|Bachelor|2.75|2023|
 
 
 

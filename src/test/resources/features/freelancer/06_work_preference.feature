@@ -31,4 +31,4 @@ Feature: Work Preferences Tab Feature
 
     Examples:
       | hoursPerDay | schedule     | rate  | ratePref | jobInterests        | jobInterests2 |
-      | 8           | Night Shift  | 100.0 | per Hour | Accounting  | Agriculture   |
+      | 8           | Night Shift  | 100 | per Hour | Accounting  | Agriculture   |

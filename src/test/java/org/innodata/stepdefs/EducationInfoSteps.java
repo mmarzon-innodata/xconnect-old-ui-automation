@@ -46,10 +46,10 @@ public class EducationInfoSteps {
                 field, highestLevel, gpa, yearGraduated);
     }
     @And("I click on save button")
-    public void iSaveEducationHistory(){
-        educationInfoTab.iClickOnTheSaveEducationButton();
-        educationInfoTab.iClickOnTheCloseEducationButton();
-    }
+    public void iSaveEducationHistory(){ educationInfoTab.iClickOnTheSaveEducationButton(); }
+
+    @And("click the close button of education")
+    public void clickTheCloseButtonOfEducation() { educationInfoTab.iClickOnTheCloseEducationButton(); }
 
     @And("click the next button of education")
     public void clickTheNextButtonOfEducation() { educationInfoTab.clickNextButton(); }
