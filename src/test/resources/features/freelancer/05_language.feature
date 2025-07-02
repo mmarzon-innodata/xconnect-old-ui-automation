@@ -3,7 +3,6 @@ Feature: Edit Language Known
   @freelancer
   Scenario Outline: Changes should be saved and reflected in the UI
     Given I am in the Language Known Tab
-    Then I click the edit button
     When I modify the language details
       |language| proficiency |
       |<language>| <proficiency> |

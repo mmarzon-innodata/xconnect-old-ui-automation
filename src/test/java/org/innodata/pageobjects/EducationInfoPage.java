@@ -71,43 +71,50 @@ public class EducationInfoPage extends BasePage {
         }
     }
 
-    public void iClickEditEducationButton() {
+    public void editEducation(String courseName) {
         int maxRetries = 3;
         boolean clicked = false;
 
+        String editIconXpath = String.format("//h3[contains(@class,'timeline-header') " +
+                "and contains(., '%s')]/i[contains(@class,'bi-pencil-square')]", courseName);
+
         for (int attempt = 1; attempt <= maxRetries; attempt++) {
             try {
-                boolean isEditButtonPresent = waitForElementVisibility(editEducationButton).isDisplayed();
-
-                if (isEditButtonPresent) {
-                    click(editEducationButton);
-                    clicked = true;
-                    break;
-                } else {
-                    click(educationTab);
-                }
+                WebElement element = waitForElementVisibility(By.xpath(editIconXpath));
+                element.click();
+                clicked = true;
+                break;
             } catch (Exception e) {
+                System.out.println("Attempt " + attempt + ": Failed to click edit icon for course '" + courseName + "'. Retrying...");
+                // Optional: Navigate back to education tab or refresh DOM if needed
                 click(educationTab);
             }
         }
 
         if (!clicked) {
-            Assert.fail("Failed to click the Edit Education button after 3 attempts.");
+            Assert.fail("Failed to click the edit icon for course '" + courseName + "' after 3 attempts.");
         }
     }
 
     public void updateEducationHistory(String course, String highestLevel) {
+        editEducation(course);
         enterText(courseInput, course);
         selectDropdownByVisibleText(selectHighestLevel, highestLevel);
     }
 
     public void isEducationHistoryUpdated(String expectedCourse, String expectedHighestLevel) {
+        String highestLevelXpath = String.format("//h3[contains(@class,'timeline-header') " +
+                "and contains(normalize-space(),'%s')]/ancestor::div[contains(@class,'timeline')]" +
+                "//div[@class='time-label']/span[@class='bg-info']", expectedCourse);
+
+        String courseNameXpath = String.format("//h3[contains(@class,'timeline-header') " +
+                "and contains(normalize-space(), '%s')]", expectedCourse);
+
         try {
-            String actualHighestLevel = waitForElementVisibility(highestLevelLocator).getText().trim();
-            String actualCourse = waitForElementVisibility(courseLocator).getText().trim();
+            String actualHighestLevel = waitForElementVisibility(By.xpath(highestLevelXpath)).getText().trim();
 
             Assert.assertEquals(actualHighestLevel, expectedHighestLevel, "Highest level did not update correctly.");
-            Assert.assertEquals(actualCourse, expectedCourse, "Course did not update correctly.");
+            Assert.assertTrue(isElementVisible(By.xpath(courseNameXpath)), "Course did not update correctly.");
         } catch (Exception e) {
             Assert.fail("Updated education history details were not found on the page. Exception: " + e.getMessage());
         }
@@ -118,17 +125,18 @@ public class EducationInfoPage extends BasePage {
         int maxRetries = 3;
         boolean clicked = false;
 
-        By deleteIconLocator = By.xpath(
-                "//*[@id='dvEducation']/div/div[2]/div/h3[contains(text(), '" + course + "')]/i[2]");
+        String deleteIconXpath = String.format("//h3[contains(@class,'timeline-header') " +
+                "and contains(., '%s')]/i[contains(@class,'bi-archive')]", course);
 
         for (int attempt = 1; attempt <= maxRetries; attempt++) {
             try {
-                WebElement element = waitForElementVisibility(deleteIconLocator);
+                WebElement element = waitForElementVisibility(By.xpath(deleteIconXpath));
                 element.click();
                 clicked = true;
                 break;
             } catch (Exception e) {
-                System.out.println("Attempt " + attempt + ": Failed to click delete icon for course '" + course + "'. Retrying...");
+                System.out.println("Attempt " + attempt + ": Failed to click delete icon for course '"
+                        + course + "'. Retrying...");
                 // Optional: Navigate back to education tab or refresh DOM if needed
                 click(educationTab);
             }
@@ -145,11 +153,10 @@ public class EducationInfoPage extends BasePage {
     }
 
     public void isEducationCourseDeleted(String course) {
-        By courseLocator = By.xpath("//*[@id='dvEducation']//h3[contains(normalize-space(), '" + course + "')]");
+        String courseXpath = String.format("//h3[contains(@class, 'timeline-header') " +
+                "and contains(., '%s')]", course);
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-            wait.until(ExpectedConditions.invisibilityOfElementLocated(courseLocator));
-            // If wait passes, course is deleted
+            waitUntilElementNotVisible(By.xpath(courseXpath));
         } catch (TimeoutException e) {
             Assert.fail("The course '" + course + "' is still visible after deletion attempt.");
         } catch (Exception e) {
