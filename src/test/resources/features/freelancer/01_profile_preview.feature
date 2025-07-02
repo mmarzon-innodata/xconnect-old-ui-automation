@@ -1,7 +1,7 @@
 Feature: Profile Feature Save And Preview/See Public View
 
   @freelancer
-  Scenario: Verify the information in the save and preview
+  Scenario: 1 - Verify the information in the save and preview
     Given I am in the profile page
     Then update the job title 'Quality Analyst'
     And update the profile overview to 'This a third test update of the profile overview'
@@ -38,17 +38,20 @@ Feature: Profile Feature Save And Preview/See Public View
       |jobTitle|companyName|dateJoined|dateLeft|jobDescription|
       |Automated Tester|Innodata Knowledge Services Inc.|2023|2025|Performed QA automation|
     And I will click the save button
+    And click the close button of work experience
     And click the next button of work experience
     Then add the new skill by clicking the add new button
     And filling up the add new skill form
       |skill|proficiency|
       |tango|Advanced|
+    And click the close button of skills training
     And click the next button of skill training
     Then I click Add New Education button
     And I input all the fields
       |school|address|course|major|field|highestLevel|gpa|yearGraduated|
       |CTU|Cebu City|BSIT|Computer Programming|Information Technology|Bachelor|90|2023|
     And I click on save button
+    And click the close button of education
     And click the next button of education
     Then I enter all the fields
       |beneficiaryName|beneficiaryAddress|accountNumber|bankName|bankAddress|swiftCode|
@@ -77,7 +80,7 @@ Feature: Profile Feature Save And Preview/See Public View
 
 
   @freelancer
-  Scenario: Verify the information in the see public view
+  Scenario: 2 - Verify the information in the see public view
     Given I am in the profile page
     When navigate to the see public view
     And verify the main profile section

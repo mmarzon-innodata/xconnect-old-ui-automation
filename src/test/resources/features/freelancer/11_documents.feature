@@ -12,7 +12,7 @@ Feature: Profile Documents Tab Feature
 
     Examples:
       | attachment | documentType | validityDate |
-      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |
+      | [MARVIN_MARZON] Resume (1).pdf | Resume | 10/10/2030 |
 
   @freelancer
   Scenario Outline: Verify that the user can view the uploaded attachments
@@ -23,7 +23,7 @@ Feature: Profile Documents Tab Feature
 
     Examples:
       | attachment | documentType | validityDate |
-      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |
+      | [MARVIN_MARZON] Resume (1).pdf | Resume | 10/10/2030 |
 
   @freelancer
   Scenario Outline: Verify that the user can delete uploaded attachments
@@ -37,4 +37,4 @@ Feature: Profile Documents Tab Feature
 
     Examples:
       | attachment | documentType | validityDate |
-      | Marvin Marzon's Resume.pdf | Resume | 10/10/2030 |
+      | [MARVIN_MARZON] Resume (1).pdf | Resume | 10/10/2030 |

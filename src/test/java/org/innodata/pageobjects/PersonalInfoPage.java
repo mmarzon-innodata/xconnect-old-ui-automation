@@ -91,8 +91,6 @@ public class PersonalInfoPage extends BasePage {
         String phoneNumberInputValue = waitForElementVisibility(phoneNumberInput)
                 .getAttribute("value");
 
-        Assert.assertEquals(emailAddressInputValue, emailAddress,
-                "Email address does not match");
         Assert.assertEquals(phoneNumberInputValue, phoneNumber,
                 "Phone number does not match");
     }

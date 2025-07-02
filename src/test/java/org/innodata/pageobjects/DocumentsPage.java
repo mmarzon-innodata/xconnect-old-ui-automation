@@ -16,7 +16,7 @@ public class DocumentsPage extends BasePage {
     private final By toggleValidityDateCheckbox = By.id("chkValidityDate");
     private final By validityDateTextbox = By.xpath("//fieldset/input[@id='ValidityDate']");
     private final By addButton = By.xpath("//button[text()='Add']");
-    private final By deleteButton = By.xpath("(//button[text()='Delete'])[6]");
+    private final By deleteButton = By.xpath("//button[@onclick='DeleteDocument()']");
     private final By successfulDeleteMessage = By.xpath("//div[contains(text(), 'The document has deleted successfully')]");
     private final By saveAndPreviewButton = By.xpath("//a[contains(text(), 'Save & Preview')]");
 
@@ -57,7 +57,7 @@ public class DocumentsPage extends BasePage {
     public void verifyUploadFileNotPresent(String file, String documentType) {
         String uploadedFileXpath = String.format("//div[@id='dvDocuments']//div[contains(@class,'row')]" +
                 "[.//a[contains(., \"%s\")] and .//p[normalize-space(.)='%s']]", file, documentType.toLowerCase());
-        waitForElementInvisibility(By.xpath(uploadedFileXpath));
+        waitUntilElementNotVisible(By.xpath(uploadedFileXpath));
         Assert.assertFalse(isElementVisible(By.xpath(uploadedFileXpath)),
                 "The uploaded file is present");
     }

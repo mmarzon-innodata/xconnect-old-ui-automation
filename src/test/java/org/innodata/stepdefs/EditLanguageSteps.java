@@ -8,6 +8,7 @@ import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
 import org.innodata.pageobjects.EditLanguagePage;
 import org.innodata.utils.DriverFactory;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
@@ -70,12 +71,18 @@ public class EditLanguageSteps {
     }
 
     @When("I delete the language")
-    public void deleteLanguage(io.cucumber.datatable.DataTable dataTable) {
-        editLanguagePage.confirmDelete();
+    public void deleteLanguage(DataTable dataTable) {
+        Map<String, String> languageData = dataTable.asMaps().getFirst();
+
+        String languageName = languageData.get("language");
+        editLanguagePage.deleteLanguage(languageName);
     }
 
     @Then("The {string} should no longer appear in the list")
-    public void verifyLanguageIsDeleted(String language) {
+    public void verifyLanguageIsDeleted(String language) throws InterruptedException {
+        Assert.assertTrue(editLanguagePage.isSuccessNotificationDisplayed(),
+                "The success message for deletion is not present");
+
         boolean isPresent = editLanguagePage.isLanguagePresent(language);
         Assert.assertFalse(isPresent, "Language '" + language + "' should have been deleted, but it still appears.");
     }

@@ -68,28 +68,41 @@ public class EditLanguagePage extends BasePage{
         click(deleteIcon);
     }
 
-    public void confirmDelete() {
+    public void deleteLanguage(String languageName) {
+        int maxRetries = 3;
+        boolean clicked = false;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                By locator = By.xpath(String.format("//a[text()='Language: %s']/parent::span" +
+                        "//i[contains(@class, 'bi-archive')]", languageName));
+                if (isElementVisible(locator)) {
+                    click(locator);
+                    clicked = true;
+                    break;
+                } else {
+                    click(languageKnownTab);
+                }
+            } catch (Exception e) {
+                click(languageKnownTab);
+            }
+        }
+
+        if (!clicked) {
+            Assert.fail("Failed to click the Delete Skill button after 3 attempts.");
+        }
         click(deleteBtn);
     }
 
     public boolean isLanguagePresent(String language) {
         By languageAnchor = By.xpath("//a[text()='Language: " + language + "']");
-        try {
-            waitForElementInvisibility(languageAnchor);
-            return false;
-        } catch (TimeoutException e) {
-            return true;
-        }
+        waitUntilElementNotVisible(languageAnchor);
+        return isElementVisible(languageAnchor);
     }
 
     public boolean isSuccessNotificationDisplayed() {
         By successToast = By.cssSelector(".toast-success");
-        try {
-            waitForElementVisibility(successToast);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return isElementVisible(successToast);
     }
 
     private String mapProficiencyLabel(String label) {

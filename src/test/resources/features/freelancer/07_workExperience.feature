@@ -12,7 +12,7 @@ Feature: Work Experience Tab Feature
 
     Examples:
     | jobTitle | companyName | dateJoined | dateLeft | jobDescription |
-    |Automated Tester | Innodata Knowledge Services Inc. | 2023 | 2025 | Performed QA automation  |
+    |SDET | XXX Company, Inc | 2023 | 2025 | Deliver reliable software quality  |
 
   @freelancer
   Scenario Outline: Verify that the user can edit the work experience details.
@@ -28,7 +28,7 @@ Feature: Work Experience Tab Feature
 
     Examples:
     |newCompanyName| oldCompanyName |
-    |Google   | Innodata Knowledge Services Inc.|
+    |Accenture   | XXX Company, Inc |
 
   @freelancer
   Scenario Outline: Verify that the user can delete work experience
@@ -40,7 +40,7 @@ Feature: Work Experience Tab Feature
 
     Examples:
     |jobTitle|
-    |Automated Tester|
+    |SDET|
 
   @freelancer
   Scenario Outline: Verify that the user cannot add empty work experience.
@@ -54,7 +54,7 @@ Feature: Work Experience Tab Feature
 
     Examples:
     | jobTitle | companyName | dateJoined | dateLeft | jobDescription |
-    |[empty] | Accenture | 2023 | 2025 | Performed QA automation  |
+    |[empty] | AMCS | 2023 | 2025 | Performed QA automation  |
 
 
 

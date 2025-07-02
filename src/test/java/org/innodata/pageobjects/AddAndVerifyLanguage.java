@@ -15,13 +15,15 @@ public class AddAndVerifyLanguage extends BasePage {
     private final By nativeSelect = By.id("Native");
     private final By closeButton = By.xpath("(//button[text()='Close'])[4]");
     private final By nextButton = By.xpath("//button[@onclick='MovetoWorkPref()']");
+    private final By languageKnownTab = By.xpath("//a[@onclick='LoadLanguage()']");
 
     public AddAndVerifyLanguage() {
         super();
     }
 
     public void navigateToLanguageTab() {
-        driver.get(TestConfigManager.getUrl() + "/UserProfile");
+        navigateTo(TestConfigManager.getUrl() + "/UserProfile");
+        click(languageKnownTab);
     }
 
     public void clickAddNewLanguage() {

@@ -41,6 +41,10 @@ public class SkillsAndTrainingsPage extends BasePage {
         click(deleteButton);
     }
 
+    public void clickCloseButton() {
+        click(closeButton);
+    }
+
     public void editSkillTraining(String skillTrainingName) {
         int maxRetries = 3;
         boolean clicked = false;
@@ -103,7 +107,6 @@ public class SkillsAndTrainingsPage extends BasePage {
         enterText(skillNameTextbox, skillTrainingName);
         customSelect(proficiencySelect, proficiency);
         click(saveButton);
-        click(closeButton);
     }
 
     public void verifyTheAddedNewSkill(String skill) {
@@ -114,7 +117,6 @@ public class SkillsAndTrainingsPage extends BasePage {
 
     public void verifyTheSuccessfulAddedMessage() {
         boolean isMessagePresent = isElementVisible(successfulAddedMessageText);
-
         Assert.assertTrue(isMessagePresent,
                 "The success message is present. Cannot verify if added successful");
     }

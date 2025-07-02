@@ -40,6 +40,9 @@ public class SkillsTrainingsSteps {
         skillsAndTrainingsPage.fillInTheNewSkillTrainingForm(skillName, proficiency);
     }
 
+    @And("click the close button of skills training")
+    public void clickTheCloseButtonOfSkillsTraining() { skillsAndTrainingsPage.clickCloseButton(); }
+
     @Then("a pop-up notification should be displayed")
     public void aPopupNotificationShouldBeDisplayed() { skillsAndTrainingsPage.verifyTheSuccessfulAddedMessage(); }
 
