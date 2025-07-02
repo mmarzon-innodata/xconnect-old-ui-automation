@@ -57,8 +57,8 @@ public class EducationInfoSteps {
     @Then("I should see a success message for my added education")
     public void verifySuccessMessageForAddedEducation(){ educationInfoTab.verifySuccessNotif(); }
 
-    @Then("I click the edit education history button")
-    public void iClickOnEditEducationButton(){ educationInfoTab.iClickEditEducationButton(); }
+//    @Then("I click the edit education history button")
+//    public void iClickOnEditEducationButton(){ educationInfoTab.iClickEditEducationButton(); }
 
     @When("I modify the education history details")
     public void modifyEducationHistory(DataTable dataTable){

@@ -17,7 +17,6 @@ Feature: Education Tab Feature
   @freelancer
   Scenario Outline: Verify that the user can edit the added education history
     Given I am in the Education Tab Feature
-    Then I click the edit education history button
     When I modify the education history details
       |course|highestLevel|
       |<course>|<highestLevel>|
@@ -29,7 +28,7 @@ Feature: Education Tab Feature
 
     Examples:
       |course|highestLevel|
-      |BS Computer Engineering|Masteral|
+      |BS Computer Bulls|Masteral|
 
   @freelancer
   Scenario Outline: Verify that the user can delete education history

@@ -29,6 +29,7 @@ public class EditLanguagePage extends BasePage{
     }
 
     public void editLanguageKnown(String language, String proficiency) {
+        editLanguage(language);
         enterText(languageList, language);
         selectDropdownByVisibleText(proficiencySelect, proficiency);
     }
@@ -89,9 +90,34 @@ public class EditLanguagePage extends BasePage{
         }
 
         if (!clicked) {
-            Assert.fail("Failed to click the Delete Skill button after 3 attempts.");
+            Assert.fail("Failed to click the Delete Language button after 3 attempts.");
         }
         click(deleteBtn);
+    }
+
+    public void editLanguage(String languageName) {
+        int maxRetries = 3;
+        boolean clicked = false;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                By locator = By.xpath(String.format("//a[text()='Language: %s']/parent::span" +
+                        "//i[contains(@class, 'bi-pencil-square')]", languageName));
+                if (isElementVisible(locator)) {
+                    click(locator);
+                    clicked = true;
+                    break;
+                } else {
+                    click(languageKnownTab);
+                }
+            } catch (Exception e) {
+                click(languageKnownTab);
+            }
+        }
+
+        if (!clicked) {
+            Assert.fail("Failed to click the Edit Language button after 3 attempts.");
+        }
     }
 
     public boolean isLanguagePresent(String language) {
