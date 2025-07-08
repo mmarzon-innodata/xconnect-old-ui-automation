@@ -1,8 +1,8 @@
-package org.innodata.pageobjects;
+package org.innodata.pageobjects.freelancer;
 
+import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class BankAccountInfoPage extends BasePage {

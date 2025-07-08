@@ -1,11 +1,11 @@
-package org.innodata.pageobjects;
+package org.innodata.pageobjects.freelancer;
 
+import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 
-public class EditLanguagePage extends BasePage{
+public class EditLanguagePage extends BasePage {
 
     private final By languageList = By.id("sLanguage");
     private final By proficiencySelect = By.id("Proficiency");

@@ -1,4 +1,4 @@
-package org.innodata.stepdefs;
+package org.innodata.stepdefs.freelancer;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -6,12 +6,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
-import org.innodata.pageobjects.EducationInfoPage;
-import org.innodata.utils.DriverFactory;
-import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
+import org.innodata.pageobjects.freelancer.EducationInfoPage;
 
-import javax.xml.crypto.Data;
 import java.util.Map;
 
 public class EducationInfoSteps {

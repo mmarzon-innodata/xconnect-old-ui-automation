@@ -1,5 +1,6 @@
-package org.innodata.pageobjects;
+package org.innodata.pageobjects.freelancer;
 
+import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 
