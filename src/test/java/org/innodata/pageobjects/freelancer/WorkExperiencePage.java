@@ -1,10 +1,11 @@
-package org.innodata.pageobjects;
+package org.innodata.pageobjects.freelancer;
 
+import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.*;
 import org.testng.Assert;
 
-public class WorkExperiencePage extends BasePage{
+public class WorkExperiencePage extends BasePage {
    private final By btnAddNewExperience = By.xpath("//*[@id='timeline']/button[1]");
    private final By titleFields = By.id("PositionTitle");
    private final By companyNameFields = By.id("EmployerName");

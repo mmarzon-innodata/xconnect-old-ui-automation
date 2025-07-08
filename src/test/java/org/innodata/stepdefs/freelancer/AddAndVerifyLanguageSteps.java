@@ -1,12 +1,11 @@
-package org.innodata.stepdefs;
+package org.innodata.stepdefs.freelancer;
 import io.cucumber.datatable.DataTable;
 import java.util.Map;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import org.innodata.context.TestContext;
-import org.innodata.pageobjects.AddAndVerifyLanguage;
-import org.innodata.utils.DriverFactory;
+import org.innodata.pageobjects.freelancer.AddAndVerifyLanguage;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 

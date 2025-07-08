@@ -1,4 +1,4 @@
-package org.innodata.stepdefs;
+package org.innodata.stepdefs.freelancer;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
@@ -6,7 +6,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
-import org.innodata.pageobjects.BankAccountInfoPage;
+import org.innodata.pageobjects.freelancer.BankAccountInfoPage;
 
 import java.util.Map;
 

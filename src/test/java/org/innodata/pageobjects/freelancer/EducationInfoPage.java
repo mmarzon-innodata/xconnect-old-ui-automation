@@ -1,16 +1,11 @@
-package org.innodata.pageobjects;
+package org.innodata.pageobjects.freelancer;
 
+import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-
-import java.time.Duration;
-import java.util.List;
 
 public class EducationInfoPage extends BasePage {
     private final By schoolNameInput = By.id("School");
