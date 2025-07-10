@@ -19,8 +19,7 @@ public class TestContext {
 
     public enum UserType {
         FREELANCER,
-        ADMIN,
-        CLIENT
+        ADMIN
     }
 
     private TestContext() {}

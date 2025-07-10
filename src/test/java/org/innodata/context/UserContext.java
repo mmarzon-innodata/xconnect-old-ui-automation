@@ -47,9 +47,6 @@ public class UserContext {
             case ADMIN:
                 authenticateAdmin(url);
                 break;
-            case CLIENT:
-                authenticateClient(url);
-                break;
             default:
                 throw new IllegalArgumentException("Unsupported user type: " + userType);
         }
@@ -76,33 +73,7 @@ public class UserContext {
         verifyAuthentication(By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body"), "Admin");
     }
 
-    private void authenticateClient(String baseUrl) {
-        String clientPhpSession = TestConfigManager.getClientPhpSessId();
 
-        driver.get(baseUrl + "/client");
-        driver.manage().addCookie(new Cookie.Builder("PHPSESSID", clientPhpSession).path("/").build());
-        driver.get(baseUrl + "/client");
-
-        // Verify client authentication
-        try {
-            verifyAuthentication(By.cssSelector(".client-header"), "Client");
-        } catch (Exception e1) {
-            try {
-                verifyAuthentication(By.cssSelector(".client-nav"), "Client");
-            } catch (Exception e2) {
-                try {
-                    verifyAuthentication(By.cssSelector("nav.client-navbar"), "Client");
-                } catch (Exception e3) {
-                    // Fallback - check if URL contains client
-                    if (driver.getCurrentUrl().contains("/client")) {
-                        System.out.println("Client authentication verified via URL");
-                        return;
-                    }
-                    throw new RuntimeException("Client authentication failed", e3);
-                }
-            }
-        }
-    }
 
     private void verifyAuthentication(By selector, String userType) {
         try {
@@ -113,11 +84,7 @@ public class UserContext {
         }
     }
 
-    public TestContext.UserType getCurrentUserType() {
-        return currentUserType;
-    }
+    public TestContext.UserType getCurrentUserType() { return currentUserType; }
 
-    public boolean isCurrentUser(TestContext.UserType userType) {
-        return this.currentUserType == userType;
-    }
+    public boolean isCurrentUser(TestContext.UserType userType) { return this.currentUserType == userType; }
 }
