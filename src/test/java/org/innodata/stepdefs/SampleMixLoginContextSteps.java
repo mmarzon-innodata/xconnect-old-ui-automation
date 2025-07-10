@@ -8,11 +8,11 @@ import org.innodata.context.UserContext;
 /**
  * Step definitions for switching between user contexts during test execution
  */
-public class SampleMixedContextSteps {
+public class SampleMixLoginContextSteps {
     private final TestContext testContext;
     private final UserContext userContext;
 
-    public SampleMixedContextSteps() {
+    public SampleMixLoginContextSteps() {
         this.testContext = TestContext.getInstance();
         this.userContext = new UserContext(testContext.getDriver());
     }
