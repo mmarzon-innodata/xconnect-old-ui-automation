@@ -1,8 +1,0 @@
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="MixedContextTestSuite" parallel="tests" thread-count="1">
-    <test name="Mixed Context Tests">
-        <classes>
-            <class name="org.innodata.runners.TestRunMixedContext"/>
-        </classes>
-    </test>
-</suite>
