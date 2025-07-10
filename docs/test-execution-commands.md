@@ -643,10 +643,8 @@ mvn test allure:report
 ### **🎯 Test Suite Quick Commands**
 ```bash
 # All suites
-mvn test -DsuiteXmlFile=testng.xml              # Default
 mvn test -DsuiteXmlFile=testng-freelancer.xml   # Freelancer only
 mvn test -DsuiteXmlFile=testng-admin.xml        # Admin only
-mvn test -DsuiteXmlFile=testng-mixed.xml        # Mixed context
 mvn test -DsuiteXmlFile=testng-local.xml        # Local execution
 mvn test -DsuiteXmlFile=testng-browserstack.xml # BrowserStack execution
 ```
