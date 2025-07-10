@@ -196,13 +196,6 @@ public class BaseStep {
     }
 
     /**
-     * Switch to client user context
-     */
-    protected void switchToClient() {
-        switchToUser(TestContext.UserType.CLIENT);
-    }
-
-    /**
      * Get current user type
      */
     protected TestContext.UserType getCurrentUserType() {
@@ -225,8 +218,6 @@ public class BaseStep {
         // Check tags first
         if (tags.contains("@admin")) {
             return TestContext.UserType.ADMIN;
-        } else if (tags.contains("@client")) {
-            return TestContext.UserType.CLIENT;
         } else if (tags.contains("@freelancer")) {
             return TestContext.UserType.FREELANCER;
         }
@@ -234,8 +225,6 @@ public class BaseStep {
         // Check scenario name
         if (scenarioName.contains("admin")) {
             return TestContext.UserType.ADMIN;
-        } else if (scenarioName.contains("client")) {
-            return TestContext.UserType.CLIENT;
         }
 
         // Default to freelancer
