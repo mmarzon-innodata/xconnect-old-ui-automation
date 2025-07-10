@@ -5,9 +5,9 @@
     <parameter name="execution.mode" value="local"/>
     <parameter name="headless" value="false"/>
 
-    <!-- Firefox Local Tests -->
-    <test name="Firefox Local - Admin Tests">
-        <parameter name="browser" value="firefox"/>
+    <!-- Chrome Local Tests -->
+    <test name="Chrome Local - Tests">
+        <parameter name="browser" value="chrome"/>
         <parameter name="execution.mode" value="local"/>
         <classes>
             <class name="org.innodata.runners.TestRunFreelancerSide"/>

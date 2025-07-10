@@ -18,7 +18,8 @@ public class TestConfigManager {
     }
 
     public static String getUrl() {
-        return getProperty("url");
+        boolean isProduction = Boolean.parseBoolean(getProperty("production", "false"));
+        return isProduction ? getProperty("production_url") : getProperty("sandbox_url");
     }
 
     public static String getCiSession() {
