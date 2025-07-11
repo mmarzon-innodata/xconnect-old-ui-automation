@@ -5,7 +5,17 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/freelancer"
+                "src/test/resources/features/freelancer/01_profile_preview.feature",
+                "src/test/resources/features/freelancer/02_box_profile.feature",
+                "src/test/resources/features/freelancer/03_personal_info.feature",
+                "src/test/resources/features/freelancer/04_add_and_verify_language.feature",
+                "src/test/resources/features/freelancer/05_language.feature",
+                "src/test/resources/features/freelancer/06_work_preference.feature",
+                "src/test/resources/features/freelancer/07_workExperience.feature",
+                "src/test/resources/features/freelancer/08_skills_trainings.feature",
+                "src/test/resources/features/freelancer/09_education_info.feature",
+                "src/test/resources/features/freelancer/10_bankAccount_info.feature",
+                "src/test/resources/features/freelancer/11_documents.feature",
         },
         glue = "org.innodata.stepdefs",
         plugin = {
