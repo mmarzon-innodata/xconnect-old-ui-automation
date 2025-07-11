@@ -24,7 +24,7 @@ Feature: Profile Feature Save And Preview/See Public View
     And click the next button of language tab
     Then I fill-in the availability details
       |hoursPerDay|schedule|
-      |8|Night Shift|
+      |8 hours/week|Night Shift|
     And I select job interests
       |jobInterests|
       |Accounting|

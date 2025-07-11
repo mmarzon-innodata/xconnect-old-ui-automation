@@ -14,7 +14,7 @@ import java.util.Map;
 
 public class EditLanguageSteps {
     private final TestContext testContext;
-    private EditLanguagePage editLanguagePage;
+    private final EditLanguagePage editLanguagePage;
 
     public EditLanguageSteps() {
         this.testContext = TestContext.getInstance();

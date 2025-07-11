@@ -36,7 +36,7 @@ public class DocumentsPage extends BasePage {
         verifyFilesExist(Collections.singletonList(file));
 
         uploadFiles(attachmentsFile, Collections.singletonList(file));
-        selectDropdownByVisibleText(documentTypeSelect, " "+documentType);
+        selectDropdownByVisibleText(documentTypeSelect, documentType);
 
         String readOnlyText = waitForElementVisibility(
                 validityDateTextbox).getAttribute("readonly");
