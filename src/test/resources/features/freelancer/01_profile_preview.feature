@@ -1,15 +1,8 @@
 Feature: Profile Feature Save And Preview/See Public View
 
-  As a freelancer user with access to the profile page
-  I want to save and preview my profile
-  So that I can verify the public-facing information
-
-  Background:
-    Given logged-in user as 'freelancer'
-    When I am in the profile page
-
   @freelancer
   Scenario: 1 - Verify the information in the save and preview
+    Given I am in the profile page
     Then update the job title 'Quality Analyst'
     And update the profile overview to 'This a third test update of the profile overview'
     And upload the profile photo 'pexels-rodolfoclix-1615776.jpg'
@@ -31,7 +24,7 @@ Feature: Profile Feature Save And Preview/See Public View
     And click the next button of language tab
     Then I fill-in the availability details
       |hoursPerDay|schedule|
-      |15|Night Shift|
+      |8|Night Shift|
     And I select job interests
       |jobInterests|
       |Accounting|
@@ -77,7 +70,7 @@ Feature: Profile Feature Save And Preview/See Public View
       |Filipino|Advanced|Native      |
     And verify the preference information
       |hoursPerDay|schedule|rate|ratePref|
-      |15|Night Shift|100|per Hour|
+      |8|Night Shift|100|per Hour|
     And verify the skill information
       |skill|proficiency|
       |tango|Advanced|
@@ -88,7 +81,8 @@ Feature: Profile Feature Save And Preview/See Public View
 
   @freelancer
   Scenario: 2 - Verify the information in the see public view
-    Then navigate to the see public view
+    Given I am in the profile page
+    When navigate to the see public view
     And verify the main profile section
       |firstName|lastName|photoProfile|profileOverview|jobTitle|
       |Marvin|Marzon|pexels-rodolfoclix-1615776.jpg|This a third test update of the profile overview|Quality Analyst|
@@ -97,7 +91,7 @@ Feature: Profile Feature Save And Preview/See Public View
       |Filipino|Advanced|Native      |
     And verify the preference information
       |hoursPerDay|schedule|rate|ratePref|
-      |15|Night Shift|100|per Hour|
+      |8|Night Shift|100|per Hour|
     And verify the skill information
       |skill|proficiency|
       |tango|Advanced|
