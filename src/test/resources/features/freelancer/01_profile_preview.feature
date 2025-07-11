@@ -24,7 +24,7 @@ Feature: Profile Feature Save And Preview/See Public View
     And click the next button of language tab
     Then I fill-in the availability details
       |hoursPerDay|schedule|
-      |8 hours/week|Night Shift|
+      |15|Night Shift|
     And I select job interests
       |jobInterests|
       |Accounting|
@@ -70,7 +70,7 @@ Feature: Profile Feature Save And Preview/See Public View
       |Filipino|Advanced|Native      |
     And verify the preference information
       |hoursPerDay|schedule|rate|ratePref|
-      |8|Night Shift|100|per Hour|
+      |15|Night Shift|100|per Hour|
     And verify the skill information
       |skill|proficiency|
       |tango|Advanced|
@@ -91,7 +91,7 @@ Feature: Profile Feature Save And Preview/See Public View
       |Filipino|Advanced|Native      |
     And verify the preference information
       |hoursPerDay|schedule|rate|ratePref|
-      |8|Night Shift|100|per Hour|
+      |15|Night Shift|100|per Hour|
     And verify the skill information
       |skill|proficiency|
       |tango|Advanced|
