@@ -188,7 +188,7 @@ public class WebElementUtils {
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
             dropdownElement.click();
-            String optionXpath = String.format("//option[text()='%s']", visibleText);
+            String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
             optionElement.click();
         } catch (Exception e) {
