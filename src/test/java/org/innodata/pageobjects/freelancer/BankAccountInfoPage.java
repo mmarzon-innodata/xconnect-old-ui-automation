@@ -22,6 +22,8 @@ public class BankAccountInfoPage extends BasePage {
         click(bankAccountTab);
     }
 
+    public void clickBankAccountInfoTab() { click(bankAccountTab); }
+
     public void inputBankAccountInfo(
             String beneficiaryName, String beneficiaryAddress, String accountNumber,
             String bankName, String bankAddress, String swiftCode) {
@@ -46,6 +48,7 @@ public class BankAccountInfoPage extends BasePage {
     }
 
     public void isBankAccountUpdated(String expectedAccountNumber, String expectedBankName) {
+        click(bankAccountTab);
         try {
             String actualAccountNumber = waitForElementVisibility(accountNoInput)
                     .getAttribute("value").trim();
