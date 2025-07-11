@@ -30,7 +30,7 @@ public class WorkPreferenceSteps {
     public void iFillInAvailabilityDetails(DataTable dataTable) {
         Map<String, String> availability = dataTable.asMaps().getFirst();
 
-        String hoursPerDay = availability.get("hoursPerDay");
+        String hoursPerDay = availability.get("hoursPerDay") + " hours/week";
         String schedule = availability.get("schedule");
 
         workPreferencePage.enterAvailabilityDetails(hoursPerDay, schedule);
