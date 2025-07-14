@@ -172,11 +172,18 @@ public class WebElementUtils {
     public void enterTextSimple(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");
         Assert.assertNotNull(text, "Text cannot be null");
-        
+
         try {
-            waitForElementVisibility(locator).sendKeys(text);
+            WebElement element = waitForElementVisibility(locator);
+            element.click(); // Step 1: Click the element
+
+            Actions actions = new Actions(driver); // make sure 'driver' is accessible
+            actions.sendKeys(element, text)       // Step 2: Type the text
+                    .sendKeys(Keys.ENTER)          // Step 3: Press Enter
+                    .build()
+                    .perform();
         } catch (Exception e) {
-            throw new RuntimeException("Failed to enter text: " + locator, e);
+            throw new RuntimeException("Failed to enter text and press Enter: " + locator, e);
         }
     }
 
