@@ -223,7 +223,7 @@ public void enterTextByPasting(By locator, String textToPaste) {
 
 #### **Base Path Configuration**
 ```properties
-# In testConfig.properties
+# In xconnect-config.properties
 file_path=src/test/resources/upload-files/
 ```
 
