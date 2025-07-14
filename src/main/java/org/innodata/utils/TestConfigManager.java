@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class TestConfigManager {
-    private static final String CONFIG_FILE = "src/test/resources/testConfig.properties";
+    private static final String CONFIG_FILE = "xconnect-config.properties";
     private static final Properties properties = new Properties();
 
     static {
@@ -13,7 +13,7 @@ public class TestConfigManager {
             FileInputStream fis = new FileInputStream(CONFIG_FILE);
             properties.load(fis);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load testConfig.properties file", e);
+            throw new RuntimeException("Failed to load xconnect-config.properties file", e);
         }
     }
 
