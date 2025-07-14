@@ -1,0 +1,184 @@
+package org.innodata.pageobjects.admin;
+
+import org.innodata.pageobjects.BasePage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
+
+import java.util.Map;
+
+import static java.lang.Thread.sleep;
+
+public class ProjectCreationPage extends BasePage {
+    /* ---------- locators ---------- */
+    private final By selectProjectCreationtDropdown = By.id("contractDropdown");
+    private final By clickProjectCreation = By.xpath("/html/body/div/nav/div/ul[1]/li[2]/ul/li[1]/a");
+    private final By newProjectButton = By.xpath("/html/body/div/main/div[2]/div/div/div/div/div[1]/h3/button");
+    private final By projectCodeTextBox = By.id("ProjectCode");
+    private final By projectNameTextBox = By.id("ProjectName");
+    private final By descriptionTextBox = By.id("ProjectDescription");
+    private final By projectManagerTextBox = By.id("ProjectManager");
+    private final By clientNameTextBox = By.id("ClientName");
+    private final By deliveryUnitTextBox = By.id("DeliveryUnit");
+    private final By buHeadTextBox = By.id("BU_Head");
+    private final By approverNameDropdown = By.id("txtApprover");
+    private final By levelDisplay = By.xpath("//*[@id=\"txtApproverLevel\"]");
+    private final By addButton = By.xpath("//*[@id=\"custom-content-Approver\"]/p[2]/button");
+    private final By saveButton = By.xpath("//*[@id=\"modal-Project\"]/div/div/div[3]/button[2]");
+    private final By searchBar = By.id("searchInput");
+    private final By confirmDeleteBtn =
+            By.xpath("//*[@id='mdl-DeleteProject']//button[contains(@class,'btn-danger') and normalize-space()='Delete']");
+    private final By updateButton = By.xpath("//*[@id=\"ActiveProject\"]/tr[1]/td[10]/button[1]");
+
+
+    public void navigateToProjectCreationPage(){
+        click(selectProjectCreationtDropdown);
+        click(clickProjectCreation);
+    }
+
+    /* ---------- Project Info ---------- */
+
+    public void iclickOnNewProjectCreationBtn(){ click(newProjectButton); }
+
+    public void fillProjectDetails(String projectCode, String projectName, String projectDescription,
+                                   String projectManager, String clientName, String deliveryUnit,
+                                   String bUHead){
+        enterText(projectCodeTextBox, projectCode);
+        enterText(projectNameTextBox, projectName);
+        enterText(descriptionTextBox, projectDescription);
+        enterText(projectManagerTextBox,projectManager);
+        enterText(clientNameTextBox, clientName);
+        enterText(deliveryUnitTextBox, deliveryUnit);
+        enterText(buHeadTextBox, bUHead);
+
+    }
+
+    public void chooseApprover(String approverName) {
+        selectDropdownByVisibleText(approverNameDropdown, approverName);
+    }
+
+    public void iclickOnAddButton(){ click(addButton); }
+
+
+    //Returns true if level and approver name is displayed
+    public boolean approverRowIsVisible(int level, String approverName) {
+        String xpath = String.format(
+                "//*[@id='dvApprover']/tr[td[1][normalize-space()='%d'] " +
+                        "and td[2][normalize-space()='%s']]", level, approverName);
+        return isElementVisible(By.xpath(xpath));
+    }
+
+
+    //reads the current level
+    public int getCurrentApproverLevel() {
+        String value = waitForElementVisibility(levelDisplay).getAttribute("value");
+        return Integer.parseInt(value.trim());
+    }
+
+    public int addApproverAndValidate(String approverName) {
+
+        int levelBefore = getCurrentApproverLevel();
+
+        chooseApprover(approverName);
+        iclickOnAddButton();
+
+        Assert.assertTrue(approverRowIsVisible(levelBefore, approverName),
+                "Approver row not visible: Level " + levelBefore + " / " + approverName);
+
+        int levelAfter = getCurrentApproverLevel();            // should be +1
+        Assert.assertEquals(levelAfter, levelBefore + 1,
+                "Level did not increment after adding approver.");
+        return levelAfter;
+    }
+
+
+    public void clickSaveButton() { click(saveButton); }
+
+    public boolean saveWasSuccessful() { return successNotification(); }
+
+    public boolean duplicateErrorMessage(){ return errorNotification(); }
+
+    public void searchProject(String code) {
+        WebElement box = driver.findElement(searchBar);
+        box.clear();
+        box.sendKeys(code);
+        box.sendKeys(Keys.TAB);               // keep value, but release focus
+    }
+
+    public void clickUpdateButton(){ click(updateButton); }
+
+    public void updateProjectCodeDetails(String projectName, String projectDescription,
+                                         String projectManager, String clientName, String deliveryUnit,
+                                         String bUHead){
+        enterText(projectNameTextBox, projectName);
+        enterText(descriptionTextBox, projectDescription);
+        enterText(projectManagerTextBox,projectManager);
+        enterText(clientNameTextBox, clientName);
+        enterText(deliveryUnitTextBox, deliveryUnit);
+        enterText(buHeadTextBox, bUHead);
+    }
+
+    public boolean rowMatches(String code,
+                              String projectName,
+                              String projectDescription,
+                              String clientName,
+                              String deliveryUnit,
+                              String bUHead,
+                              String projectManager) {
+
+        String xp = String.format(
+                "//tbody[@id='ActiveProject']//tr"
+                        + "[td[1][normalize-space()='%s']"
+                        + " and td[2][normalize-space()=\"%s\"]"
+                        + " and td[3][normalize-space()=\"%s\"]"
+                        + " and td[4][normalize-space()=\"%s\"]"
+                        + " and td[5][normalize-space()=\"%s\"]"
+                        + " and td[6][normalize-space()=\"%s\"]"
+                        + " and td[7][normalize-space()=\"%s\"]]",
+                code, projectName, projectDescription,
+                clientName, deliveryUnit, bUHead, projectManager);
+
+        return isElementVisible(By.xpath(xp));
+    }
+
+   //Returns all visible text of the grid row
+    public String getRowText(String code) {
+        By rowLoc = By.xpath(
+                "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='" + code + "']]");
+        return waitForElementVisibility(rowLoc).getText();
+    }
+
+    public void waitUntilRowAppears(String projectCode) {
+        By rowLocator = By.xpath(
+                "//tbody[@id='ActiveProject']//tr[td[normalize-space()='" + projectCode + "']]");
+        waitForElementVisibility(rowLocator);   // ← already in BasePage
+    }
+
+
+    public void deleteProjectByCode(String projectCode) {
+        By deleteBtn = By.xpath(String.format(
+                "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='%s']]"
+                        + "//button[contains(@class,'btn-danger')]", projectCode));
+        click(deleteBtn);
+        click(confirmDeleteBtn);   // click "Delete" in modal
+        successNotification();
+    }
+
+    public boolean isProjectRowPresent(String code) {
+        By row = By.xpath("//tbody[@id='ActiveProject']//tr[td[contains(normalize-space(),'" + code + "')]]");
+        return isElementVisible(row);
+    }
+
+    public boolean isProjectRowAbsent(String code) {
+        By row = By.xpath(
+                "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='" + code + "']]");
+        try {
+            waitForElementInvisibility(row);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}
