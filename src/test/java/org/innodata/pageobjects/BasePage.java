@@ -34,6 +34,8 @@ public abstract class BasePage {
         this.actionUtils = new ActionUtils(driver);
     }
 
+
+
     // Navigation methods
     protected void navigateTo(String url) {
         browserUtils.navigateTo(url);
@@ -141,6 +143,8 @@ public abstract class BasePage {
         windowUtils.switchToWindowByTitle(expectedTitle, timeoutSeconds);
     }
 
+
+
     protected void waitForNewTabAndSwitch() {
         windowUtils.waitForNewTabAndSwitch();
     }
@@ -247,4 +251,9 @@ public abstract class BasePage {
     protected boolean successNotification() {
         return elementUtils.successNotification();
     }
+
+    protected boolean errorNotification() {
+        return elementUtils.errorNotification();
+    }
+
 }

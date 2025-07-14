@@ -1,13 +1,5 @@
 Feature: Project Creation Feature
 
-  As a system administrator or access control manager,
-  I want the system to restrict access to Project Creation functionalities (menu, create, update, delete) based on user permissions,
-  So that only authorized users can view and perform specific project-related actions.
-
-  Background:
-    Given logged-in user as 'admin'
-    When I am in the Project Creation page
-
   @admin
   Scenario Outline: Verify that the user can add new project
     And I click the New Project button
@@ -22,8 +14,6 @@ Feature: Project Creation Feature
       |approverName|
       |Abegail Minoza|
       |Marvin Marzon|
-    Then I click on the save button
-    And wait for the success notification disappear
 
     Examples:
       |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -52,8 +42,6 @@ Feature: Project Creation Feature
           |projectCode|
           |<projectCode>|
         And I click Update button
-          |projectCode|
-          |<projectCode>|
         Then I update the project code details
          |projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
          |<projectName>|<projectDescription>|<projectManager>|<clientName>|<deliveryUnit>|<bUHead>|

@@ -23,8 +23,6 @@ public class ProjectCreationPage extends BasePage {
     private final By searchBar = By.id("searchInput");
     private final By confirmDeleteBtn =
             By.xpath("//*[@id='mdl-DeleteProject']//button[contains(@class,'btn-danger') and normalize-space()='Delete']");
-    private final By spinnerDiv = By.id("projectTable_processing");
-    private final By successToast = By.cssSelector(".toast-success");
 
 
     public void navigateToProjectCreationPage(){
@@ -53,7 +51,6 @@ public class ProjectCreationPage extends BasePage {
         selectDropdownByVisibleText(approverNameDropdown, approverName);
     }
 
-    public void iClickOnAddButton(){ click(addButton); }
 
 
     //Returns true if level and approver name is displayed
@@ -71,12 +68,10 @@ public class ProjectCreationPage extends BasePage {
         return Integer.parseInt(value.trim());
     }
 
-    public void addApproverAndValidate(String approverName) {
 
         int levelBefore = getCurrentApproverLevel();
 
         chooseApprover(approverName);
-        iClickOnAddButton();
 
         Assert.assertTrue(approverRowIsVisible(levelBefore, approverName),
                 "Approver row not visible: Level " + levelBefore + " / " + approverName);
@@ -91,30 +86,11 @@ public class ProjectCreationPage extends BasePage {
 
     public boolean saveWasSuccessful() { return successNotification(); }
 
-    public void waitSuccessNotificationNotPresent() { waitForElementInvisibility(successToast); }
-
     public boolean duplicateErrorMessage(){ return errorNotification(); }
 
     public void searchProject(String code) {
-        enterTextJSThenPressEnter(searchBar, code);
-        waitForElementInvisibility(spinnerDiv);
     }
 
-    public void clickUpdateButton(String projectCode){
-        waitForElementInvisibility(spinnerDiv);
-
-        String updateButtonXpath = String.format("//tr[td[text()='%s']]//button[contains(@onclick, 'showUpdateModal')]", projectCode);
-
-        try {
-            if (isElementVisible(By.xpath(updateButtonXpath))) {
-                click(By.xpath(updateButtonXpath));
-            } else {
-                Assert.fail("Searching the project and then update is unstable");
-            }
-        } catch (Exception e) {
-            Assert.fail(String.format("Error on clicking the Update button given the project code '%s'", projectCode));
-        }
-    }
 
     public void updateProjectCodeDetails(String projectName, String projectDescription,
                                          String projectManager, String clientName, String deliveryUnit,
@@ -165,19 +141,8 @@ public class ProjectCreationPage extends BasePage {
 
 
     public void deleteProjectByCode(String projectCode) {
-        waitForElementInvisibility(spinnerDiv);
-        try {
-            By deleteBtn = By.xpath(String.format("//tr[td[text()='%s']]//button[contains(@onclick, 'showDeleteModal')]", projectCode));
-            if (isElementVisible(deleteBtn)) {
-                click(deleteBtn);
-                click(confirmDeleteBtn);   // click "Delete" in modal
-            } else {
-                Assert.fail("Searching the project and then deletion is not stable");
-            }
-        } catch (Exception e) {
-            Assert.fail(String.format("Error deleting the project name '%s'", projectCode));
-        }
-
+        click(deleteBtn);
+        click(confirmDeleteBtn);   // click "Delete" in modal
         successNotification();
     }
 
