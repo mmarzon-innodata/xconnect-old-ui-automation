@@ -15,7 +15,8 @@ Feature: Project Creation Feature
       |approverName|
       |Abegail Minoza|
       |Marvin Marzon|
-    And I click on the save button
+    Then I click on the save button
+    And wait for the success notification disappear
 
     Examples:
       |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -46,6 +47,8 @@ Feature: Project Creation Feature
           |projectCode|
           |<projectCode>|
         And I click Update button
+          |projectCode|
+          |<projectCode>|
         Then I update the project code details
          |projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
          |<projectName>|<projectDescription>|<projectManager>|<clientName>|<deliveryUnit>|<bUHead>|
