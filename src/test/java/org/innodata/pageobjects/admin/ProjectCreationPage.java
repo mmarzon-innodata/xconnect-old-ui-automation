@@ -2,12 +2,7 @@ package org.innodata.pageobjects.admin;
 
 import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
-
-import java.util.Map;
 
 import static java.lang.Thread.sleep;
 
@@ -30,7 +25,8 @@ public class ProjectCreationPage extends BasePage {
     private final By searchBar = By.id("searchInput");
     private final By confirmDeleteBtn =
             By.xpath("//*[@id='mdl-DeleteProject']//button[contains(@class,'btn-danger') and normalize-space()='Delete']");
-    private final By updateButton = By.xpath("//*[@id=\"ActiveProject\"]/tr[1]/td[10]/button[1]");
+    private final By spinnerDiv = By.id("projectTable_processing");
+    private final By successToast = By.cssSelector(".toast-success");
 
 
     public void navigateToProjectCreationPage(){
@@ -77,7 +73,7 @@ public class ProjectCreationPage extends BasePage {
         return Integer.parseInt(value.trim());
     }
 
-    public int addApproverAndValidate(String approverName) {
+    public void addApproverAndValidate(String approverName) {
 
         int levelBefore = getCurrentApproverLevel();
 
@@ -90,7 +86,6 @@ public class ProjectCreationPage extends BasePage {
         int levelAfter = getCurrentApproverLevel();            // should be +1
         Assert.assertEquals(levelAfter, levelBefore + 1,
                 "Level did not increment after adding approver.");
-        return levelAfter;
     }
 
 
@@ -98,16 +93,30 @@ public class ProjectCreationPage extends BasePage {
 
     public boolean saveWasSuccessful() { return successNotification(); }
 
+    public void waitSuccessNotificationNotPresent() { waitForElementInvisibility(successToast); }
+
     public boolean duplicateErrorMessage(){ return errorNotification(); }
 
     public void searchProject(String code) {
-        WebElement box = driver.findElement(searchBar);
-        box.clear();
-        box.sendKeys(code);
-        box.sendKeys(Keys.TAB);               // keep value, but release focus
+        enterTextJSThenPressEnter(searchBar, code);
+        waitForElementInvisibility(spinnerDiv);
     }
 
-    public void clickUpdateButton(){ click(updateButton); }
+    public void clickUpdateButton(String projectCode){
+        waitForElementInvisibility(spinnerDiv);
+
+        String updateButtonXpath = String.format("//tr[td[text()='%s']]//button[contains(@onclick, 'showUpdateModal')]", projectCode);
+
+        try {
+            if (isElementVisible(By.xpath(updateButtonXpath))) {
+                click(By.xpath(updateButtonXpath));
+            } else {
+                Assert.fail("Searching the project and then update is unstable");
+            }
+        } catch (Exception e) {
+            Assert.fail(String.format("Error on clicking the Update button given the project code '%s'", projectCode));
+        }
+    }
 
     public void updateProjectCodeDetails(String projectName, String projectDescription,
                                          String projectManager, String clientName, String deliveryUnit,
@@ -158,11 +167,19 @@ public class ProjectCreationPage extends BasePage {
 
 
     public void deleteProjectByCode(String projectCode) {
-        By deleteBtn = By.xpath(String.format(
-                "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='%s']]"
-                        + "//button[contains(@class,'btn-danger')]", projectCode));
-        click(deleteBtn);
-        click(confirmDeleteBtn);   // click "Delete" in modal
+        waitForElementInvisibility(spinnerDiv);
+        try {
+            By deleteBtn = By.xpath(String.format("//tr[td[text()='%s']]//button[contains(@onclick, 'showDeleteModal')]", projectCode));
+            if (isElementVisible(deleteBtn)) {
+                click(deleteBtn);
+                click(confirmDeleteBtn);   // click "Delete" in modal
+            } else {
+                Assert.fail("Searching the project and then deletion is not stable");
+            }
+        } catch (Exception e) {
+            Assert.fail(String.format("Error deleting the project name '%s'", projectCode));
+        }
+
         successNotification();
     }
 
