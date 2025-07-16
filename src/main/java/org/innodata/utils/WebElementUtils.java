@@ -24,6 +24,12 @@ public class WebElementUtils {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(TestConfigManager.getExplicitWait()));
     }
 
+    // Scroll and Focus
+    private void scrollAndFocus(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
+    }
+
     // Wait methods
     public WebElement waitForElementVisibility(By locator) {
         Assert.assertNotNull(locator, "Locator cannot be null");
@@ -93,13 +99,17 @@ public class WebElementUtils {
     // Click methods
     public void click(By locator) {
         Assert.assertNotNull(locator, "Locator cannot be null");
-        
+
         try {
             WebElement element = waitForElementToBeClickable(locator);
+
+            scrollAndFocus(element); // Scroll and focus
             element.click();
         } catch (Exception e1) {
             try {
                 WebElement element = waitForElementToBeClickable(locator);
+
+                scrollAndFocus(element); // Scroll and focus again before JS click
                 ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
             } catch (Exception e2) {
                 throw new RuntimeException("Failed to click element: " + locator, e2);
@@ -113,14 +123,17 @@ public class WebElementUtils {
 
         try {
             WebElement primaryElement = waitForElementToBeClickable(primaryLocator);
+            scrollAndFocus(primaryElement);
             primaryElement.click();
         } catch (Exception e1) {
             System.err.println("Primary click failed. Trying fallback. Reason: " + e1.getMessage());
             try {
                 WebElement fallbackElement = waitForElementToBeClickable(fallbackLocator);
+                scrollAndFocus(fallbackElement);
                 fallbackElement.click();
 
                 WebElement primaryElement = waitForElementToBeClickable(primaryLocator);
+                scrollAndFocus(primaryElement);
                 primaryElement.click();
             } catch (Exception e2) {
                 throw new RuntimeException("Failed to click using both primary and fallback locators.", e2);
@@ -130,9 +143,10 @@ public class WebElementUtils {
 
     public void jsClick(By locator) {
         Assert.assertNotNull(locator, "Locator cannot be null");
-        
+
         try {
             WebElement element = waitForElementToBeClickable(locator);
+            scrollAndFocus(element);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         } catch (Exception e) {
             throw new RuntimeException("JavaScript click failed: " + locator, e);
