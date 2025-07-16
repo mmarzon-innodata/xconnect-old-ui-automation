@@ -66,4 +66,6 @@ public class UserLoginSteps {
         testContext.setCurrentUserType(type);
         userContext.switchToUser(type);
     }
+
+
 }
