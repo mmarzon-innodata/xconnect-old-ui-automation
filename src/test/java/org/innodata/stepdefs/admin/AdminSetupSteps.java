@@ -37,7 +37,6 @@ public class AdminSetupSteps {
         String userProjectName = userData.get("projectName");
     }
 
-    @Then("setting-up the job post for the admin user '(.+)' through the job management")
     public void settingUpTheJobPostForTheAdminUserThroughTheJobManagement(String adminUser, DataTable dataTable) {
         Map<String, String> jobData = dataTable.asMaps().getFirst();
 
