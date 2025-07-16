@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 
 public class ProjectCreationSteps {
+    private final ProjectCreationPage projectCreationPage = new ProjectCreationPage();
+    private String currentProjectCode;
 
 
     @When("I am in the Project Creation page")
@@ -78,6 +80,9 @@ public class ProjectCreationSteps {
 
     @Then("I search the project code")
     public void searchProjectCode(DataTable table) {
+        currentProjectCode = table.asMaps().get(0).get("projectCode").trim();
+        projectCreationPage.searchProject(currentProjectCode);
+        projectCreationPage.waitUntilRowAppears(currentProjectCode);
         projectCreationPage.searchProject(currentProjectCode);
         Assert.assertTrue(
                 projectCreationPage.isProjectRowPresent(currentProjectCode),
@@ -87,6 +92,7 @@ public class ProjectCreationSteps {
 
 
     @ And ("I click Update button")
+    public void clickingUpdateButton(){ projectCreationPage.clickUpdateButton(); }
 
     @Then("I update the project code details")
     public void modifyProjectCode(DataTable dataTable){
@@ -106,6 +112,8 @@ public class ProjectCreationSteps {
         projectCreationPage.clickSaveButton();                         // clicks Save, waits for toast
         Assert.assertTrue(projectCreationPage.saveWasSuccessful(),
                 "Update toast did not appear – update probably failed.");
+        // re‑apply the filter so grid shows only the target row
+        projectCreationPage.searchProject(currentProjectCode);
     }
 
     @Then("I should see the updated project code details")
@@ -119,8 +127,10 @@ public class ProjectCreationSteps {
         String expectedManager     = row.get("projectManager").trim();
         //debug
         System.out.println("DEBUG • Row text after update: " +
+                projectCreationPage.getRowText(currentProjectCode));
         try {
             boolean match = projectCreationPage.rowMatches(
+                    currentProjectCode,
                     expectedName,
                     expectedDescription,
                     expectedClient,
@@ -129,6 +139,7 @@ public class ProjectCreationSteps {
                     expectedManager);
             Assert.assertTrue(
                     match,
+                    "Grid row does not reflect the updated values for project " + currentProjectCode);
         } catch (AssertionError ae) {
             Assert.fail("Updated values verification failed: " + ae.getMessage(), ae);
         } catch (Exception e) {
@@ -138,10 +149,13 @@ public class ProjectCreationSteps {
 
     @And("I delete the project code")
     public void iDeleteTheProjectCode() {
+        projectCreationPage.deleteProjectByCode(currentProjectCode);   // click trash + confirm modal + toast
     }
     @Then("The deletion should be successful")
     public void verifyDeletionSuccessful() {
         Assert.assertTrue(
+                projectCreationPage.isProjectRowAbsent(currentProjectCode),
+                "Project code '" + currentProjectCode + "' is still present after deletion."
         );
     }
 }

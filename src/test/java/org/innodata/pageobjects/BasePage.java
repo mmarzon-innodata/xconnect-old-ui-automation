@@ -62,10 +62,6 @@ public abstract class BasePage {
         return elementUtils.fluentWaitForElementToBeClickable(locator);
     }
 
-    protected WebElement fluentWaitForElementVisibility(By locator) {
-        return elementUtils.fluentWaitForElementVisibility(locator);
-    }
-
     protected boolean isElementVisible(By locator) {
         return elementUtils.isElementVisible(locator);
     }
@@ -91,8 +87,6 @@ public abstract class BasePage {
         elementUtils.enterText(locator, text);
     }
 
-    protected void enterTextJSThenPressEnter(By locator, String text) { elementUtils.enterTextJSThenPressEnter(locator, text); }
-
     protected void enterTextSimple(By locator, String text) {
         elementUtils.enterTextSimple(locator, text);
     }
@@ -103,14 +97,6 @@ public abstract class BasePage {
 
     protected void selectNativeDropdownByVisibleText(By dropdownLocator, String visibleText) {
         elementUtils.selectNativeDropdownByVisibleText(dropdownLocator, visibleText);
-    }
-
-    protected void selectDropdownByVisibleTextWithPostfix(By locator, String visibleText, int postFix) {
-        elementUtils.selectDropdownByVisibleTextWithPostfix(locator, visibleText, postFix);
-    }
-
-    protected void selectDropdownByTextWithinLocator(By locator, String visibleText) {
-        elementUtils.selectDropdownByTextWithinLocator(locator, visibleText);
     }
 
     // File operations - delegated to FileUtils

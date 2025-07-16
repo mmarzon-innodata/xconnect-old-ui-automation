@@ -2,6 +2,7 @@ Feature: Project Creation Feature
 
   @admin
   Scenario Outline: Verify that the user can add new project
+    When I am in the Project Creation page
     And I click the New Project button
     Then I enter the project details
     |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -14,6 +15,7 @@ Feature: Project Creation Feature
       |approverName|
       |Abegail Minoza|
       |Marvin Marzon|
+    And I click on the save button
 
     Examples:
       |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -21,6 +23,7 @@ Feature: Project Creation Feature
 
     @admin
     Scenario Outline: Verify that the user cannot add duplicate project
+      When I am in the Project Creation page
       And I click the New Project button
       Then I enter the project details
         |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -38,6 +41,7 @@ Feature: Project Creation Feature
 
       @admin
       Scenario Outline: Verify that the user can update the project
+        When I am in the Project Creation page
         Then I search the project code
           |projectCode|
           |<projectCode>|
@@ -61,6 +65,7 @@ Feature: Project Creation Feature
 
     @admin
     Scenario Outline: Verify that the user can delete project creation
+      When I am in the Project Creation page
       Then I search the project code
       |projectCode|
       |<projectCode>|

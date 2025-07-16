@@ -2,7 +2,14 @@ package org.innodata.pageobjects.admin;
 
 import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
+
+import java.util.Map;
+
+import static java.lang.Thread.sleep;
 
 public class ProjectCreationPage extends BasePage {
     /* ---------- locators ---------- */
@@ -23,6 +30,7 @@ public class ProjectCreationPage extends BasePage {
     private final By searchBar = By.id("searchInput");
     private final By confirmDeleteBtn =
             By.xpath("//*[@id='mdl-DeleteProject']//button[contains(@class,'btn-danger') and normalize-space()='Delete']");
+    private final By updateButton = By.xpath("//*[@id=\"ActiveProject\"]/tr[1]/td[10]/button[1]");
 
 
     public void navigateToProjectCreationPage(){
@@ -51,6 +59,7 @@ public class ProjectCreationPage extends BasePage {
         selectDropdownByVisibleText(approverNameDropdown, approverName);
     }
 
+    public void iclickOnAddButton(){ click(addButton); }
 
 
     //Returns true if level and approver name is displayed
@@ -68,10 +77,12 @@ public class ProjectCreationPage extends BasePage {
         return Integer.parseInt(value.trim());
     }
 
+    public int addApproverAndValidate(String approverName) {
 
         int levelBefore = getCurrentApproverLevel();
 
         chooseApprover(approverName);
+        iclickOnAddButton();
 
         Assert.assertTrue(approverRowIsVisible(levelBefore, approverName),
                 "Approver row not visible: Level " + levelBefore + " / " + approverName);
@@ -79,6 +90,7 @@ public class ProjectCreationPage extends BasePage {
         int levelAfter = getCurrentApproverLevel();            // should be +1
         Assert.assertEquals(levelAfter, levelBefore + 1,
                 "Level did not increment after adding approver.");
+        return levelAfter;
     }
 
 
@@ -89,8 +101,13 @@ public class ProjectCreationPage extends BasePage {
     public boolean duplicateErrorMessage(){ return errorNotification(); }
 
     public void searchProject(String code) {
+        WebElement box = driver.findElement(searchBar);
+        box.clear();
+        box.sendKeys(code);
+        box.sendKeys(Keys.TAB);               // keep value, but release focus
     }
 
+    public void clickUpdateButton(){ click(updateButton); }
 
     public void updateProjectCodeDetails(String projectName, String projectDescription,
                                          String projectManager, String clientName, String deliveryUnit,
@@ -141,6 +158,9 @@ public class ProjectCreationPage extends BasePage {
 
 
     public void deleteProjectByCode(String projectCode) {
+        By deleteBtn = By.xpath(String.format(
+                "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='%s']]"
+                        + "//button[contains(@class,'btn-danger')]", projectCode));
         click(deleteBtn);
         click(confirmDeleteBtn);   // click "Delete" in modal
         successNotification();
