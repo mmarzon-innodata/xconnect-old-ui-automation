@@ -18,7 +18,7 @@ public class EditLanguageSteps {
 
     public EditLanguageSteps() {
         this.testContext = TestContext.getInstance();
-        editLanguagePage = new EditLanguagePage();
+        this.editLanguagePage = new EditLanguagePage();
     }
 
 
