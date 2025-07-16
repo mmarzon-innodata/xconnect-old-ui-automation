@@ -34,6 +34,8 @@ public abstract class BasePage {
         this.actionUtils = new ActionUtils(driver);
     }
 
+
+
     // Navigation methods
     protected void navigateTo(String url) {
         browserUtils.navigateTo(url);
@@ -85,6 +87,9 @@ public abstract class BasePage {
         elementUtils.enterText(locator, text);
     }
 
+    protected void enterTextJSThenPressEnter(By locator, String text) { elementUtils.enterTextJSThenPressEnter(locator, text); }
+    protected void clearInput(By locator) { elementUtils.clearInput(locator); }
+
     protected void enterTextSimple(By locator, String text) {
         elementUtils.enterTextSimple(locator, text);
     }
@@ -126,6 +131,8 @@ public abstract class BasePage {
     protected void switchToWindowByTitle(String expectedTitle, int timeoutSeconds) {
         windowUtils.switchToWindowByTitle(expectedTitle, timeoutSeconds);
     }
+
+
 
     protected void waitForNewTabAndSwitch() {
         windowUtils.waitForNewTabAndSwitch();
@@ -233,4 +240,9 @@ public abstract class BasePage {
     protected boolean successNotification() {
         return elementUtils.successNotification();
     }
+
+    protected boolean errorNotification() {
+        return elementUtils.errorNotification();
+    }
+
 }

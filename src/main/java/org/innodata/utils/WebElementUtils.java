@@ -1,5 +1,6 @@
 package org.innodata.utils;
 
+import com.beust.ah.A;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -162,8 +163,7 @@ public class WebElementUtils {
             WebElement element = waitForElementVisibility(locator);
 
             // Scroll and focus the element using JavaScript
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
+            scrollAndFocus(element);
 
             // Optional: click if needed (only after focus)
             element.click();
@@ -189,6 +189,8 @@ public class WebElementUtils {
 
         try {
             WebElement element = waitForElementVisibility(locator);
+
+            scrollAndFocus(element);
             element.click(); // Step 1: Click the element
 
             Actions actions = new Actions(driver); // make sure 'driver' is accessible
@@ -201,6 +203,53 @@ public class WebElementUtils {
         }
     }
 
+    public void enterTextJSThenPressEnter(By locator, String text) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        Assert.assertNotNull(text, "Text cannot be null");
+
+        try {
+            WebElement element = waitForElementVisibility(locator);
+            scrollAndFocus(element);
+
+            // Set value using JavaScript
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = '';" +
+                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                            "arguments[0].value = arguments[1];" +
+                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                            "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
+                    element, text
+            );
+
+            // Then press Enter using Actions
+            Actions actions = new Actions(driver);
+            actions.moveToElement(element).click().sendKeys(Keys.ENTER).perform();
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to JS enter text and press ENTER: " + locator, e);
+        }
+    }
+
+
+    public void clearInput(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+
+        try {
+            WebElement element = waitForElementVisibility(locator);
+            scrollAndFocus(element);
+            element.click();
+            Actions actions = new Actions(driver);
+            actions.keyDown(Keys.CONTROL)
+                    .sendKeys("a")
+                    .keyUp(Keys.CONTROL)
+                    .build()
+                    .perform();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to clear input: " + locator, e);
+        }
+    }
+
+
     // Dropdown methods
     public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
@@ -208,9 +257,13 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            
+            scrollAndFocus(element);
             dropdownElement.click();
             String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
@@ -223,7 +276,11 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            
+            scrollAndFocus(dropdownElement);
             Select dropdown = new Select(dropdownElement);
+            
+            scrollAndFocus(dropdown);
             dropdown.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
@@ -240,6 +297,17 @@ public class WebElementUtils {
             return false;
         }
     }
+    //utility methods
+    public boolean errorNotification() {
+        try {
+            By errorToast = By.cssSelector(".toast-error, .alert-danger");
+            waitForElementVisibility(errorToast); // timeout: 5 sec
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 
     // Error handling helper
     private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
