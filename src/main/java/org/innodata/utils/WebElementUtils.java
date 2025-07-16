@@ -189,6 +189,7 @@ public class WebElementUtils {
 
         try {
             WebElement element = waitForElementVisibility(locator);
+
             scrollAndFocus(element);
             element.click(); // Step 1: Click the element
 
@@ -256,9 +257,13 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            
+            scrollAndFocus(element);
             dropdownElement.click();
             String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
@@ -271,7 +276,11 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            
+            scrollAndFocus(dropdownElement);
             Select dropdown = new Select(dropdownElement);
+            
+            scrollAndFocus(dropdown);
             dropdown.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
