@@ -87,6 +87,9 @@ public abstract class BasePage {
         elementUtils.enterText(locator, text);
     }
 
+    protected void enterTextJSThenPressEnter(By locator, String text) { elementUtils.enterTextJSThenPressEnter(locator, text); }
+    protected void clearInput(By locator) { elementUtils.clearInput(locator); }
+
     protected void enterTextSimple(By locator, String text) {
         elementUtils.enterTextSimple(locator, text);
     }
