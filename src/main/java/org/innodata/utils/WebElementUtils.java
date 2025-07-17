@@ -1,6 +1,4 @@
 package org.innodata.utils;
-
-import com.beust.ah.A;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -182,7 +180,6 @@ public class WebElementUtils {
         }
     }
 
-
     public void enterTextSimple(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");
         Assert.assertNotNull(text, "Text cannot be null");
@@ -230,26 +227,6 @@ public class WebElementUtils {
         }
     }
 
-
-    public void clearInput(By locator) {
-        Assert.assertNotNull(locator, "Locator cannot be null");
-
-        try {
-            WebElement element = waitForElementVisibility(locator);
-            scrollAndFocus(element);
-            element.click();
-            Actions actions = new Actions(driver);
-            actions.keyDown(Keys.CONTROL)
-                    .sendKeys("a")
-                    .keyUp(Keys.CONTROL)
-                    .build()
-                    .perform();
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to clear input: " + locator, e);
-        }
-    }
-
-
     // Dropdown methods
     public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
@@ -258,7 +235,7 @@ public class WebElementUtils {
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
             
-            scrollAndFocus(element);
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
             String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
@@ -279,15 +256,14 @@ public class WebElementUtils {
             
             scrollAndFocus(dropdownElement);
             Select dropdown = new Select(dropdownElement);
-            
-            scrollAndFocus(dropdown);
+
             dropdown.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
         }
     }
 
-    // Utility methods
+    // General checks for success notification
     public boolean successNotification() {
         By successToast = By.cssSelector(".toast-success");
         try {
@@ -297,7 +273,8 @@ public class WebElementUtils {
             return false;
         }
     }
-    //utility methods
+
+    // General checks for error notification
     public boolean errorNotification() {
         try {
             By errorToast = By.cssSelector(".toast-error, .alert-danger");
@@ -307,7 +284,6 @@ public class WebElementUtils {
             return false;
         }
     }
-
 
     // Error handling helper
     private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
