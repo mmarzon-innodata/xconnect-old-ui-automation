@@ -26,7 +26,7 @@ public class WebElementUtils {
     }
 
     // Scroll and Focus
-    private void scrollAndFocus(WebElement element) {
+    void scrollAndFocus(WebElement element) {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
     }
