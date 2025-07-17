@@ -1,6 +1,6 @@
 Feature: Profile Feature Save And Preview/See Public View
 
-  As an admin user with access to the profile page
+  As a freelancer user with access to the profile page
   I want to save and preview my profile
   So that I can verify the public-facing information
 

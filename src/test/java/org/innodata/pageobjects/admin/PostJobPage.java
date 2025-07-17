@@ -1,11 +1,13 @@
 package org.innodata.pageobjects.admin;
 
+import io.cucumber.datatable.DataTable;
 import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
+import java.util.Map;
 
 public class PostJobPage extends BasePage {
 
@@ -86,16 +88,20 @@ public class PostJobPage extends BasePage {
     private final By postAJobNavMenu = By.xpath("//a[text()='Post a Job']");
     private final By postJobBtn = By.xpath("//button[@onclick='showAddNew()']");
     private final By saveJobBtn = By.xpath("(//button[@class='btn btn-primary' and text()='Save'])[2]");
+    private final By closeBtn = By.xpath("(//button[text()='Close'])[2]");
 
     // Message
     private final By successMessageDiv = By.xpath("//div[contains(text(), 'The job is successfully posted!')]");
     private final By postJobFormModal = By.xpath("(//div[@id='modal-PostJob']//div[@class='modal-content'])[1]");
 
+    /*
+    * Locators for no User Management scenario
+    * */
+    private final By navMenuDiv = By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body");
+
     // ======= Navigation Methods =======
 
-    public void navigateToJobManagement() {
-        click(postAJobNavMenu);
-    }
+    public void navigateToJobManagement() { click(postAJobNavMenu);}
 
     public void verifyPostJobAccessFunctionality() {
         hoverOverElement(postJobBtn);
@@ -106,6 +112,7 @@ public class PostJobPage extends BasePage {
 
     public void clickingPostJobButton() { click(postJobBtn); }
     public void clickSaveButton() { click(saveJobBtn); }
+    public void clickCloseButton(){ click(closeBtn); }
 
     public void navigateToPreferenceTab() { click(preferenceTab); }
     public void navigateToEducationTab() { click(educationTab); }
@@ -119,7 +126,8 @@ public class PostJobPage extends BasePage {
 
     // ======= Data Entry Methods =======
 
-    public void enterJobDetails(String jobName, String projectCode, String jobType, String jobDescription, String jobOverview) {
+    public void enterJobDetails(
+            String jobName, String projectCode, String jobType, String jobDescription, String jobOverview) {
         enterText(jobNameTextBox, jobName);
         enterText(projectCodeTextBox, projectCode);
         selectDropdownByVisibleText(selectJobType, jobType);
@@ -189,7 +197,8 @@ public class PostJobPage extends BasePage {
     public void waitUntilICAPLinkIsPopulated() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .withMessage("Timeout waiting for iCAP link to populate.")
-                .until(driver -> !driver.findElement(iCAPLinkTextArea).getAttribute("value").trim().isEmpty());
+                .until(driver -> !driver.findElement(iCAPLinkTextArea)
+                        .getAttribute("value").trim().isEmpty());
     }
 
     public void waitUntilEducationRowAppears(String level, String course) {
@@ -298,5 +307,37 @@ public class PostJobPage extends BasePage {
 
     private By contractApproverRow(String name) {
         return By.xpath(String.format("//tbody[@id='dvApprover']//td[contains(text(), '%s')]", name));
+    }
+
+    /*
+    * No User Access scenario section
+    * */
+
+    public void navigateToMainMenu() { hoverOverElement(navMenuDiv); }
+    public boolean postAJobButtonNotVisible() { return isElementVisible(postAJobNavMenu); }
+    public boolean postJobButtonNotVisible() {
+        if (isElementVisible(postAJobNavMenu)) {
+            click(postAJobNavMenu); return isElementVisible(postJobBtn);
+        } else {
+            return false;
+        }
+    }
+
+    /*
+    * Match Candidate scenarios
+    * */
+
+    public boolean matchCandidateButtonIsVisible(String jobName) {
+        By element = matchCandidate(jobName);
+        hoverOverElement(element);
+        return isElementVisible(element);
+    }
+
+    public void clickTheMatchCandidateButton(String jobName) { click(matchCandidate(jobName)); }
+
+    private By matchCandidate(String jobName) {
+        String matchCandidateButtonXpath = String.format("//div[h4[text()='%s']]//button[contains(text(), " +
+                "'Match Candidate')]", jobName);
+        return By.xpath(matchCandidateButtonXpath);
     }
 }

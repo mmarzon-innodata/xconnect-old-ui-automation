@@ -12,7 +12,7 @@ public class BankAccountInfoPage extends BasePage {
     private final By bankNameInput = By.id("BankName");
     private final By bankAddressInput = By.id("BankAddress");
     private final By swiftCodeInput = By.id("SwiftCode");
-    private final By saveButton = By.xpath("//*[@id=\"frmBankAccount\"]/div[7]/div/button");
+    private final By saveButton = By.xpath("(//button[text()='Save'])[1]");
     private final By bankAccountTab = By.id("BankAccount-Tab");
 
     public BankAccountInfoPage() { super();}
