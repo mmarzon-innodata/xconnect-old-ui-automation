@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
+import org.innodata.context.UserContext;
 import org.innodata.pageobjects.admin.PostJobPage;
 import org.innodata.utils.Screenshot;
 import org.testng.Assert;
@@ -14,7 +15,17 @@ import java.util.List;
 import java.util.Map;
 
 public class PostJobSteps {
-    private final PostJobPage postJobPage = new PostJobPage();
+    private final PostJobPage postJobPage;
+
+    private final TestContext testContext;
+    private final UserContext userContext;
+
+    public PostJobSteps() {
+        this.postJobPage = new PostJobPage();
+
+        this.testContext = TestContext.getInstance();
+        this.userContext = new UserContext(testContext.getDriver());
+    }
 
     @When("I am in the Job Management page")
     public void iAmInTheJobManagementPage(){ postJobPage.navigateToJobManagement(); }
@@ -23,6 +34,7 @@ public class PostJobSteps {
     public void theUserHasAccessToThePostJobFunctionality() {
         postJobPage.navigateToJobManagement();
         postJobPage.verifyPostJobAccessFunctionality();
+        postJobPage.clickCloseButton();
     }
 
     @And("I click Post Job button")
@@ -40,7 +52,7 @@ public class PostJobSteps {
         postJobPage.enterJobDetails(jobName, projectCode, jobType, jobDescription, jobOverview);
     }
 
-    @Then("I enter perference details")
+    @Then("I enter preference details")
     public void iEnterPreferenceDetails(DataTable dataTable){
         postJobPage.navigateToPreferenceTab();
         Map<String,String> data = dataTable.asMaps().getFirst();
@@ -119,11 +131,9 @@ public class PostJobSteps {
                 postJobPage.waitUntilLocationRowAppears(location);
                 softly.assertTrue(
                         postJobPage.locationRowIsVisible(location),
-                        "Location row not visible: [" + location + "]"
-                );
+                        "Location row not visible: [" + location + "]");
             } catch (Exception e) {
-                softly.fail("Exception while verifying location [" +
-                        location + "]: " + e.getMessage());
+                softly.fail("Exception while verifying location ["+ location + "]: " + e.getMessage());
             }
         }
 
@@ -147,8 +157,7 @@ public class PostJobSteps {
                 softly.assertTrue(postJobPage.languageRowIsVisible(language),
                         "Language row not visible: [" + language + "]");
             } catch (Exception e) {
-                softly.fail("Exception while verifying language [" +
-                        language + "]: " + e.getMessage());
+                softly.fail("Exception while verifying language [" + language + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
@@ -190,8 +199,7 @@ public class PostJobSteps {
                 softly.assertTrue(!icapLink.isEmpty(),
                         "iCAP link not populated for assessment: " + assessmentName);
             } catch (Exception e) {
-                softly.fail("Exception while verifying iCAP link for [" +
-                        assessmentName + "]: " + e.getMessage());
+                softly.fail("Exception while verifying iCAP link for [" + assessmentName + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
@@ -212,8 +220,7 @@ public class PostJobSteps {
                 softly.assertTrue(postJobPage.interviewerRowIsVisible(name),
                         "Interviewer row not visible: [" + name + "]");
             } catch (Exception e) {
-                softly.fail("Exception while verifying interview name [" +
-                        name + "]: " + e.getMessage());
+                softly.fail("Exception while verifying interview name [" + name + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
@@ -234,8 +241,7 @@ public class PostJobSteps {
                 softly.assertTrue(postJobPage.contractApproverRowIsVisible(name),
                         "Contract Approver row not visible: [" + name + "]");
             } catch (Exception e) {
-                softly.fail("Exception while verifying contract approver [" +
-                        name + "]: " + e.getMessage());
+                softly.fail("Exception while verifying contract approver [" + name + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
@@ -247,5 +253,42 @@ public class PostJobSteps {
     @And("I should see a success message after posting the job")
     public void iShouldSeeASuccessMessageAfterPostingTheJOb() { postJobPage.verifySuccessJobPost(); }
 
+    @Then("the user is logged in without Job Management access")
+    public void theUserIsLoggedInWithoutJobManagementAccess() {
+        testContext.setCurrentUserType(TestContext.UserType.INCORRECT_ADMIN);
+        userContext.switchToUser(TestContext.UserType.INCORRECT_ADMIN);
+    }
+
+    @When("the user navigates to the main menu")
+    public void theUserNavigatesToTheMainMenu() { postJobPage.navigateToMainMenu(); }
+
+    @Then("the 'Post A Job' menu should not be visible")
+    public void theJobManagementMenuShouldNotBeDisplayed() {
+        Assert.assertFalse(postJobPage.postAJobButtonNotVisible(), "The 'Post A Job' navigation menu is present");
+    }
+
+    @And("the 'Post Job' button should not be visible or accessible")
+    public void thePostJobButtonShouldNotBeVisibleOrAccessible() {
+        Assert.assertFalse(postJobPage.postJobButtonNotVisible(), "The 'Post Job' button is present");
+    }
+
+    @And("the user navigates to the Job Management menu")
+    public void theUserNavigatesToTheJobManagementMenu() { postJobPage.navigateToMainMenu(); }
+
+    @Then("the \"Match Candidate\" button should be visible and accessible")
+    public void theMatchCandidateButtonShouldBeVisibleAndAccessible(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps().getFirst();
+        boolean isVisible = postJobPage.matchCandidateButtonIsVisible(data.get("jobName"));
+        Assert.assertTrue(isVisible, "The 'Match Candidate' button is not present given the job name");
+    }
+
+    @When("the user clicks the \"Match Candidate\" button")
+    public void theUserClicksTheMatchCandidateButton(DataTable dataTable) {
+        Map<String, String> data = dataTable.asMaps().getFirst();
+        postJobPage.clickTheMatchCandidateButton(data.get("jobName"));
+    }
+
+    @Then("the Match Candidate page should be displayed")
+    public void theMatchCandidatePageShouldBeDisplayed() {  }
 
 }

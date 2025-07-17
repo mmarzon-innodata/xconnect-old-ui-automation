@@ -24,7 +24,7 @@ public class EducationInfoPage extends BasePage {
     private final By successNotification = By.cssSelector("div.toast.toast-success > div.toast-message");
     private final By highestLevelLocator = By.xpath("//*[@id=\"dvEducation\"]/div/div[1]/span");
     private final By courseLocator = By.xpath("//*[@id='dvEducation']/div/div[2]/div/h3");
-    private final By confirmDeleteButton = By.xpath("//*[@id='mdl-DeleteEducation']/div/div/div[3]/button[2]");
+    private final By confirmDeleteButton = By.xpath("//button[@onclick='DeleteEducation()']");
 
     private final By closeButton = By.xpath("(//button[text()='Close'])[10]");
     private final By nextButton = By.xpath("//button[@onclick='MovetoBankInfo()']");
@@ -148,6 +148,7 @@ public class EducationInfoPage extends BasePage {
     }
 
     public void isEducationCourseDeleted(String course) {
+        waitForElementInvisibility(successNotification);
         String courseXpath = String.format("//h3[contains(@class, 'timeline-header') " +
                 "and contains(., '%s')]", course);
         try {
