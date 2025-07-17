@@ -245,4 +245,16 @@ public abstract class BasePage {
         return elementUtils.errorNotification();
     }
 
+    protected By tableRow(String tableBodyId, String col1, String col2) {
+        String xp = "//*[@id='%s']/tr"
+                + "[td[1][normalize-space()='%s']"
+                + " and td[2][normalize-space()='%s']]";
+        return By.xpath(String.format(xp, tableBodyId, col1, col2));
+    }
+
+    protected By tableRow1(String tableBodyId, String col1) {
+        String xp = "//*[@id='%s']/tr[td[1][normalize-space()='%s']]";
+        return By.xpath(String.format(xp, tableBodyId, col1));
+    }
+
 }
