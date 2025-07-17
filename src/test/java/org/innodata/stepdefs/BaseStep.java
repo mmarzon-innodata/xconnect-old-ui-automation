@@ -151,12 +151,12 @@ public class BaseStep {
         }
     }
 
-    @Before(order = 1)
-    public void setInitialUserContext(Scenario scenario) {
-        TestContext.UserType initialUserType = determineInitialUserTypeFromScenario(scenario);
-        testContext.setCurrentUserType(initialUserType);
-        userContext.switchToUser(initialUserType);
-    }
+//    @Before(order = 1)
+//    public void setInitialUserContext(Scenario scenario) {
+//        TestContext.UserType initialUserType = determineInitialUserTypeFromScenario(scenario);
+//        testContext.setCurrentUserType(initialUserType);
+//        userContext.switchToUser(initialUserType);
+//    }
 
     private void startVideoRecording(Scenario scenario) {
         // Only record videos for local execution - BrowserStack has built-in recording

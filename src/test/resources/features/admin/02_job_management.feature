@@ -1,5 +1,13 @@
 Feature: Job Management Feature
 
+  As an admin user with permission to post jobs
+  I want to access and use the Post Job feature
+  So that I can create new job listings in the system
+
+  Background:
+    Given logged-in user as 'admin'
+    And the user has access to the Post Job functionality
+
   @admin @jobm
   Scenario: Verify that the user can post job
     When I am in the Job Management page
@@ -25,7 +33,7 @@ Feature: Job Management Feature
     |English|Advanced|
     And I select assessment name
     |assessmentName|
-    |zxcvb|
+    |Testing|
     Then I enter tools
     |appName|link|
     |Sample App|sample link|

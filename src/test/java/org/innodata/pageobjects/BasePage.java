@@ -105,6 +105,14 @@ public abstract class BasePage {
         elementUtils.selectNativeDropdownByVisibleText(dropdownLocator, visibleText);
     }
 
+    protected void selectDropdownByVisibleTextWithPostfix(By locator, String visibleText, int postFix) {
+        elementUtils.selectDropdownByVisibleTextWithPostfix(locator, visibleText, postFix);
+    }
+
+    protected void selectDropdownByTextWithinLocator(By locator, String visibleText) {
+        elementUtils.selectDropdownByTextWithinLocator(locator, visibleText);
+    }
+
     // File operations - delegated to FileUtils
     protected void uploadFiles(By locator, List<String> relativePathsInTarget) {
         fileUtils.uploadFiles(locator, relativePathsInTarget);

@@ -256,12 +256,73 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
-            String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
+            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
+        }
+    }
+
+    public void selectDropdownByVisibleTextWithPostfix(By dropdownLocator, String visibleText, int postFix) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+        Assert.assertTrue(postFix > 0, "Postfix (index) must be greater than 0");
+
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
+
+            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
+        }
+    }
+
+    public void selectDropdownByTextWithinLocator(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
+
+            String dropdownXpath = toSelectXpath(dropdownLocator);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
+                    dropdownXpath, visibleText);
+
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
+        }
+    }
+
+    private String toSelectXpath(By locator) {
+        String locatorStr = locator.toString();
+
+        if (locatorStr.startsWith("By.id: ")) {
+            String id = locatorStr.replace("By.id: ", "").trim();
+            return String.format("//select[@id='%s']", id);
+
+        } else if (locatorStr.startsWith("By.cssSelector: #")) {
+            String id = locatorStr.replace("By.cssSelector: #", "").trim();
+            return String.format("//select[@id='%s']", id);
+
+        } else if (locatorStr.startsWith("By.xpath: ")) {
+            return locatorStr.replace("By.xpath: ", "").trim();
+
+        } else {
+            throw new IllegalArgumentException("Unsupported locator type for XPath conversion: " + locatorStr);
         }
     }
 
