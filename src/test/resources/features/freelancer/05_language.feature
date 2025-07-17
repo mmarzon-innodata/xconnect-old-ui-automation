@@ -1,8 +1,15 @@
 Feature: Edit Language Known
 
+  As a freelancer
+  I want to edit and delete my known languages
+  So that my profile stays up to date
+
+  Background:
+    Given logged-in user as 'freelancer'
+    When I am in the Language Known Tab
+
   @freelancer
   Scenario Outline: Changes should be saved and reflected in the UI
-    Given I am in the Language Known Tab
     When I modify the language details
       |language| proficiency |
       |<language>| <proficiency> |
@@ -16,7 +23,6 @@ Feature: Edit Language Known
       | Afrikaan | Intermediate    | Native      |
   @freelancer
   Scenario Outline: Language should be deletable from the list
-    Given I am in the Language Known Tab
     When I delete the language
       | language |
       | <language> |

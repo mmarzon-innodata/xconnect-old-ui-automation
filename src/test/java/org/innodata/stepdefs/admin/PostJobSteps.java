@@ -19,6 +19,12 @@ public class PostJobSteps {
     @When("I am in the Job Management page")
     public void iAmInTheJobManagementPage(){ postJobPage.navigateToJobManagement(); }
 
+    @When("the user has access to the Post Job functionality")
+    public void theUserHasAccessToThePostJobFunctionality() {
+        postJobPage.navigateToJobManagement();
+        postJobPage.verifyPostJobAccessFunctionality();
+    }
+
     @And("I click Post Job button")
     public void iClickPostJobButton(){ postJobPage.clickingPostJobButton(); }
 
@@ -51,6 +57,7 @@ public class PostJobSteps {
                 weeklyLimit, durationInDays, experienceLevel, workSched);
 
     }
+
     @And("I enter education details")
     public void iEnterEducationDetails(DataTable dataTable) {
         postJobPage.navigateToEducationTab();
@@ -65,16 +72,15 @@ public class PostJobSteps {
                 postJobPage.waitUntilEducationRowAppears(levelAttained, course);
                 softly.assertTrue(
                         postJobPage.educationRowIsVisible(levelAttained, course),
-                        "❌ Education row not visible: [" + levelAttained + " | " + course + "]"
+                        "Education row not visible: [" + levelAttained + " | " + course + "]"
                 );
             } catch (Exception e) {
-                softly.fail("⚠️ Exception while verifying education row [" +
+                softly.fail("Exception while verifying education row [" +
                         levelAttained + " | " + course + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
     }
-
 
     @And("I enter skills")
     public void iEnterSkills(DataTable dataTable) {
@@ -89,15 +95,16 @@ public class PostJobSteps {
                 postJobPage.waitUntilSkillRowAppears(proficiency, skill);
                 softly.assertTrue(
                         postJobPage.skillRowIsVisible(proficiency, skill),
-                        "❌ Skill row not visible: [" + proficiency + " | " + skill + "]"
+                        "Skill row not visible: [" + proficiency + " | " + skill + "]"
                 );
             } catch (Exception e) {
-                softly.fail("⚠️ Exception while verifying skill row [" +
+                softly.fail("Exception while verifying skill row [" +
                         proficiency + " | " + skill + "]: " + e.getMessage());
             }
         }
         softly.assertAll();
     }
+
     @Then("I select location")
     public void iSelectLocation(DataTable dataTable) {
         postJobPage.navigateToLocationTab();
@@ -112,10 +119,10 @@ public class PostJobSteps {
                 postJobPage.waitUntilLocationRowAppears(location);
                 softly.assertTrue(
                         postJobPage.locationRowIsVisible(location),
-                        "❌ Location row not visible: [" + location + "]"
+                        "Location row not visible: [" + location + "]"
                 );
             } catch (Exception e) {
-                softly.fail("⚠️ Exception while verifying location [" +
+                softly.fail("Exception while verifying location [" +
                         location + "]: " + e.getMessage());
             }
         }
@@ -137,12 +144,10 @@ public class PostJobSteps {
 
             try {
                 postJobPage.waitUntilLanguageRowAppears(language);
-                softly.assertTrue(
-                        postJobPage.languageRowIsVisible(language),
-                        "❌ Language row not visible: [" + language + "]"
-                );
+                softly.assertTrue(postJobPage.languageRowIsVisible(language),
+                        "Language row not visible: [" + language + "]");
             } catch (Exception e) {
-                softly.fail("⚠️ Exception while verifying language [" +
+                softly.fail("Exception while verifying language [" +
                         language + "]: " + e.getMessage());
             }
         }
@@ -160,19 +165,13 @@ public class PostJobSteps {
 
             postJobPage.addTools(appName, link);
 
-            // ✅ Check only for success toast
+            //Check only for success toast
             boolean success = postJobPage.successNotificationAppeared();
             if (!success) {
-                throw new AssertionError("❌ Success notification not shown after adding tool: " + appName);
+                throw new AssertionError("Success notification not shown after adding tool: " + appName);
             }
         }
     }
-
-
-
-
-
-
 
     @And("I select assessment name")
     public void iSelectAssessmentName(DataTable dataTable) {
@@ -189,25 +188,64 @@ public class PostJobSteps {
                 String icapLink = postJobPage.getICAPLinkValue();
 
                 softly.assertTrue(!icapLink.isEmpty(),
-                        "❌ iCAP link not populated for assessment: " + assessmentName);
+                        "iCAP link not populated for assessment: " + assessmentName);
             } catch (Exception e) {
-                softly.fail("⚠️ Exception while verifying iCAP link for [" +
+                softly.fail("Exception while verifying iCAP link for [" +
                         assessmentName + "]: " + e.getMessage());
             }
         }
-
         softly.assertAll();
     }
 
     @And("I select interviewer")
     public void addAllInterviewers(DataTable dataTable) {
         postJobPage.navigateToInterviewerTab();
+        SoftAssert softly = new SoftAssert();
+
         List<Map<String, String>> rows = dataTable.asMaps();
         for (Map<String, String> row : rows) {
-            String interviewerName = row.get("interviewerName").trim();
-            postJobPage.addInterviewerAndValidate(interviewerName);
+            String name = row.get("interviewerName").trim();
+            postJobPage.addInterviewerAndValidate(name);
+
+            try {
+                postJobPage.waitUntilInterviewerRowAppears(name);
+                softly.assertTrue(postJobPage.interviewerRowIsVisible(name),
+                        "Interviewer row not visible: [" + name + "]");
+            } catch (Exception e) {
+                softly.fail("Exception while verifying interview name [" +
+                        name + "]: " + e.getMessage());
+            }
         }
+        softly.assertAll();
     }
+
+    @Then("I select a contract approver")
+    public void addAllContractApprovers(DataTable dataTable) {
+        postJobPage.navigateToContractTab();
+        SoftAssert softly = new SoftAssert();
+
+        List<Map<String, String>> rows = dataTable.asMaps();
+        for (Map<String, String> row : rows) {
+            String name = row.get("contractApproverName");
+            postJobPage.addContractApprover(name);
+
+            try {
+                postJobPage.waitUntilContractApproverAppears(name);
+                softly.assertTrue(postJobPage.contractApproverRowIsVisible(name),
+                        "Contract Approver row not visible: [" + name + "]");
+            } catch (Exception e) {
+                softly.fail("Exception while verifying contract approver [" +
+                        name + "]: " + e.getMessage());
+            }
+        }
+        softly.assertAll();
+    }
+
+    @Then("I save the job")
+    public void iSaveTheJob() { postJobPage.clickSaveButton(); }
+
+    @And("I should see a success message after posting the job")
+    public void iShouldSeeASuccessMessageAfterPostingTheJOb() { postJobPage.verifySuccessJobPost(); }
 
 
 }

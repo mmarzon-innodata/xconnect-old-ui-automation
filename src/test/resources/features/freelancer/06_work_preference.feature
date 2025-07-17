@@ -1,9 +1,15 @@
 Feature: Work Preferences Tab Feature
 
+  As a freelancer
+  I want to complete and verify the Work Preferences section
+  So that my availability, rates, and job interests are accurately saved
+
+  Background:
+    Given logged-in user as 'freelancer'
+    When I am in the work preferences tab
+
   @freelancer
   Scenario Outline: Fill and Verify Work Preferences Tab
-    Given I am in the work preferences tab
-
     Then I fill-in the availability details
       | hoursPerDay   | schedule     |
       | <hoursPerDay> | <schedule>   |
