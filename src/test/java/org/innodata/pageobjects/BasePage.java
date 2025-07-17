@@ -60,6 +60,10 @@ public abstract class BasePage {
         return elementUtils.fluentWaitForElementToBeClickable(locator);
     }
 
+    protected WebElement fluentWaitForElementVisibility(By locator) {
+        return elementUtils.fluentWaitForElementVisibility(locator);
+    }
+
     protected boolean isElementVisible(By locator) {
         return elementUtils.isElementVisible(locator);
     }
@@ -86,7 +90,6 @@ public abstract class BasePage {
     }
 
     protected void enterTextJSThenPressEnter(By locator, String text) { elementUtils.enterTextJSThenPressEnter(locator, text); }
-    protected void clearInput(By locator) { elementUtils.clearInput(locator); }
 
     protected void enterTextSimple(By locator, String text) {
         elementUtils.enterTextSimple(locator, text);
