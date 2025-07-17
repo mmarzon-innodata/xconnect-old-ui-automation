@@ -5,7 +5,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/admin/02_job_management.feature"
+                "src/test/resources/features/admin/02_project_creation.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {
@@ -18,7 +18,7 @@ import io.cucumber.testng.CucumberOptions;
         // Use "or" to run scenarios that have either tag: "@admin or @jobm"
         // Use "not" to exclude a tag: "not @wip"
         // Combine as needed: "@admin and not @wip"
-        tags = "@admin and @jobm"
+        tags = "@admin"
 )
 public class TestRunAdminSide extends AbstractTestNGCucumberTests {
 }
