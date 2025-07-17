@@ -23,6 +23,7 @@ public class ActionUtils {
     public void hoverOverElement(By locator) {
         try {
             WebElement element = elementUtils.waitForElementVisibility(locator);
+            elementUtils.scrollAndFocus(element);
             actions.moveToElement(element).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to hover over element: " + locator, e);
@@ -32,6 +33,7 @@ public class ActionUtils {
     public void doubleClick(By locator) {
         try {
             WebElement element = elementUtils.waitForElementToBeClickable(locator);
+            elementUtils.scrollAndFocus(element);
             actions.doubleClick(element).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to double click element: " + locator, e);
@@ -41,6 +43,7 @@ public class ActionUtils {
     public void rightClick(By locator) {
         try {
             WebElement element = elementUtils.waitForElementToBeClickable(locator);
+            elementUtils.scrollAndFocus(element);
             actions.contextClick(element).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to right click element: " + locator, e);
@@ -50,7 +53,9 @@ public class ActionUtils {
     public void dragAndDrop(By sourceLocator, By targetLocator) {
         try {
             WebElement source = elementUtils.waitForElementVisibility(sourceLocator);
+            elementUtils.scrollAndFocus(source);
             WebElement target = elementUtils.waitForElementVisibility(targetLocator);
+            elementUtils.scrollAndFocus(target);
             actions.dragAndDrop(source, target).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to drag and drop from " + sourceLocator + " to " + targetLocator, e);
@@ -60,6 +65,7 @@ public class ActionUtils {
     public void dragAndDropByOffset(By locator, int xOffset, int yOffset) {
         try {
             WebElement element = elementUtils.waitForElementVisibility(locator);
+            elementUtils.scrollAndFocus(element);
             actions.dragAndDropBy(element, xOffset, yOffset).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to drag and drop by offset: " + locator, e);
@@ -69,6 +75,7 @@ public class ActionUtils {
     public void clickAndHold(By locator) {
         try {
             WebElement element = elementUtils.waitForElementToBeClickable(locator);
+            elementUtils.scrollAndFocus(element);
             actions.clickAndHold(element).perform();
         } catch (Exception e) {
             throw new RuntimeException("Failed to click and hold element: " + locator, e);
