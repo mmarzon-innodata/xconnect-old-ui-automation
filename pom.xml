@@ -147,7 +147,7 @@
                     <parallel>tests</parallel>
                     <threadCount>4</threadCount>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>testng-*.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <useFile>true</useFile>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
