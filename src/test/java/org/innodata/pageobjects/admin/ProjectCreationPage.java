@@ -4,8 +4,6 @@ import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 
-import static java.lang.Thread.sleep;
-
 public class ProjectCreationPage extends BasePage {
     /* ---------- locators ---------- */
     private final By selectProjectCreationtDropdown = By.id("contractDropdown");
@@ -55,8 +53,7 @@ public class ProjectCreationPage extends BasePage {
         selectDropdownByVisibleText(approverNameDropdown, approverName);
     }
 
-    public void iclickOnAddButton(){ click(addButton); }
-
+    public void iClickOnAddButton(){ click(addButton); }
 
     //Returns true if level and approver name is displayed
     public boolean approverRowIsVisible(int level, String approverName) {
@@ -78,7 +75,7 @@ public class ProjectCreationPage extends BasePage {
         int levelBefore = getCurrentApproverLevel();
 
         chooseApprover(approverName);
-        iclickOnAddButton();
+        iClickOnAddButton();
 
         Assert.assertTrue(approverRowIsVisible(levelBefore, approverName),
                 "Approver row not visible: Level " + levelBefore + " / " + approverName);

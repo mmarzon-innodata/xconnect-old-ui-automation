@@ -54,7 +54,7 @@ public class SkillsTrainingsSteps {
         skillsAndTrainingsPage.editSkillTraining(skill);
     }
 
-    @Then("click the delete icon on the desired '(.+)'$")
+    @Then("click the delete icon on the desired skill '(.+)'$")
     public void clickTheDeleteIconOnTheDesiredSkill(String skill) {
         skillsAndTrainingsPage.deleteSkillTraining(skill);
     }

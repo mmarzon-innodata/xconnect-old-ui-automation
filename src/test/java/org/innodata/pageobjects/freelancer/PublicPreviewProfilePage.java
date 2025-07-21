@@ -42,6 +42,9 @@ public class PublicPreviewProfilePage extends BasePage {
     private final By empHistoryTitlePosition = By.xpath("(//h3[@class='timeline-header'])[2]");
     private final By empHistoryCompanyName = By.xpath("(//div[@class='time-label']//span)[2]");
 
+    // Notification locators
+    private final By successToast = By.cssSelector(".toast-success");
+
     public PublicPreviewProfilePage() { super(); }
 
     public void switchToNewWindow() {

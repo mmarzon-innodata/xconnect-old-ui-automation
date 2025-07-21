@@ -1,8 +1,15 @@
 Feature: Project Creation Feature
 
+  As a system administrator or access control manager,
+  I want the system to restrict access to Project Creation functionalities (menu, create, update, delete) based on user permissions,
+  So that only authorized users can view and perform specific project-related actions.
+
+  Background:
+    Given logged-in user as 'admin'
+    When I am in the Project Creation page
+
   @admin
   Scenario Outline: Verify that the user can add new project
-    When I am in the Project Creation page
     And I click the New Project button
     Then I enter the project details
     |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -24,7 +31,6 @@ Feature: Project Creation Feature
 
     @admin
     Scenario Outline: Verify that the user cannot add duplicate project
-      When I am in the Project Creation page
       And I click the New Project button
       Then I enter the project details
         |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
@@ -42,7 +48,6 @@ Feature: Project Creation Feature
 
       @admin
       Scenario Outline: Verify that the user can update the project
-        When I am in the Project Creation page
         Then I search the project code
           |projectCode|
           |<projectCode>|
@@ -68,7 +73,6 @@ Feature: Project Creation Feature
 
     @admin
     Scenario Outline: Verify that the user can delete project creation
-      When I am in the Project Creation page
       Then I search the project code
       |projectCode|
       |<projectCode>|

@@ -1,11 +1,18 @@
 Feature: Profile Documents Tab Feature
 
+  As a freelancer
+  I want to manage my profile attachments
+  So that I can upload, view, and delete my documents
+
+  Background:
+    Given logged-in user as 'freelancer'
+    When I am in the profile documents tab
+
   @freelancer
   Scenario Outline: Verify that the user is able to upload attachments
-    When I am in the profile documents tab
     Then added new attachment document for the profile
-    | attachment | documentType | validityDate|
-    |<attachment>|<documentType>|<validityDate>|
+      | attachment | documentType | validityDate|
+      |<attachment>|<documentType>|<validityDate>|
     Then verify the uploaded document
       | attachment | documentType |
       |<attachment>|<documentType>|
@@ -16,7 +23,6 @@ Feature: Profile Documents Tab Feature
 
   @freelancer
   Scenario Outline: Verify that the user can view the uploaded attachments
-    When I am in the profile documents tab
     Then verify the uploaded document
       | attachment | documentType |
       |<attachment>|<documentType>|
@@ -27,7 +33,6 @@ Feature: Profile Documents Tab Feature
 
   @freelancer
   Scenario Outline: Verify that the user can delete uploaded attachments
-    When I am in the profile documents tab
     And deleted the document attached
       | attachment | documentType |
       |<attachment>|<documentType>|

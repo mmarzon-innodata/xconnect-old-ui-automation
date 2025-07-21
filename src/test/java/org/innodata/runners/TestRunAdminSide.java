@@ -13,6 +13,11 @@ import io.cucumber.testng.CucumberOptions;
                 "html:reports/cucumber-html-report-admin.html",
                 "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
         },
+        // Tag expression examples:
+        // Use "and" to run scenarios that have both tags: "@admin and @jobm"
+        // Use "or" to run scenarios that have either tag: "@admin or @jobm"
+        // Use "not" to exclude a tag: "not @wip"
+        // Combine as needed: "@admin and not @wip"
         tags = "@admin"
 )
 public class TestRunAdminSide extends AbstractTestNGCucumberTests {

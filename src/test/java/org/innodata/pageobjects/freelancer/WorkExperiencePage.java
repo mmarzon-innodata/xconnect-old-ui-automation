@@ -112,6 +112,7 @@ public class WorkExperiencePage extends BasePage {
     }
 
     public boolean isWorkExperiencePresent(String jobTitle) {
+        waitForElementInvisibility(successNotification);
         String jobTitleXpath = String.format("//h3[@class='timeline-header' " +
                 "and contains(normalize-space(.), '%s')]", jobTitle);
         return isElementVisible(By.xpath(jobTitleXpath));

@@ -3,6 +3,7 @@ package org.innodata.pageobjects.freelancer;
 import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
 import java.util.Collections;
@@ -15,10 +16,13 @@ public class DocumentsPage extends BasePage {
     private final By documentTypeSelect = By.id("DocuType");
     private final By toggleValidityDateCheckbox = By.id("chkValidityDate");
     private final By validityDateTextbox = By.xpath("//fieldset/input[@id='ValidityDate']");
-    private final By addButton = By.xpath("//button[text()='Add']");
+    private final By addButton = By.xpath("//button[@onclick='AddDocument()']");
     private final By deleteButton = By.xpath("//button[@onclick='DeleteDocument()']");
     private final By successfulDeleteMessage = By.xpath("//div[contains(text(), 'The document has deleted successfully')]");
     private final By saveAndPreviewButton = By.xpath("//a[contains(text(), 'Save & Preview')]");
+
+    // Notification locators
+    private final By successToast = By.cssSelector(".toast-success");
 
     public DocumentsPage() { super(); }
 
@@ -47,16 +51,16 @@ public class DocumentsPage extends BasePage {
     }
 
     public void verifyUploadedFilePresent(String file, String documentType) {
-        String uploadedFileXpath = String.format("//div[@id='dvDocuments']//div[contains(@class,'row')]" +
-                "[.//a[contains(., \"%s\")] and .//p[normalize-space(.)='%s']]", file, documentType.toLowerCase());
+        String uploadedFileXpath = String.format("//div[@id='dvDocuments']//div[@class='row' " +
+                "and .//a[contains(text(), '%s')] and .//p[normalize-space()='%s']]", file, documentType);
 
         Assert.assertTrue(isElementVisible(By.xpath(uploadedFileXpath)),
                 "The uploaded file is not present");
     }
 
     public void verifyUploadFileNotPresent(String file, String documentType) {
-        String uploadedFileXpath = String.format("//div[@id='dvDocuments']//div[contains(@class,'row')]" +
-                "[.//a[contains(., \"%s\")] and .//p[normalize-space(.)='%s']]", file, documentType.toLowerCase());
+        String uploadedFileXpath = String.format("//div[@id='dvDocuments']//div[@class='row' " +
+                "and .//a[contains(text(), '%s')] and .//p[normalize-space()='%s']]", file, documentType);
         waitUntilElementNotVisible(By.xpath(uploadedFileXpath));
         Assert.assertFalse(isElementVisible(By.xpath(uploadedFileXpath)),
                 "The uploaded file is present");
@@ -68,17 +72,34 @@ public class DocumentsPage extends BasePage {
     }
 
     public void deleteDocument(String documentName, String documentType) {
-        String documentRowXpath = String.format("//div[@id='dvDocuments']//div[contains(@class,'row')]" +
-                "[.//a[contains(., \"%s\")] and .//p[contains(., '%s')]]//button[contains(., 'Delete')]",
-                documentName, documentType.toLowerCase());
-        try {
-            click(By.xpath(documentRowXpath));
-            click(deleteButton);
-        } catch (Exception e) {
-            Assert.fail("Deleting the document is not successful");
+        int maxRetries = 3;
+        boolean clicked = false;
+
+        String deleteButtonXpath = String.format(
+                "//div[@id='dvDocuments']//div[@class='row' and .//a[contains(text(), '%s')] and " +
+                        ".//p[normalize-space()='%s']]//button[contains(text(), 'Delete')]", documentName, documentType);
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            try {
+                click(By.xpath(deleteButtonXpath));
+                clicked = true;
+                break;
+            } catch (Exception e) {
+                System.out.println("Attempt " + attempt + ": Failed to delete document '" + documentName +
+                        "' of type '" + documentType + "'. Retrying...");
+                click(documentsTab); // Optional: refresh context or switch back to tab
+            }
         }
+        if (!clicked) {
+            Assert.fail("Failed to delete document '" + documentName + "' of type '" + documentType + "' after 3 attempts.");
+        }
+        click(deleteButton);
     }
 
-    public void clickSaveAndPreviewButton() { click(saveAndPreviewButton); }
+
+    public void clickSaveAndPreviewButton() {
+        waitForElementInvisibility(successToast);
+        click(saveAndPreviewButton);
+    }
 
 }

@@ -146,9 +146,9 @@
                     <!-- CRITICAL: Use 'tests' for parallel execution to ensure TestNG parameters work -->
                     <parallel>tests</parallel>
                     <threadCount>4</threadCount>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
-                    </suiteXmlFiles>
+<!--                    <suiteXmlFiles>-->
+<!--                        <suiteXmlFile>testng-*.xml</suiteXmlFile>-->
+<!--                    </suiteXmlFiles>-->
                     <useFile>true</useFile>
                     <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
 

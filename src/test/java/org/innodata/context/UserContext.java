@@ -20,7 +20,7 @@ public class UserContext {
 
     public UserContext(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(TestConfigManager.getExplicitWait()));
     }
 
     public void switchToUser(TestContext.UserType userType) {
@@ -46,6 +46,9 @@ public class UserContext {
                 break;
             case ADMIN:
                 authenticateAdmin(url);
+                break;
+            case INCORRECT_ADMIN:
+                authenticateIncorrectAdmin(url);
                 break;
             default:
                 throw new IllegalArgumentException("Unsupported user type: " + userType);
@@ -73,7 +76,15 @@ public class UserContext {
         verifyAuthentication(By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body"), "Admin");
     }
 
+    private void authenticateIncorrectAdmin(String baseUrl) {
+        String phpSession = TestConfigManager.getPhpSessId();
 
+        driver.get(baseUrl + "/dashboard");
+        driver.manage().addCookie(new Cookie.Builder("PHPSESSID", phpSession).path("/").build());
+        driver.get(baseUrl + "/dashboard");
+
+        verifyAuthentication(By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body"), "Not Admin");
+    }
 
     private void verifyAuthentication(By selector, String userType) {
         try {
