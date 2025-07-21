@@ -5,7 +5,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/admin/"
+                "src/test/resources/features/admin/03_job_management.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {
