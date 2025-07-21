@@ -1,8 +1,8 @@
 Feature: Project Creation Feature
 
-  As an admin user
-  I want to create, update, and manage project entries
-  So that project tracking and assignment are handled efficiently
+  As a system administrator or access control manager,
+  I want the system to restrict access to Project Creation functionalities (menu, create, update, delete) based on user permissions,
+  So that only authorized users can view and perform specific project-related actions.
 
   Background:
     Given logged-in user as 'admin'

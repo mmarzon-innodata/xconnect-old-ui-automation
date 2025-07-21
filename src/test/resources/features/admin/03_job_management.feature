@@ -10,7 +10,9 @@ Feature: Job Management Feature
 
   Background:
     Given logged-in user as 'admin'
-    And the user has access to the Post Job functionality
+    And the user has access to the Job Management functionality
+      |adminEmail|accessRight|
+      |j3d@innodata.com|JobManagement|
 
   @admin @jobm
   Scenario: Verify that a user with "Post Job" access can access and use the Post Job functionality
@@ -52,10 +54,12 @@ Feature: Job Management Feature
     And I should see a success message after posting the job
 
   @admin
-  Scenario: Verify that user without Post Job access cannot view the "Post Job" button
-    Then the user is logged in without Job Management access
+  Scenario: Verify that a user without "Post Job" access cannot view or access the Post Job functionality
+    Then the user is logged in without Job Post access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Job-Post|
     When the user navigates to the main menu
-    Then the 'Post A Job' menu should not be visible
+    Then the 'Post A Job' navigation is clicked
     And the 'Post Job' button should not be visible or accessible
 
   @admin
@@ -69,10 +73,83 @@ Feature: Job Management Feature
       |SQA Tester|
     Then the Match Candidate page should be displayed
 
-#  Scenario: Verify that a user without "Match Candidate" access cannot view or access the Match Candidate functionality
-#    Then the user is logged in without Job Management access
-#    When the user navigates to the Job Management menu
-#    Then the "Match Candidate" button should not be visible or accessible
+  @admin
+  Scenario: Verify that a user without "Match Candidate" access cannot view or access the Match Candidate functionality
+    Then the user is logged in without Match Candidate access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Job-Match|
+    When the 'Post A Job' navigation is clicked
+    Then the "Match Candidate" button should not be visible or accessible
+      |jobName|
+      |SQA Tester|
+
+  @admin
+  Scenario: Verify that a user with the "Update Job" access right can see and use the Update functionality
+    And the user navigates to the Job Management menu
+    Then the "Update" button should be visible and accessible
+      |jobName|
+      |SQA Tester|
+    When the user clicks the "Update" button
+      |jobName|
+      |SQA Tester|
+    And updates the job fields
+      |jobName   |projectCode |jobType|jobDescription                                                                                         |jobOverview                                                                                                                              |
+      |SQA Tester|SQATEST_02  |Ongoing|The SQA Tester is responsible for executing test cases, logging defects, and validating fixes to ensure software quality.|We're looking for a detail-oriented SQA Tester to ensure high-quality software delivery through thorough validation and defect tracking.|
+    And clicks the save button
+    Then the changes should be successfully saved and reflected
+
+  @admin
+  Scenario: Verify that a user without the "Update Job" access right cannot see or use the Update functionality
+    And the user does not have "Update Job" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Job-Update|
+    When the user navigates to the Job Management menu
+    Then the "Update" button should not be visible or accessible
+      |jobName|
+      |SQA Tester|
+
+  @admin
+  Scenario: Verify that a user with the "Delete Job" access right can see and use the Delete functionality
+    And the user navigates to the Job Management menu
+    Then the "Delete" button should be visible and accessible
+      |jobName|
+      |SQA Tester|
+    When the user clicks the "Delete" button for a job
+      |jobName|
+      |SQA Tester|
+    And a confirmation or success message should appear
+#    Then the job should be successfully deleted
+
+  @admin
+  Scenario: Verify that a user without the "Delete Job" access right cannot see or use the Delete functionality
+    And the user does not have "Delete Job" access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Job-Delete|
+    When the user navigates to the Job Management menu
+    Then the "Delete" button should not be visible or accessible
+      |jobName|
+      |SQA Tester|
+
+
+#  Scenario: Verify that a user with the "Job Hold" access right can access and use the "Hold" functionality
+#    And the user navigates to the Job Management menu
+#    Then the "Hold" button should be visible and accessible
+#      |jobName|
+#      |SQA Tester|
+#    And the user clicks the "Hold" button
+#      |jobName|
+#      |SQA Tester|
+#    Then the selected project should be marked as "On Hold"
+#      |jobName|
+#      |SQA Tester|
+#
+#  Scenario: Verify that a user without the "Job Hold" access right cannot view or access the "Hold" functionality
+#    Then the user does not have "Job Management - Hold" access
+#    When the user navigates to the job management menu
+#    Then the "Hold" button should not be visible or accessible
+
+
+
 
 
 
