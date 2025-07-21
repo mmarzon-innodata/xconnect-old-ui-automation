@@ -118,6 +118,8 @@ Feature: Job Management Feature
       |jobName|
       |SQA Tester|
     And a confirmation or success message should appear
+      |jobName|
+      |SQA Tester|
 #    Then the job should be successfully deleted
 
   @admin

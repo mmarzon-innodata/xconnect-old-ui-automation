@@ -1,6 +1,5 @@
 package org.innodata.utils;
 
-import com.beust.ah.A;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -182,7 +181,6 @@ public class WebElementUtils {
         }
     }
 
-
     public void enterTextSimple(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");
         Assert.assertNotNull(text, "Text cannot be null");
@@ -230,26 +228,6 @@ public class WebElementUtils {
         }
     }
 
-
-    public void clearInput(By locator) {
-        Assert.assertNotNull(locator, "Locator cannot be null");
-
-        try {
-            WebElement element = waitForElementVisibility(locator);
-            scrollAndFocus(element);
-            element.click();
-            Actions actions = new Actions(driver);
-            actions.keyDown(Keys.CONTROL)
-                    .sendKeys("a")
-                    .keyUp(Keys.CONTROL)
-                    .build()
-                    .perform();
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to clear input: " + locator, e);
-        }
-    }
-
-
     // Dropdown methods
     public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
@@ -257,16 +235,74 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            
-            scrollAndFocus(element);
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
-            String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
+            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            
+
             scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
+        }
+    }
+
+    public void selectDropdownByVisibleTextWithPostfix(By dropdownLocator, String visibleText, int postFix) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+        Assert.assertTrue(postFix > 0, "Postfix (index) must be greater than 0");
+
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
+
+            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
+        }
+    }
+
+    public void selectDropdownByTextWithinLocator(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+
+        try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
+
+            String dropdownXpath = toSelectXpath(dropdownLocator);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
+                    dropdownXpath, visibleText);
+
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
+        }
+    }
+
+    private String toSelectXpath(By locator) {
+        String locatorStr = locator.toString();
+
+        if (locatorStr.startsWith("By.id: ")) {
+            String id = locatorStr.replace("By.id: ", "").trim();
+            return String.format("//select[@id='%s']", id);
+
+        } else if (locatorStr.startsWith("By.cssSelector: #")) {
+            String id = locatorStr.replace("By.cssSelector: #", "").trim();
+            return String.format("//select[@id='%s']", id);
+
+        } else if (locatorStr.startsWith("By.xpath: ")) {
+            return locatorStr.replace("By.xpath: ", "").trim();
+
+        } else {
+            throw new IllegalArgumentException("Unsupported locator type for XPath conversion: " + locatorStr);
         }
     }
 
@@ -279,15 +315,14 @@ public class WebElementUtils {
             
             scrollAndFocus(dropdownElement);
             Select dropdown = new Select(dropdownElement);
-            
-            scrollAndFocus(dropdown);
+
             dropdown.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
         }
     }
 
-    // Utility methods
+    // General checks for success notification
     public boolean successNotification() {
         By successToast = By.cssSelector(".toast-success");
         try {
@@ -308,6 +343,17 @@ public class WebElementUtils {
         }
     }
 
+
+    // General checks for error notification
+    public boolean errorNotification() {
+        try {
+            By errorToast = By.cssSelector(".toast-error, .alert-danger");
+            waitForElementVisibility(errorToast); // timeout: 5 sec
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
     // Error handling helper
     private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
