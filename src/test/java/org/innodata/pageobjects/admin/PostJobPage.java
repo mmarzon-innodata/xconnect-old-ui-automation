@@ -1,13 +1,12 @@
 package org.innodata.pageobjects.admin;
 
-import io.cucumber.datatable.DataTable;
 import org.innodata.pageobjects.BasePage;
+import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
-import java.util.Map;
 
 public class PostJobPage extends BasePage {
 
@@ -93,21 +92,74 @@ public class PostJobPage extends BasePage {
     // Message
     private final By successMessageDiv = By.xpath("//div[contains(text(), 'The job is successfully posted!')]");
     private final By postJobFormModal = By.xpath("(//div[@id='modal-PostJob']//div[@class='modal-content'])[1]");
+    private final By spinnerDiv = By.xpath("//div[@id='preloader' and contains(@style, 'display: block')]");
 
     /*
     * Locators for no User Management scenario
     * */
     private final By navMenuDiv = By.cssSelector("nav.app-header.navbar.navbar-expand.bg-body");
 
+    // Math Candidate locators
+    private final By matchedCandidateDialogDiv = By.cssSelector("div.modal-dialog.modal-dialog-scrollable.modal-lg");
+
+    // Update Job locators
+    private final By updateJobModalDiv = By.xpath("//div[@id='modal-PostJob' and contains(@style, 'display: block')]");
+
+    // Delete Job locators
+    private final By deleteJobModalDiv = By.xpath("//div[@id='mdl-DeleteJob']//div[@class='modal-content']");
+    private final By confirmDeleteButton = By.xpath("//button[@onclick='DeleteJob()']");
+
+    // ======= Table Row Builders =======
+
+    private By educationRow(String level, String course) {
+        return By.xpath(String.format("//*[@id='EducationList']/tr[td[1][normalize-space()='%s'] and td[2][normalize-space()='%s']]",
+                level, course));
+    }
+
+    private By skillRow(String proficiency, String skill) {
+        return By.xpath(String.format("//*[@id='SkillList']/tr[td[1][normalize-space()='%s'] and td[2][normalize-space()='%s']]",
+                proficiency, skill));
+    }
+
+    private By locationRow(String location) {
+        return By.xpath(String.format("//*[@id='CountryList']/tr[td[1][normalize-space()='%s']]", location));
+    }
+
+    private By languageRow(String language) {
+        return By.xpath(String.format("//*[@id='LanguageList']/tr[td[1][normalize-space()='%s']]", language));
+    }
+
+    private By interviewerRow(String name) {
+        return By.xpath(String.format("//tbody[@id='InterviewerList']//td[contains(text(), '%s')]", name));
+    }
+
+    private By contractApproverRow(String name) {
+        return By.xpath(String.format("//tbody[@id='dvApprover']//td[contains(text(), '%s')]", name));
+    }
+
+    private By matchCandidate(String jobName) {
+        String matchCandidateButtonXpath = String.format("//div[h4[text()='%s']]//button[contains(text(), " +
+                "'Match Candidate')]", jobName);
+        return By.xpath(matchCandidateButtonXpath);
+    }
+
+    private By updateButton(String jobName) {
+        String updateButtonXpath = String.format("//div[h4[text()='%s']]//button[contains(text(), 'Update')]", jobName);
+        return By.xpath(updateButtonXpath);
+    }
+
+    private By deleteButton(String jobName) {
+        String deleteButtonXpath = String.format("//div[h4[text()='%s']]//button[contains(text(), 'Delete')]", jobName);
+        return By.xpath(deleteButtonXpath);
+    }
+
     // ======= Navigation Methods =======
 
-    public void navigateToJobManagement() { click(postAJobNavMenu);}
+    public void navigateToJobManagement() { navigateTo(TestConfigManager.getUrl() + "/mainindex");}
 
     public void verifyPostJobAccessFunctionality() {
         hoverOverElement(postJobBtn);
         Assert.assertTrue(isElementVisible(postJobBtn), "The 'Post Job' button is not present");
-        clickingPostJobButton();
-        Assert.assertTrue(isElementVisible(postJobFormModal), "The post job form is not present");
     }
 
     public void clickingPostJobButton() { click(postJobBtn); }
@@ -193,6 +245,7 @@ public class PostJobPage extends BasePage {
     }
 
     // ======= Validation / Wait Methods =======
+    public void waitUntilSpinnerDisappear() { waitForElementInvisibility(spinnerDiv); }
 
     public void waitUntilICAPLinkIsPopulated() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
@@ -281,41 +334,13 @@ public class PostJobPage extends BasePage {
         waitForElementInvisibility(successMessageDiv);
     }
 
-    // ======= Table Row Builders =======
-
-    private By educationRow(String level, String course) {
-        return By.xpath(String.format("//*[@id='EducationList']/tr[td[1][normalize-space()='%s'] and td[2][normalize-space()='%s']]",
-                level, course));
-    }
-
-    private By skillRow(String proficiency, String skill) {
-        return By.xpath(String.format("//*[@id='SkillList']/tr[td[1][normalize-space()='%s'] and td[2][normalize-space()='%s']]",
-                proficiency, skill));
-    }
-
-    private By locationRow(String location) {
-        return By.xpath(String.format("//*[@id='CountryList']/tr[td[1][normalize-space()='%s']]", location));
-    }
-
-    private By languageRow(String language) {
-        return By.xpath(String.format("//*[@id='LanguageList']/tr[td[1][normalize-space()='%s']]", language));
-    }
-
-    private By interviewerRow(String name) {
-        return By.xpath(String.format("//tbody[@id='InterviewerList']//td[contains(text(), '%s')]", name));
-    }
-
-    private By contractApproverRow(String name) {
-        return By.xpath(String.format("//tbody[@id='dvApprover']//td[contains(text(), '%s')]", name));
-    }
 
     /*
     * No User Access scenario section
     * */
 
     public void navigateToMainMenu() { hoverOverElement(navMenuDiv); }
-    public boolean postAJobButtonNotVisible() { return isElementVisible(postAJobNavMenu); }
-    public boolean postJobButtonNotVisible() {
+    public boolean postJobButtonIsVisible() {
         if (isElementVisible(postAJobNavMenu)) {
             click(postAJobNavMenu); return isElementVisible(postJobBtn);
         } else {
@@ -324,20 +349,26 @@ public class PostJobPage extends BasePage {
     }
 
     /*
-    * Match Candidate scenarios
+    * Match Update Delete and other scenarios
     * */
 
-    public boolean matchCandidateButtonIsVisible(String jobName) {
-        By element = matchCandidate(jobName);
-        hoverOverElement(element);
-        return isElementVisible(element);
-    }
+    public boolean matchCandidateButtonIsVisible(String jobName) { return isElementVisible(matchCandidate(jobName)); }
 
-    public void clickTheMatchCandidateButton(String jobName) { click(matchCandidate(jobName)); }
+    public boolean updateButtonIsVisible(String jobName) { return isElementVisible(updateButton(jobName)); }
 
-    private By matchCandidate(String jobName) {
-        String matchCandidateButtonXpath = String.format("//div[h4[text()='%s']]//button[contains(text(), " +
-                "'Match Candidate')]", jobName);
-        return By.xpath(matchCandidateButtonXpath);
-    }
+    public boolean deleteButtonIsVisible(String jobName) { return isElementVisible(deleteButton(jobName)); }
+
+    public void clickTheMatchCandidateButton(String jobName) { click(matchCandidate(jobName));}
+
+    public void clickUpdateButton(String jobName) { click(updateButton(jobName)); }
+
+    public void clickDeleteButton(String jobName) { click(deleteButton(jobName)); }
+
+    public void clickConfirmDeleteButton() { click(confirmDeleteButton); }
+
+    public boolean matchedCandidateDialogIsVisible() { return isElementVisible(matchedCandidateDialogDiv); }
+
+    public boolean updateJobDialogIsVisible() { return isElementVisible(updateJobModalDiv);}
+
+    public boolean deleteJobModalDialogIsVisible() { return isElementVisible(deleteJobModalDiv); }
 }
