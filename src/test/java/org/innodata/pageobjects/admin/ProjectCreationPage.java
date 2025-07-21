@@ -55,7 +55,6 @@ public class ProjectCreationPage extends BasePage {
 
     public void iClickOnAddButton(){ click(addButton); }
 
-
     //Returns true if level and approver name is displayed
     public boolean approverRowIsVisible(int level, String approverName) {
         String xpath = String.format(
