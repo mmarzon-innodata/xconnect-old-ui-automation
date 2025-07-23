@@ -3,23 +3,28 @@ package org.innodata.stepdefs.freelancer;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.java.it.Ma;
 import org.innodata.context.TestContext;
 import org.innodata.context.UserContext;
+import org.innodata.pageobjects.admin.ResourcePoolPage;
 import org.innodata.pageobjects.freelancer.FindWorkPage;
 
 import java.util.List;
+import java.util.Map;
 
 public class FindWorkSteps {
     private final TestContext testContext;
     private final UserContext userContext;
 
     private final FindWorkPage findWorkPage;
+    private final ResourcePoolPage resourcePoolPage;
 
     public FindWorkSteps() {
         this.testContext = TestContext.getInstance();
         this.userContext = new UserContext(testContext.getDriver());
 
         this.findWorkPage = new FindWorkPage();
+        this.resourcePoolPage = new ResourcePoolPage();
     }
 
     @When("I enter '(.+)' into the job search bar$")
@@ -78,12 +83,27 @@ public class FindWorkSteps {
         }
     }
 
-    @Then("the user has been hired for a project")
+    @When("apply for a specific job")
+    public void applyForASpecificJob(DataTable dataTable) {
+        List<String> jobTitles = dataTable.asList();
+
+        for (String jobTitle : jobTitles) {
+            findWorkPage.applyForAJob(jobTitle);
+        }
+    }
+
+    @Then("the freelancer user has been hired for a project")
     public void theUserHasBeenHiredForAProject(DataTable dataTable) {
+        Map<String, String> appliedData = dataTable.asMaps().getFirst();
+
+        String name = appliedData.get("freelancerName");
+        String jobName = appliedData.get("jobTitle");
+
         testContext.setCurrentUserType(TestContext.UserType.ADMIN);
         userContext.switchToUser(TestContext.UserType.ADMIN);
 
-
+        resourcePoolPage.navigateToResourcePoolV2();
+        resourcePoolPage.setAppliedAsDecline(name, jobName);
     }
 
 

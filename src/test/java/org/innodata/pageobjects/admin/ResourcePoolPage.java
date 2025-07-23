@@ -1,11 +1,14 @@
 package org.innodata.pageobjects.admin;
 
 import org.innodata.pageobjects.BasePage;
+import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
+import org.testng.Assert;
 
 public class ResourcePoolPage extends BasePage {
     /* ---------- Search and Advance Filtering locators ---------- */
     private final By searchTextBox = By.id("txtSearch");
+    private final By searchButton = By.xpath("//i[@onclick='SearchTalent()']");
     private final By locationDropdown = By.id("//button[text()='Location' and contains (@class, 'dropdown-toggle')]");
     private final By advanceFilterButton = By.xpath("//span[@class='input-group-text']//a[@data-target='#mdl-AdvancedFilter']");
     private final By selectProjectDropdown = By.xpath("//button[text()='Project' and contains(@class, 'dropdown-toggle')]");
@@ -21,12 +24,6 @@ public class ResourcePoolPage extends BasePage {
 
     /* ---------- APPLIED tab Locators ---------- */
     private final By appliedTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Applied']");
-    private final By filterByJobsDropdown = By.id("jobApplied");
-    private final By forAssessmentButton = By.xpath("//button[text()='For Assessment']");
-    private final By hireButton = By.xpath("//button[text()='Hire' and contains (@class, 'btn btn-block btn-success')]");
-    private final By declineButton = By.xpath("//button[text()='Decline' and contains (@class, 'btn btn-block btn-danger']");
-    private final By sendMessageButton = By.xpath("//button[contains(text(), 'Send Message')]");
-    private final By jobTitle = By.xpath("//div[@class='user-block']/h5");
 
     /* ---------- Locators for Contract Confirmation (After clicking 'Hire' button) ---------- */
     private final By selectDateStarted = By.id("DateStarted");
@@ -34,6 +31,7 @@ public class ResourcePoolPage extends BasePage {
     private final By enterRateInUSD = By.id("txtRate");
     private final By selectContractTemplate = By.id("ContractTemplate");
     private final By hireBtn = By.xpath("//button[@onclick='Hire()']");
+    private final By successContractMessage = By.xpath("//div[contains(text(), 'The contract has been saved successfully')]");
 
     /* ---------- Locator for Messaging Feature---------- */
     private final By popUpChatBox = By.id("chat-popups");
@@ -55,7 +53,93 @@ public class ResourcePoolPage extends BasePage {
 
     /* ---------- CONTRACT CONFIRMATION Locator---------- */
     private final By contractConfirmationTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Contract Confirmation']");
-    private final By contractConfirmationFilter = By.xpath("//div[@id='custom-content-above-contractconfirmation']//select[@class='form-control']\n");
+    private final By contractConfirmationFilter = By.xpath("//div[@id='custom-content-above-contractconfirmation']//select[@class='form-control']");
 
+    private By bestMatchSendInviteButton(String freelancerId) {
+        String sendInviteButtonXpath = String.format("//div[@class='post'][.//a[contains(@href, 'ProfileView?FreelancerId=%s')]]//button[contains(text(), 'Send invite')]", freelancerId);
+        return By.xpath(sendInviteButtonXpath);
+    }
+
+    private By bestMatchesSendInviteJobNameInputSelect(String jobName) {
+        String jobNameInputSelectXpath = String.format("//input[@type='checkbox' and following-sibling::text()[contains(., '%s')]]", jobName);
+        return By.xpath(jobNameInputSelectXpath);
+    }
+
+    private By forAssessmentButton(String name, String jobName) {
+        String forAssessmentButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Assessment')]", name, jobName);
+        return By.xpath(forAssessmentButtonXpath);
+    }
+
+    private By forInterviewButton(String name, String jobName) {
+        String forInterviewButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Interview')]", name, jobName);
+        return By.xpath(forInterviewButtonXpath);
+    }
+
+    private By hireButton(String name, String jobName) {
+        String hireButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'Hire')]", name, jobName);
+        return By.xpath(hireButtonXpath);
+    }
+
+    private By declineButton(String name, String  jobName) {
+        String declineButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'Decline')]", name, jobName);
+        return By.xpath(declineButtonXpath);
+    }
+
+    private By sendMessageButton(String name, String jobName) {
+        String sendMessageButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'Send Message')]", name, jobName);
+        return By.xpath(sendMessageButtonXpath);
+    }
+
+    public void navigateToResourcePoolV2() { navigateTo(TestConfigManager.getUrl() + "/ResourcePool_V2"); }
+
+    public void setSearchForTalent(String keyword) { enterTextJSThenPressEnter(searchTextBox, keyword); click(searchButton); }
+
+    public void setBestMatchSendInvite(String freelancerId, String jobName) {
+        click(bestMatchesTab);
+        click(bestMatchSendInviteButton(freelancerId));
+        waitForElementVisibility(By.id("dvActiveJobs"));
+        click(bestMatchesSendInviteJobNameInputSelect(jobName));
+        click(By.xpath("//button[@onclick='sendJobInvites()']"));
+    }
+
+    public void setAppliedAsHire(String name, String jobName) {
+        click(appliedTab);
+        click(hireButton(name, jobName));
+        if(!successNotification()) {
+            Assert.fail("Error on setting applicant as hired.");
+        }
+    }
+
+    public void setHireContractConfirmation(String dateStarted, String dateEnded, String rateInUSD, String contractTemplate) {
+        enterText(selectDateStarted, dateStarted);
+        enterText(selectDateEnded, dateEnded);
+        enterText(enterRateInUSD, rateInUSD);
+        selectDropdownByVisibleText(selectContractTemplate, contractTemplate);
+        click(hireBtn);
+        if (!successNotification()) {
+            Assert.fail("Error on saving the the contract confirmation.");
+        }
+    }
+
+    public void setAppliedAsDecline(String name, String jobName) {
+        click(appliedTab);
+        click(declineButton(name, jobName));
+        if(!successNotification()) {
+            Assert.fail("Error on setting application as declined.");
+        }
+    }
+
+    public void setAppliedAsForAssessment(String name, String jobName) {
+        click(appliedTab);
+        click(forAssessmentButton(name, jobName));
+        if(!successNotification()) {
+            Assert.fail("Error on setting application as for assessment.");
+        }
+    }
 
 }
