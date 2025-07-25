@@ -5,7 +5,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class FindWorkPage extends BasePage {
     private final By preLoaderDiv = By.xpath("//div[@id='preloader' and contains(@style, 'display: block')]");
@@ -27,6 +31,33 @@ public class FindWorkPage extends BasePage {
     private final By successNotificationDiv = By.xpath("//div[contains(text(), 'The job application has been sent')]");
 
     private final By jobApplicationPanelDiv = By.xpath("(//div[@class='accordion-item'])[3]");
+    private final By contractForConfirmationPanelDiv = By.id("dvContractConfirmation");
+    private final By confirmContractDialogDiv = By.xpath("(//div[@class='modal-dialog modal-dialog-scrollable modal-xl' and contains(@style, 'width: 60vw')])[1]");
+    private final By uploadSignatureSectionDiv = By.xpath("//div[@id='dvESignature' and contains(@style, 'display: block')]");
+    private final By uploadSignatureInput = By.id("Sourcefile");
+    private final By uploadButton = By.xpath("//button[@onclick='AddDocument()']");
+    private final By uploadingLoadIndicator = By.xpath("//div[@id='pbar1' and contains(@style, 'display: block')]");
+    private final By confirmSigningContractButton = By.xpath("//button[@onclick='ContractSign()']");
+    private final By successContractSignMessage = By.xpath("//div[contains(text(), 'The contract has been signed successfully')]");
+    private final By errorMessage = By.cssSelector(".toast-error, .alert-danger");
+
+    private final By jobInvitesCollapseButton = By.xpath("//button[@class='accordion-button' and @data-bs-target='#collapseTwo']");
+
+    private final By currentProjectPanel = By.xpath("//div[@id='dvCurrentProject' and contains(@class, 'accordion-body')]");
+    private final By jobInvitesPanel = By.id("dvInvites");
+
+    private By contractForConfirmationList(String jobTitle) {
+        String contractXpath = String.format("//div[@id='dvContractConfirmation']//a[contains(text(), '%s')]", jobTitle);
+        return By.xpath(contractXpath);
+    }
+
+    private By currentProjectName(String jobTitle) {
+        String projectXpath = String.format("//div[@id='dvCurrentProject']//li[contains(text(), '%s')]", jobTitle);
+        return By.xpath(projectXpath);
+    }
+
+    private final By currentProjectNames = By.xpath("//div[@id='dvCurrentProject']//li");
+    private final By jobInvitesLists = By.xpath("//div[@id='dvInvites']//li");
 
     private int getNumberOfMatchResults() {
         try {
@@ -116,6 +147,12 @@ public class FindWorkPage extends BasePage {
         }
     }
 
+    private void assertSignContractSuccessful() {
+        Assert.assertTrue(isElementVisible(successContractSignMessage), "The success message after confirm button is not present");
+    }
+
+    private void assertSignContractFailed() { Assert.assertTrue(errorNotification(), "The failure message is not present"); }
+
     public void verifyJobPresentInApplicationPanel(String jobTitle) {
         Assert.assertTrue(isJobPresentInApplicationPanel(jobTitle),
                 "The job is not present in the Job Application panel");
@@ -126,4 +163,93 @@ public class FindWorkPage extends BasePage {
                 "The job is present in the Job Application panel. Expecting to not be present");
     }
 
+    public void verifyContractPresenceInContractForConfirmationPanel(String jobTitle, boolean isExpectedSuccessful) {
+        hoverOverElement(contractForConfirmationPanelDiv);
+        if (!isExpectedSuccessful) {
+            Assert.assertFalse(isElementVisible(contractForConfirmationList(jobTitle)), "The contract is present");
+        }
+        Assert.assertTrue(isElementVisible(contractForConfirmationList(jobTitle)), "The contract is not present");
+    }
+
+    public void signContract(String jobTitle, String signature, boolean isExpectedSuccessful) {
+        click(contractForConfirmationList(jobTitle));
+        Assert.assertTrue(isElementVisible(confirmContractDialogDiv), "The contract confirmation dialog is not preset");
+
+        if (isElementVisible(uploadSignatureSectionDiv)) {
+            uploadFiles(uploadSignatureInput, Collections.singletonList(signature));
+            click(uploadButton);
+            waitForElementInvisibility(uploadingLoadIndicator);
+        }
+        click(confirmSigningContractButton);
+        if (!isExpectedSuccessful) {
+            assertSignContractFailed();
+        }
+        assertSignContractSuccessful();
+    }
+
+    public void navigateToTheCurrentProjectPanel() { hoverOverElement(currentProjectPanel); }
+
+    public void assertProjectVisibility(String jobTitle, boolean isExpectedVisible) {
+        if (!isExpectedVisible) {
+            Assert.assertFalse(isElementVisible(currentProjectName(jobTitle)), "The project is expected to be not present");
+        }
+        Assert.assertTrue(isElementVisible(currentProjectName(jobTitle)), "The project is expected to be present");
+    }
+
+    public void assertAllProjectNames(List<String> expectedProjects) {
+        List<WebElement> projectNamesList = waitForElementsVisibility(currentProjectNames);
+
+        List<String> actualProjects = projectNamesList.stream()
+                .map(el -> el.getText().trim())
+                .toList();
+
+        Set<String> expectedSet = new HashSet<>(expectedProjects);
+        Set<String> actualSet = new HashSet<>(actualProjects);
+
+        Assert.assertEquals(actualSet, expectedSet,
+                "Displayed project names do not match the expected set.\nExpected: " + expectedSet + "\nActual: " + actualSet);
+    }
+
+    public void assertNotProjectNames(List<String> notExpectedProjects) {
+        List<WebElement> actualElements = waitForElementsVisibility(currentProjectNames);
+        Set<String> actualProjectsSet = actualElements.stream()
+                .map(el -> el.getText().trim())
+                .collect(Collectors.toSet()); // use Set for faster lookup
+
+        for (String project : notExpectedProjects) {
+            String trimmed = project.trim();
+            Assert.assertFalse(actualProjectsSet.contains(trimmed),
+                    "Project '" + trimmed + "' should not be visible in the panel, but it is.");
+        }
+    }
+
+    public void navigateToTheJobInvitesPanel() {
+        if (!isElementVisible(jobInvitesCollapseButton)) {
+            click(jobInvitesCollapseButton);
+        }
+
+        hoverOverElement(jobInvitesPanel);
+    }
+
+    public void assertNoJobInvites() {
+        try {
+            List<WebElement> inviteItems = findVisibleElements(jobInvitesLists);
+            Assert.assertTrue(inviteItems.isEmpty(), "Job Invites panel should be empty, but some items are present.");
+        } catch (Exception e) {
+            Assert.fail("Error on confirming no job invites. Error: " + e.getMessage());
+        }
+    }
+
+    public void assertAllJobInvites(List<String> expectedInvites) {
+        List<WebElement> jobInviteElements = waitForElementsVisibility(jobInvitesLists);
+
+        List<String> actualInvites = jobInviteElements.stream()
+                .map(el -> el.getText().trim().split(" - ")[0]) // Get only the job name
+                .toList();
+
+        for (String expected : expectedInvites) {
+            Assert.assertTrue(actualInvites.contains(expected),
+                    "Expected job invite '" + expected + "' was not found in the actual invites: " + actualInvites);
+        }
+    }
 }

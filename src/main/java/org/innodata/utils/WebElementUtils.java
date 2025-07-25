@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -53,6 +54,19 @@ public class WebElementUtils {
                 () -> wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator)),
                 "Failed to wait for elements visibility: " + locator
         );
+    }
+
+    public List<WebElement> findVisibleElements(By locator) {
+        Assert.assertNotNull(locator, "Locator cannot be null");
+        try {
+            return wait.until(driver -> {
+                List<WebElement> elements = driver.findElements(locator);
+                return elements.stream().allMatch(WebElement::isDisplayed) ? elements : null;
+            });
+        } catch (TimeoutException e) {
+            // Return empty list if nothing was found
+            return Collections.emptyList();
+        }
     }
 
     public void waitUntilElementNotVisible(By locator) {

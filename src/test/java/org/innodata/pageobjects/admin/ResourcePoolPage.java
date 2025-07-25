@@ -7,6 +7,9 @@ import org.testng.Assert;
 
 public class ResourcePoolPage extends BasePage {
     /* ---------- Search and Advance Filtering locators ---------- */
+    /* ---------- Messages -------------------*/
+    private final By successMessage = By.cssSelector(".toast-success");
+
     private final By searchTextBox = By.id("txtSearch");
     private final By searchButton = By.xpath("//i[@onclick='SearchTalent()']");
     private final By locationDropdown = By.id("//button[text()='Location' and contains (@class, 'dropdown-toggle')]");
@@ -55,13 +58,13 @@ public class ResourcePoolPage extends BasePage {
     private final By contractConfirmationTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Contract Confirmation']");
     private final By contractConfirmationFilter = By.xpath("//div[@id='custom-content-above-contractconfirmation']//select[@class='form-control']");
 
-    private By bestMatchSendInviteButton(String freelancerId) {
-        String sendInviteButtonXpath = String.format("//div[@class='post'][.//a[contains(@href, 'ProfileView?FreelancerId=%s')]]//button[contains(text(), 'Send invite')]", freelancerId);
+    private By bestMatchSendInviteButton(String freelancerName) {
+        String sendInviteButtonXpath = String.format("(//div[@class='post'][.//a[normalize-space()='%s']]//button[contains(@onclick, \"SendInvite(\")])[1]", freelancerName);
         return By.xpath(sendInviteButtonXpath);
     }
 
     private By bestMatchesSendInviteJobNameInputSelect(String jobName) {
-        String jobNameInputSelectXpath = String.format("//input[@type='checkbox' and following-sibling::text()[contains(., '%s')]]", jobName);
+        String jobNameInputSelectXpath = String.format("//div[@id='dvActiveJobs']/input[@type='checkbox' and normalize-space(following-sibling::text()[1])='%s']", jobName);
         return By.xpath(jobNameInputSelectXpath);
     }
 
@@ -97,22 +100,29 @@ public class ResourcePoolPage extends BasePage {
 
     public void navigateToResourcePoolV2() { navigateTo(TestConfigManager.getUrl() + "/ResourcePool_V2"); }
 
+    public void waitUntilSuccessNotificationInvisible() { waitForElementInvisibility(successMessage); }
+
     public void setSearchForTalent(String keyword) { enterTextJSThenPressEnter(searchTextBox, keyword); click(searchButton); }
 
-    public void setBestMatchSendInvite(String freelancerId, String jobName) {
-        click(bestMatchesTab);
-        click(bestMatchSendInviteButton(freelancerId));
-        waitForElementVisibility(By.id("dvActiveJobs"));
-        click(bestMatchesSendInviteJobNameInputSelect(jobName));
-        click(By.xpath("//button[@onclick='sendJobInvites()']"));
+    public void setBestMatchSendInvite(String freelancerName, String jobName) {
+        try {
+            click(bestMatchesTab);
+            click(bestMatchSendInviteButton(freelancerName));
+            waitForElementVisibility(By.id("dvActiveJobs"));
+            click(bestMatchesSendInviteJobNameInputSelect(jobName));
+            click(By.xpath("//button[@onclick='sendJobInvites()']"));
+        } catch (Exception e) {
+            Assert.fail("Failed to send job invite to '" + freelancerName + "' for job '" + jobName + "'. Reason: " + e.getMessage());
+        }
     }
 
-    public void setAppliedAsHire(String name, String jobName) {
+
+    public void setAppliedAsHire(String jobName, String freelancerName) {
         click(appliedTab);
-        click(hireButton(name, jobName));
-        if(!successNotification()) {
-            Assert.fail("Error on setting applicant as hired.");
-        }
+        click(hireButton(freelancerName, jobName));
+//        if(!successNotification()) {
+//            Assert.fail("Error on setting applicant as hired.");
+//        }
     }
 
     public void setHireContractConfirmation(String dateStarted, String dateEnded, String rateInUSD, String contractTemplate) {

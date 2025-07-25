@@ -1,4 +1,4 @@
-Feature: Access Rights - Resource Pool
+Feature: Access Rights for Resource Pool Feature
 
   As an admin user with permission to manage the Resource Pool,
   I want to access and use functionalities like For Assessment, Hire, Decline, Auto-Decline, and Interview,

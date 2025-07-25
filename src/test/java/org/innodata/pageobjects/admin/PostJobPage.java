@@ -9,9 +9,6 @@ import org.testng.Assert;
 import java.time.Duration;
 
 public class PostJobPage extends BasePage {
-
-    // ======= Locators =======
-
     // Job Details
     private final By jobNameTextBox = By.id("JobName");
     private final By projectCodeTextBox = By.id("ProjectCode");
@@ -93,6 +90,7 @@ public class PostJobPage extends BasePage {
     private final By successMessageDiv = By.xpath("//div[contains(text(), 'The job is successfully posted!')]");
     private final By postJobFormModal = By.xpath("(//div[@id='modal-PostJob']//div[@class='modal-content'])[1]");
     private final By spinnerDiv = By.xpath("//div[@id='preloader' and contains(@style, 'display: block')]");
+    private final By successNotificationDiv = By.cssSelector(".toast-success");
 
     /*
     * Locators for no User Management scenario
@@ -277,6 +275,8 @@ public class PostJobPage extends BasePage {
     public void waitUntilContractApproverAppears(String name) {
         waitForElementVisibility(contractApproverRow(name));
     }
+
+    public void waitUntilSuccessMessageDisappear() { waitForElementInvisibility(successNotificationDiv); }
 
     public void addInterviewerAndValidate(String interviewerName) {
         int levelBefore = getCurrentInterviewerLevel();

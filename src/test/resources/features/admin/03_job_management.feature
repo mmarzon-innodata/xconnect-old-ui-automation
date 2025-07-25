@@ -20,7 +20,7 @@ Feature: Job Management Feature
     And I click Post Job button
     Then I enter the job details
     |jobName|projectCode|jobType|jobDescription|jobOverview|
-    |SQA Tester|SQATEST_02|Ongoing|The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards.|We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users.|
+    |SQA Tester 08|SQA TEST 03|Ongoing|The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards.|We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users.|
     Then I enter preference details
     |numOfHeads|dueDate|paymentModel|rateInUSD|weeklyLimit|durationInDays|experienceLevel|workSched|
     |5|8/30/2025|Fixed|10|15 hours/week|7|Beginner|Flexible|
