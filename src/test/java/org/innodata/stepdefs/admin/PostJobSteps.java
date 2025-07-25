@@ -231,6 +231,7 @@ public class PostJobSteps {
                 postJobPage.waitUntilContractApproverAppears(name);
                 softly.assertTrue(postJobPage.contractApproverRowIsVisible(name),
                         "Contract Approver row not visible: [" + name + "]");
+                postJobPage.waitUntilSuccessMessageDisappear();
             } catch (Exception e) {
                 softly.fail("Exception while verifying contract approver [" + name + "]: " + e.getMessage());
             }

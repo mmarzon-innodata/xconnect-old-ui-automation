@@ -16,13 +16,21 @@ import io.cucumber.testng.CucumberOptions;
                 "src/test/resources/features/freelancer/09_education_info.feature",
                 "src/test/resources/features/freelancer/10_bankAccount_info.feature",
                 "src/test/resources/features/freelancer/11_documents.feature",
+//                "src/test/resources/features/freelancer/12_find_work.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {
                 "pretty",
                 "html: reports/cucumber-html-report.html",
                 "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
-        }
+        },
+        // Tag expression examples:
+        // Use "and" to run scenarios that have both tags: "@admin and @jobm"
+        // Use "or" to run scenarios that have either tag: "@admin or @jobm"
+        // Use "not" to exclude a tag: "not @wip"
+        // Combine as needed: "@admin and not @wip"
+        tags = "@freelancer"
+
 )
 
 public class TestRunFreelancerSide extends AbstractTestNGCucumberTests {

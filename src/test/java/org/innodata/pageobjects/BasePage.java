@@ -54,6 +54,10 @@ public abstract class BasePage {
         return elementUtils.waitForElementsVisibility(locator);
     }
 
+    protected List<WebElement> findVisibleElements(By locator) {
+        return elementUtils.findVisibleElements(locator);
+    }
+
     protected void waitUntilElementNotVisible(By locator) {
         elementUtils.waitUntilElementNotVisible(locator);
     }
