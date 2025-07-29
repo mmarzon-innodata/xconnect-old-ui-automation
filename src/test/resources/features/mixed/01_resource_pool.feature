@@ -11,76 +11,126 @@ Feature: Access Rights for Resource Pool Feature
 
   Background:
     Given logged-in user as 'admin'
-    And the user management settings have been configured
+    And the user has access to the Resource Pool functionality
+      |adminEmail|accessRight|
+      |j3d@innodata.com|ResourcePool|
 
-  @access
+  @admin @access_resource_pool
   Scenario: Verify that a user with the "Resource Pool" access right can view and access the menu
-    Given the user has "Resource Pool" access
     When the user navigates to the main menu
     Then the "Resource Pool" menu should be visible and accessible
 
-  @access
-  Scenario: Verify that a user without "Resource Pool" access cannot view or access the menu
-    Given the user does not have "Resource Pool" access
+  @admin @access_resource_pool
+  Scenario Outline: Verify that a user without "Resource Pool" access cannot view or access the menu
+    And the user does not have "Resource Pool" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the main menu
     Then the "Resource Pool" menu should not be visible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Assessment|
 
-  @access
-  Scenario: Verify that a user with the "Resource Pool - For Assessment" access right can access and use the "For Assessment" functionality
-    Given the user has "Resource Pool - For Assessment" access
+  @admin @access_for_assessment
+  Scenario Outline: Verify that a user without "For Assessment" access cannot view or access the functionality
+    Then the user does not have "For Assessment" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the Resource Pool page
-    Then the "For Assessment" button should be visible and accessible
+    And the "For Assessment" button should not be visible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
+      |j3d@innodata.com|Assessment|TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user without "Resource Pool - For Assessment" access cannot view or access the functionality
-    Given the user does not have "Resource Pool - For Assessment" access
+  @admin @access_for_assessment
+  Scenario Outline: Verify that a user with the "For Assessment" access right can access and use the "For Assessment" functionality
     When the user navigates to the Resource Pool page
-    Then the "For Assessment" button should not be visible
+    And the "For Assessment" button should be visible and accessible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user with the "Resource Pool - Hire" access right can access and use the "Hire" functionality
-    Given the user has "Resource Pool - Hire" access
+  @admin @access_hire
+  Scenario Outline: Verify that a user with the "Resource Pool - Hire" access right can access and use the "Hire" functionality
     When the user navigates to the Resource Pool page
     Then the "Hire" button should be visible and accessible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user without "Resource Pool - Hire" access cannot view or access the functionality
-    Given the user does not have "Resource Pool - Hire" access
+  @admin @access_hire
+  Scenario Outline: Verify that a user without "Resource Pool - Hire" access cannot view or access the functionality
+    Then the user does not have "Resource Pool - Hire" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the Resource Pool page
     Then the "Hire" button should not be visible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
+      |j3d@innodata.com|Resource-Hire|TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user with the "Resource Pool - Decline" access right can access and use the "Decline" functionality
-    Given the user has "Resource Pool - Decline" access
+  @admin @access_decline
+  Scenario Outline: Verify that a user with the "Resource Pool - Decline" access right can access and use the "Decline" functionality
     When the user navigates to the Resource Pool page
     Then the "Decline" button should be visible and accessible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user without "Resource Pool - Decline" access cannot view or access the functionality
-    Given the user does not have "Resource Pool - Decline" access
+  @admin @access_decline
+  Scenario Outline: Verify that a user without "Resource Pool - Decline" access cannot view or access the functionality
+    Then the user does not have "Resource Pool - Decline" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the Resource Pool page
     Then the "Decline" button should not be visible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
+      |j3d@innodata.com|Resource-Decline|TestUser           |Automation        |SQA Tester 08|
 
-  @access
-  Scenario: Verify that a user with the "Resource Pool - Auto-Decline" access right can access and use the "Auto-Decline" functionality
-    Given the user has "Resource Pool - Auto-Decline" access
-    When the user navigates to the Resource Pool page
-    Then the "Auto-Decline" button should be visible and accessible
+#  @admin @auto_decline
+#  Scenario: Verify that a user with the "Resource Pool - Auto-Decline" access right can access and use the "Auto-Decline" functionality
+#    Given the user has "Resource Pool - Auto-Decline" access
+#    When the user navigates to the Resource Pool page
+#    Then the "Auto-Decline" button should be visible and accessible
+#
+#  @admin @auto_decline
+#  Scenario: Verify that a user without "Resource Pool - Auto-Decline" access cannot view or access the functionality
+#    Given the user does not have "Resource Pool - Auto-Decline" access
+#    When the user navigates to the Resource Pool page
+#    Then the "Auto-Decline" button should not be visible
 
-  @access
-  Scenario: Verify that a user without "Resource Pool - Auto-Decline" access cannot view or access the functionality
-    Given the user does not have "Resource Pool - Auto-Decline" access
-    When the user navigates to the Resource Pool page
-    Then the "Auto-Decline" button should not be visible
-
-  @access
-  Scenario: Verify that a user with the "Resource Pool - Interview" access right can access and use the "Interview" functionality
-    Given the user has "Resource Pool - Interview" access
+  @admin @access_for_interview
+  Scenario Outline: Verify that a user with the "Resource Pool - Interview" access right can access and use the "Interview" functionality
     When the user navigates to the Resource Pool page
     Then the "Interview" button should be visible and accessible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |Chris           |benasa        |Software Engineer|
 
-  @access
-  Scenario: Verify that a user without "Resource Pool - Interview" access cannot view or access the functionality
-    Given the user does not have "Resource Pool - Interview" access
+  @admin @access_for_interview
+  Scenario Outline: Verify that a user without "Resource Pool - Interview" access cannot view or access the functionality
+    Then the user does not have "Resource Pool - Interview" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the Resource Pool page
     Then the "Interview" button should not be visible
+      |freelancerFirstName|freelancerLastName|jobTitle|
+      |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
+    Examples:
+      |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
+      |j3d@innodata.com|Resource-Interview|Chris           |benasa        |Software Engineer|

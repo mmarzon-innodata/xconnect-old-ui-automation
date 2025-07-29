@@ -7,6 +7,9 @@ import org.testng.Assert;
 
 public class ResourcePoolPage extends BasePage {
     /* ---------- Search and Advance Filtering locators ---------- */
+    private final By resourceNav = By.xpath("(//li[@class='nav-item dropdown'])[2]");
+    private final By resourcePoolNav = By.xpath("//li[@class='nav-item']//a[text()='Resource Pool']");
+
     /* ---------- Messages -------------------*/
     private final By successMessage = By.cssSelector(".toast-success");
 
@@ -86,16 +89,33 @@ public class ResourcePoolPage extends BasePage {
         return By.xpath(hireButtonXpath);
     }
 
-    private By declineButton(String name, String  jobName) {
+    private By declineButton(String name, String jobName) {
         String declineButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
                 ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'Decline')]", name, jobName);
         return By.xpath(declineButtonXpath);
+    }
+
+    private By forInterviewLevel1(String name, String jobName) {
+        String forInterviewButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Interview (Level 1)')]", name, jobName);
+        return By.xpath(forInterviewButtonXpath);
+    }
+
+    private By forInterviewLevel2(String name, String jobName) {
+        String forInterviewButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
+                ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Interview (Level 2)')]", name, jobName);
+        return By.xpath(forInterviewButtonXpath);
     }
 
     private By sendMessageButton(String name, String jobName) {
         String sendMessageButtonXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and " +
                 ".//h5[contains(text(),'%s')]]/following-sibling::div[@class='btn-group']//button[contains(text(), 'Send Message')]", name, jobName);
         return By.xpath(sendMessageButtonXpath);
+    }
+
+    private By rowRecord(String name, String jobName) {
+        String rowXpath = String.format("//div[@class='user-block'][.//a[text()='%s'] and .//h5[contains(text(),'%s')]]", name, jobName);
+        return By.xpath(rowXpath);
     }
 
     public void navigateToResourcePoolV2() { navigateTo(TestConfigManager.getUrl() + "/ResourcePool_V2"); }
@@ -116,13 +136,91 @@ public class ResourcePoolPage extends BasePage {
         }
     }
 
-
-    public void setAppliedAsHire(String jobName, String freelancerName) {
+    public void setAppliedAsHire(String jobName, String freelancerName, boolean isExpectedSuccess) {
         click(appliedTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
         click(hireButton(freelancerName, jobName));
-//        if(!successNotification()) {
-//            Assert.fail("Error on setting applicant as hired.");
-//        }
+
+        if (isExpectedSuccess) {
+            Assert.assertTrue(successNotification(), "The success notification is not present");
+        } else {
+            Assert.assertFalse(errorNotification(), "The error notification is not present");
+        }
+    }
+
+    public void appliedForAssessmentButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
+        click(appliedTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(forAssessmentButton(freelancerName, jobName)),
+                    "The for assessment button is not present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+        else {
+            Assert.assertFalse(isElementVisible(forAssessmentButton(freelancerName, jobName)),
+                    "The for assessment button is present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+    }
+
+    public void appliedHireButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
+        click(appliedTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(hireButton(freelancerName, jobName)),
+                    "The hire button is not present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+        else {
+            Assert.assertFalse(isElementVisible(hireButton(freelancerName, jobName)),
+                    "The hire button is present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+    }
+
+    public void appliedDeclineButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
+        click(appliedTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(declineButton(freelancerName, jobName)),
+                    "The decline button is not present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+        else {
+            Assert.assertFalse(isElementVisible(declineButton(freelancerName, jobName)),
+                    "The decline button is present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+    }
+
+    public void forAssessmentInterviewButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
+        click(forAssessmentTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(forInterviewLevel1(freelancerName, jobName)),
+                    "The for interview level 1 button is not present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+        else {
+            Assert.assertFalse(isElementVisible(forInterviewLevel1(freelancerName, jobName)),
+                    "The for interview level 1 button is present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+    }
+
+    public void forInterviewInterviewButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
+        click(forInterviewTab);
+        hoverOverElement(rowRecord(freelancerName, jobName));
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(forInterviewLevel2(freelancerName, jobName)),
+                    "The for interview level 2 button is not present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
+        else {
+            Assert.assertFalse(isElementVisible(forInterviewLevel2(freelancerName, jobName)),
+                    "The for interview level 2 button is present in the applied tab given the freelancer name " +
+                            freelancerName + " and job name " + jobName);
+        }
     }
 
     public void setHireContractConfirmation(String dateStarted, String dateEnded, String rateInUSD, String contractTemplate) {
@@ -152,4 +250,13 @@ public class ResourcePoolPage extends BasePage {
         }
     }
 
+    public void assertResourcePoolNavVisible(boolean isExpectedVisible) {
+        hoverOverElement(resourceNav);
+        click(resourceNav);
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(resourcePoolNav), "The resource pool is not present");
+        } else {
+            Assert.assertFalse(isElementVisible(resourcePoolNav), "The resource pool nav is present");
+        }
+    }
 }

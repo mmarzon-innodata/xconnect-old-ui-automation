@@ -116,17 +116,19 @@ Feature: Find Work Page Features
       |TestUser           |Automation        |SQA Tester 08|
 
   @freelancer @apply_job
-  Scenario: Verify that the user can apply to a job
-    When the user searches for or selects a job
+  Scenario Outline: Verify that the user can apply to a job
+    Then the user searches for or selects a job '<jobTitle>'
     And the user clicks the "Apply Now" button
-    Then a confirmation dialog should be displayed
-    And the application should be successfully submitted
+    Then a message for successful application should appear
+    Examples:
+      |jobTitle|
+      |SQA Tester 08|
 
   @freelancer @save_job
-  Scenario: Verify that the user can save a job
-    When the user searches for or selects a job
+  Scenario Outline: Verify that the user can save a job
+    When the user searches for or selects a job '<jobTitle>'
     And the user clicks the "Save Job" button
-    Then the job should appear in the "Saved Jobs" tab
-
-
-
+    Then the job '<jobTitle>' should appear in the "Saved Jobs" tab
+    Examples:
+      |jobTitle|
+      |SQA Tester 08|

@@ -20,6 +20,7 @@ public class FindWorkPage extends BasePage {
     private final By totalRecordsSpan = By.id("TotalRecords");
     private final By bestMatchTab = By.id("custom-content-above-home-tab");
     private final By mostRecentTab = By.id("custom-content-above-profile-tab");
+    private final By saveJobsTab = By.id("custom-content-above-messages-tab");
 
     private final By applyButton = By.id("btnApply");
     private final By takeAssessmentButton = By.id("btnAssessment");
@@ -29,6 +30,7 @@ public class FindWorkPage extends BasePage {
 
     private final By jobViewDiv = By.xpath("//div[@id='mdl-JobView' and contains(@style, 'display: block')]");
     private final By successNotificationDiv = By.xpath("//div[contains(text(), 'The job application has been sent')]");
+    private final By successSaveJobNotification = By.xpath("//div[contains(text(), 'The job application has been saved')]");
 
     private final By jobApplicationPanelDiv = By.xpath("(//div[@class='accordion-item'])[3]");
     private final By contractForConfirmationPanelDiv = By.id("dvContractConfirmation");
@@ -45,6 +47,7 @@ public class FindWorkPage extends BasePage {
 
     private final By currentProjectPanel = By.xpath("//div[@id='dvCurrentProject' and contains(@class, 'accordion-body')]");
     private final By jobInvitesPanel = By.id("dvInvites");
+    private final By saveJobsList = By.xpath("//div[@id='dvSaveJobs']//a");
 
     private By contractForConfirmationList(String jobTitle) {
         String contractXpath = String.format("//div[@id='dvContractConfirmation']//a[contains(text(), '%s')]", jobTitle);
@@ -58,6 +61,16 @@ public class FindWorkPage extends BasePage {
 
     private final By currentProjectNames = By.xpath("//div[@id='dvCurrentProject']//li");
     private final By jobInvitesLists = By.xpath("//div[@id='dvInvites']//li");
+
+    private By bestMatchJobTitle(String jobName) {
+        String jobTitleXpath = String.format("//div[@id='dvJobsMatch']//a[contains(text(), '%s')]", jobName);
+        return By.xpath(jobTitleXpath);
+    }
+
+    private By mostRecentJobTitle(String jobName) {
+        String jobTitleXpath = String.format("//div[@id='dvMostRecent']//a[contains(text(), '%s')]", jobName);
+        return By.xpath(jobTitleXpath);
+    }
 
     private int getNumberOfMatchResults() {
         try {
@@ -112,19 +125,17 @@ public class FindWorkPage extends BasePage {
     public void applyForAJob(String jobTitle) {
         click(mostRecentTab);
          try {
-             String jobTitleXpath = String.format("//div[@id='dvMostRecent']//a[contains(text(), '%s')]", jobTitle);
-             if (isElementVisible(By.xpath(jobTitleXpath))) {
-                 click(By.xpath(jobTitleXpath));
+             if (isElementVisible(mostRecentJobTitle(jobTitle))) {
+                 click(mostRecentJobTitle(jobTitle));
                  waitForElementVisibility(jobViewDiv);
                  click(applyButton);
              } else {
                  Assert.fail("The job title is not present in the most recent tab");
              }
+             Assert.assertTrue(isElementVisible(successNotificationDiv), "The success notification is not present");
          } catch (Exception e) {
              Assert.fail("Error on Applying for a job. Error: "  + e.getMessage());
          }
-
-         Assert.assertTrue(isElementVisible(successNotificationDiv), "The success notification is not present");
     }
 
     public void navigateToJobApplicationPanel() {
@@ -211,7 +222,7 @@ public class FindWorkPage extends BasePage {
     }
 
     public void assertNotProjectNames(List<String> notExpectedProjects) {
-        List<WebElement> actualElements = waitForElementsVisibility(currentProjectNames);
+        List<WebElement> actualElements = findVisibleElements(currentProjectNames);
         Set<String> actualProjectsSet = actualElements.stream()
                 .map(el -> el.getText().trim())
                 .collect(Collectors.toSet()); // use Set for faster lookup
@@ -250,6 +261,64 @@ public class FindWorkPage extends BasePage {
         for (String expected : expectedInvites) {
             Assert.assertTrue(actualInvites.contains(expected),
                     "Expected job invite '" + expected + "' was not found in the actual invites: " + actualInvites);
+        }
+    }
+
+    public void clickBestMatchJobTitle(String jobName) {
+        try {
+            enterSearchBar(jobName);
+            waitForElementInvisibility(preLoaderDiv);
+
+            if (isElementVisible(bestMatchJobTitle(jobName))) {
+                click(bestMatchJobTitle(jobName));
+            } else {
+                Assert.fail("Error on clicking the job title.");
+            }
+
+        } catch (Exception e) {
+            Assert.fail("Error searching then clicking the job title. " + e.getMessage());
+        }
+    }
+
+    public void assertSuccessApply() {
+        Assert.assertTrue(isElementVisible(successNotificationDiv) || isElementVisible(successSaveJobNotification), "The success notification is not present");
+        waitForElementInvisibility(successNotificationDiv);
+    }
+
+    public void clickApply() {
+        try {
+            Assert.assertTrue(isElementVisible(jobViewDiv), "The job view is not present");
+            click(applyButton);
+        } catch (Exception e) {
+            Assert.fail("Error on clicking the apply button. " + e.getMessage());
+        }
+    }
+
+    public void clickSaveJob() {
+        try {
+            Assert.assertTrue(isElementVisible(jobViewDiv), "The job view is not present");
+            click(saveJobButton);
+        } catch (Exception e) {
+            Assert.fail("Error on clicking the save job button. " + e.getMessage());
+        }
+    }
+
+    public void assertFoundOnSaveJobsTab(List<String> expectedJobNames) {
+        try {
+            click(saveJobsTab);
+
+            List<WebElement> savedJobsElements = findVisibleElements(saveJobsList);
+
+            List<String> actualSavedJobs = savedJobsElements.stream()
+                    .map(el -> el.getText().trim())
+                    .toList();
+
+            for (String expected : expectedJobNames) {
+                Assert.assertTrue(actualSavedJobs.contains(expected),
+                        "Expected saved job '" + expected + "' was not found in the actual saved jobs: " + actualSavedJobs);
+            }
+        } catch (Exception e) {
+            Assert.fail("An error occurred while asserting saved jobs: " + e.getMessage(), e);
         }
     }
 }

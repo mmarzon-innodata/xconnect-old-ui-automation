@@ -29,7 +29,7 @@ import io.cucumber.testng.CucumberOptions;
         // Use "or" to run scenarios that have either tag: "@admin or @jobm"
         // Use "not" to exclude a tag: "not @wip"
         // Combine as needed: "@admin and not @wip"
-        tags = "@freelancer and @job_invites"
+        tags = "@freelancer and (@apply_job or @save_job)"
 
 )
 
