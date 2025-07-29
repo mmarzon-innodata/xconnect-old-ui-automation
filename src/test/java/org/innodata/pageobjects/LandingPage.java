@@ -1,5 +1,6 @@
 package org.innodata.pageobjects;
 
+import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 
@@ -16,4 +17,20 @@ public class LandingPage extends BasePage {
         Assert.assertTrue(isElementVisible(adminDashboardGridDiv),
                 "Cannot verify logging in with admin. The dashboard grid is not present");
     }
+
+    public void navigateToMainIndex() { navigateTo(TestConfigManager.getUrl() + "/mainindex"); }
+
+    public void navigateToResourcePool() { navigateTo(TestConfigManager.getUrl() + "/ResourcePool_V2"); }
+
+    public void navigateToUserManagement() { navigateTo(TestConfigManager.getUrl() + "/UserManagement"); }
+
+    public void navigateToProjectCreation() { navigateTo(TestConfigManager.getUrl() + "/ProjectCreation"); }
+
+    public void navigateToContractApproval() { navigateTo(TestConfigManager.getUrl() + "/ContractApproval"); }
+
+    public void navigateToContractManagement() { navigateTo(TestConfigManager.getUrl() + "/ContractManagement"); }
+
+    public void navigateToTalentInvitation() { navigateTo(TestConfigManager.getUrl() + "/TalentInvitation"); }
+
+    public void navigateToTaskManagement() { navigateTo(TestConfigManager.getUrl() + "/TaskManagement"); }
 }

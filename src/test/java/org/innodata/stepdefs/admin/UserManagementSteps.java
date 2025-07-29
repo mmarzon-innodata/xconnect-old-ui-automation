@@ -25,6 +25,127 @@ public class UserManagementSteps {
 
     @When("the user has access to the Job Management functionality")
     public void theUserHasAccessToTheJobManagementFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
+    @When("the user has access to the Resource Pool functionality")
+    public void theUserHasAccessToTheResourcePoolFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
+    @When("the user has access to the Contract Management functionality")
+    public void theUserHasAccessToTheContractManagementFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
+    @Then("the user is logged in without Job Post access")
+    public void theUserIsLoggedInWithoutJobManagementAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user is logged in without Match Candidate access")
+    public void theUserIsLoggedInWithoutMatchCandidateAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @And("the user does not have \"Update Job\" access rights")
+    public void theUserDoesNotHaveUpdateJobAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @And("the user does not have \"Delete Job\" access")
+    public void theUserDoesNotHaveDeleteJobAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @And("the user does not have \"Resource Pool\" access")
+    public void theUserDoesNotHaveResourcePoolAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"For Assessment\" access")
+    public void theUserDoesNotHaveForAssessmentAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"Resource Pool - Decline\" access")
+    public void theUserDoesNotHaveResourcePoolDeclineAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"Resource Pool - Hire\" access")
+    public void theUserDoesNotHaveResourcePoolHireAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"Resource Pool - Interview\" access")
+    public void theUserDoesNotHaveResourcePoolInterviewAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"Contract Management\" access")
+    public void theUserDoesNotHaveContractManagementAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    @Then("the user does not have \"Contract Management - Download Contracts\" access")
+    public void theUserDoesNotHaveContractManagementDownloadContractsAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
+    }
+
+    private void noAccessRightsSelection(DataTable dataTable) {
+        Map<String, String> userData = dataTable.asMaps().getFirst();
+
+        String adminEmail = userData.get("adminEmail");
+        String accessString = userData.get("accessRight");
+
+        List<String> accessRights = Optional.ofNullable(accessString)
+                .map(str -> Arrays.stream(str.split(","))
+                        .map(String::trim)
+                        .filter(s -> !s.isEmpty())
+                        .toList())
+                .orElse(List.of());
+
+        userManagementPage.navigateToTheUserManagement();
+        userManagementPage.setSearchBarInput(adminEmail);
+        userManagementPage.clickUpdateButton(adminEmail);
+        userManagementPage.uncheckAccessRights(accessRights);
+    }
+
+    private void singleAccessRightSelection(DataTable dataTable) {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String userEmail = userData.get("adminEmail");
@@ -39,71 +160,5 @@ public class UserManagementSteps {
 
         postJobPage.navigateToJobManagement();
         postJobPage.verifyPostJobAccessFunctionality();
-    }
-
-    @Then("the user is logged in without Job Post access")
-    public void theUserIsLoggedInWithoutJobManagementAccess(DataTable dataTable) {
-        Map<String, String> userData = dataTable.asMaps().getFirst();
-
-        String adminEmail = userData.get("adminEmail");
-        String accessString = userData.get("accessRight");
-
-        userManagementAccess(adminEmail, accessString);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
-    }
-
-    @Then("the user is logged in without Match Candidate access")
-    public void theUserIsLoggedInWithoutMatchCandidateAccess(DataTable dataTable) {
-        Map<String, String> userData = dataTable.asMaps().getFirst();
-
-        String adminEmail = userData.get("adminEmail");
-        String accessString = userData.get("accessRight");
-
-        userManagementAccess(adminEmail, accessString);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
-    }
-
-    private void userManagementAccess(String email, String accessString) {
-        List<String> accessRights = Optional.ofNullable(accessString)
-                .map(str -> Arrays.stream(str.split(","))
-                        .map(String::trim)
-                        .filter(s -> !s.isEmpty())
-                        .toList())
-                .orElse(List.of());
-
-        userManagementPage.navigateToTheUserManagement();
-        userManagementPage.setSearchBarInput(email);
-        userManagementPage.clickUpdateButton(email);
-        userManagementPage.uncheckAccessRights(accessRights);
-    }
-
-    @And("the user does not have \"Update Job\" access rights")
-    public void theUserDoesNotHaveUpdateJobAccessRights(DataTable dataTable) {
-        Map<String, String> userData = dataTable.asMaps().getFirst();
-
-        String adminEmail = userData.get("adminEmail");
-        String accessString = userData.get("accessRight");
-
-        userManagementAccess(adminEmail, accessString);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
-    }
-
-    @And("the user does not have \"Delete Job\" access")
-    public void theUserDoesNotHaveDeleteJobAccess(DataTable dataTable) {
-        Map<String, String> userData = dataTable.asMaps().getFirst();
-
-        String adminEmail = userData.get("adminEmail");
-        String accessString = userData.get("accessRight");
-
-        userManagementAccess(adminEmail, accessString);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 }

@@ -1,15 +1,22 @@
 package org.innodata.pageobjects.admin;
 
+import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
+import org.testng.Assert;
 
-public class ContractManagementPage{
+public class ContractManagementPage extends BasePage {
+
+
     /* ---------- Navigate to contract management page locators ---------- */
-    private final By navigateContractManagement = By.id("contractDropdown");
-    private final By contractManagementDropdown = By.xpath("//a[contains(@href, 'ContractManagement')]");
+    private final By manageContractsMainNav = By.xpath("(//li[@class='nav-item dropdown'])[3]");
+    private final By contractManagementSubNav = By.xpath("//li[@class='nav-item']//a[text()='Contract Management']");
 
     /* ---------- Search and Filter locators ---------- */
     private final By searchContractTextBox  = By.id("searchInput");
     private final By filterByProjectDropdown = By.id("projectSelectFilter");
+
+    /* ---------- Tabs locators ------------- */
+    private final By activeContractTab = By.id("custom-content-above-home-tab");
 
     /* ---------- ACTIVE CONTRACT locators ---------- */
     private final By downloadContractButton = By.id("btnDownloadContracts");
@@ -49,4 +56,32 @@ public class ContractManagementPage{
     /* ---------- ARCHIVE CONTRACT locators ---------- */
     private final By selectArchiveDateFrom = By.id("dateFromArchive");
     private final By selectArchiveDateTo = By.id("dateToArchive");
+
+    private void navigateToContractManagement() {
+        hoverOverElement(manageContractsMainNav);
+        click(manageContractsMainNav);
+    }
+
+    public void contractManagementNavVisible(boolean isExpectedVisible) {
+        navigateToContractManagement();
+
+        if (isExpectedVisible) {
+            hoverOverElement(contractManagementSubNav);
+            Assert.assertTrue(isElementVisible(contractManagementSubNav), "The contract management nav is not present");
+        } else {
+            Assert.assertFalse(isElementVisible(contractManagementSubNav), "The contract management nav is present");
+        }
+    }
+
+    public void downloadContractsButtonVisible(boolean isExpectedVisible) {
+        navigateToContractManagement();
+        hoverOverElement(activeContractTab);
+        click(activeContractTab);
+
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(downloadContractButton), "The download contracts button is not present");
+        } else {
+            Assert.assertFalse(isElementVisible(downloadContractButton), "The download contract button is present");
+        }
+    }
 }

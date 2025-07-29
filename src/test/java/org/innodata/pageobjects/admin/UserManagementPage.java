@@ -35,12 +35,6 @@ public class UserManagementPage extends BasePage {
         return By.xpath(updateBtnXpath);
     }
 
-    private By setAsInactiveButton(String email) {
-        String userId = getTheUserId(email);
-        String setAsInactiveBtn = String.format("//button[@onclick='showStatusModal(\"%s\")']", userId);
-        return By.xpath(setAsInactiveBtn);
-    }
-
     private By accessRightsCheckBox(String accessName) {
         String accessRightCheckBox = String.format("//input[@type='checkbox' and contains(normalize-space(@value), '%s')]", accessName);
         return By.xpath(accessRightCheckBox);

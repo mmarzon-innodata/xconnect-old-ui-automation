@@ -130,7 +130,7 @@ public class FindWorkSteps {
         userContext.switchToUser(TestContext.UserType.ADMIN);
 
         resourcePoolPage.navigateToResourcePoolV2();
-        resourcePoolPage.setAppliedAsHire(jobName, freelancerName);
+        resourcePoolPage.setAppliedAsHire(jobName, freelancerName, true);
         resourcePoolPage.setHireContractConfirmation(dateStarted, dateEnded, rateInUSD, contractTemplate);
 
         contractApprovalPage.navigateToContractApproval();
@@ -194,5 +194,33 @@ public class FindWorkSteps {
     public void thePanelShouldListTheNewJobInvites(String jobName) {
         findWorkPage.navigateToTheJobInvitesPanel();
         findWorkPage.assertAllJobInvites(Collections.singletonList(jobName));
+    }
+
+    @When("the user searches for or selects a job '(.+)'$")
+    public void theUserSearchesOrSelectsAJob(String jobName) {
+        findWorkPage.clickBestMatchJobTitle(jobName);
+
+    }
+
+    @Then("the user clicks the \"Apply Now\" button")
+    public void theUserClicksTheApplyNowButton() {
+        findWorkPage.clickApply();
+    }
+
+
+
+    @And("a message for successful application should appear")
+    public void aMessageForSuccessfulApplicationShouldAppear() {
+        findWorkPage.assertSuccessApply();
+    }
+
+    @And("the user clicks the \"Save Job\" button")
+    public void theUserClicksTheSaveJobButton() {
+        findWorkPage.clickSaveJob();
+    }
+
+    @Then("the job '(.+)' should appear in the \"Saved Jobs\" tab$")
+    public void theJobShouldAppearInTheSavedJobsTab(String jobName) {
+        findWorkPage.assertFoundOnSaveJobsTab(Collections.singletonList(jobName));
     }
 }
