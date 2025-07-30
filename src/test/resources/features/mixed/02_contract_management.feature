@@ -49,59 +49,98 @@ Feature: Access Rights for Contract Management Feature
       |j3d@innodata.com|Contract-Download|
 
   # Export Excel
+  @admin @export_excel
   Scenario: Verify that a user with the "Export Excel" access right can access and use the functionality
-    Given the user has "Contract Management - Export Excel" access
     When the user navigates to the "Contract Management" section
     Then the "Export Excel" button should be visible and accessible
 
-  Scenario: Verify that a user without "Export Excel" access cannot view or access the functionality
-    Given the user does not have "Contract Management - Export Excel" access
+  @admin @export_excel
+  Scenario Outline: Verify that a user without "Export Excel" access cannot view or access the functionality
+    Then the user does not have "Contract Management - Export Excel" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
     When the user navigates to the "Contract Management" section
     Then the "Export Excel" button should not be visible or accessible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Contract-Export|
 
-#  # Amend Contracts
-#  Scenario: Verify that a user with the "Amend" access right can access and use the functionality
-#    Given the user has "Contract Management - Amend" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "Amend" button should be visible and accessible
-#
-#  Scenario: Verify that a user without "Amend" access cannot view or access the functionality
-#    Given the user does not have "Contract Management - Amend" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "Amend" button should not be visible or accessible
-#
-#  # New Template
-#  Scenario: Verify that a user with the "New Template" access right can access and use the functionality
-#    Given the user has "Contract Management - New Template" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "New Template" button should be visible and accessible
-#
-#  Scenario: Verify that a user without "New Template" access cannot view or access the functionality
-#    Given the user does not have "Contract Management - New Template" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "New Template" button should not be visible or accessible
-#
-#  # Update Contracts
-#  Scenario: Verify that a user with the "Update" access right can update contract details
-#    Given the user has "Contract Management - Update" access
-#    When the user navigates to the "Contract Management" section
-#    And clicks the "Update" button
-#    And updates the contract fields and saves
-#    Then the changes should be saved successfully
-#
-#  Scenario: Verify that a user without "Update" access cannot view or access the update functionality
-#    Given the user does not have "Contract Management - Update" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "Update" button should not be visible or accessible
-#
-#  # Delete Contracts
-#  Scenario: Verify that a user with the "Delete" access right can delete a contract
-#    Given the user has "Contract Management - Delete" access
-#    When the user navigates to the "Contract Management" section
-#    And clicks the "Delete" button
-#    Then the contract should be successfully deleted
-#
-#  Scenario: Verify that a user without "Delete" access cannot view or access the delete functionality
-#    Given the user does not have "Contract Management - Delete" access
-#    When the user navigates to the "Contract Management" section
-#    Then the "Delete" button should not be visible or accessible
+
+  # Amend Contracts
+  @admin @contract_amend
+  Scenario: Verify that a user with the "Amend" access right can access and use the functionality
+    Then the user navigates to the "Contract Management" section
+    And the "Amend" button should be visible and accessible
+
+  @admin @contract_amend
+  Scenario Outline: Verify that a user without "Amend" access cannot view or access the functionality
+    Then the user does not have "Contract Management - Amend" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
+    When the user navigates to the "Contract Management" section
+    And the "Amend" button should not be visible or accessible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Contract-Amend|
+
+  # New Template
+  @admin @new_template
+  Scenario: Verify that a user with the "New Template" access right can access and use the functionality
+    Then the user navigates to the "Contract Management" section
+    And the "New Template" button should be visible and accessible
+
+  @admin @new_template
+  Scenario Outline: Verify that a user without "New Template" access cannot view or access the functionality
+    Then the user does not have "Contract Management - New Template" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
+    When the user navigates to the "Contract Management" section
+    And the "New Template" button should not be visible or accessible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Contract-New|
+
+  # Update Contracts
+  @admin @update_template
+  Scenario Outline: Verify that a user with the "Update" access right can update contract details
+    Then the user navigates to the "Contract Management" section
+    Then clicks the "Update" button for the template name '<templateName>'
+    When updates the contract fields and saves
+      |newTemplateName|location|templateContentAdded|
+      |<newTemplateName>|<location>|<templateContentAdded>|
+    Then the changes should be saved successfully
+    Examples:
+      |templateName|newTemplateName|location|templateContentAdded|
+      |SQA Update|SQA Update|Philippines|Random Text added|
+
+  @admin @update_template
+  Scenario Outline: Verify that a user without "Update" access cannot view or access the update functionality
+    Then the user does not have "Contract Management - Update" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
+    When the user navigates to the "Contract Management" section
+    And the "Contract Template - Update" button should not be visible or accessible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Contract-Update|
+
+  # Delete Contracts
+  @admin @delete_template
+  Scenario Outline: Verify that a user with the "Delete" access right can delete a contract
+    When the user navigates to the "Contract Management" section
+    And clicks the "Delete" button of template name '<templateName>'
+    Then the contract template should be successfully deleted
+    Examples:
+      |templateName|
+      |SQA Update  |
+
+  @admin @delete_template
+  Scenario Outline: Verify that a user without "Delete" access cannot view or access the delete functionality
+    Given the user does not have "Contract Management - Delete" access
+      |adminEmail|accessRight|
+      |<adminEmail>|<accessRight>|
+    When the user navigates to the "Contract Management" section
+    Then the "Contract Template - Delete" button should not be visible or accessible
+    Examples:
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Contract-Update|
