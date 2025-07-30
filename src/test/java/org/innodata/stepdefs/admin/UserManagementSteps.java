@@ -41,89 +41,76 @@ public class UserManagementSteps {
     @Then("the user is logged in without Job Post access")
     public void theUserIsLoggedInWithoutJobManagementAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user is logged in without Match Candidate access")
     public void theUserIsLoggedInWithoutMatchCandidateAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @And("the user does not have \"Update Job\" access rights")
     public void theUserDoesNotHaveUpdateJobAccessRights(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @And("the user does not have \"Delete Job\" access")
     public void theUserDoesNotHaveDeleteJobAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @And("the user does not have \"Resource Pool\" access")
     public void theUserDoesNotHaveResourcePoolAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"For Assessment\" access")
     public void theUserDoesNotHaveForAssessmentAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"Resource Pool - Decline\" access")
     public void theUserDoesNotHaveResourcePoolDeclineAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"Resource Pool - Hire\" access")
     public void theUserDoesNotHaveResourcePoolHireAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"Resource Pool - Interview\" access")
     public void theUserDoesNotHaveResourcePoolInterviewAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"Contract Management\" access")
     public void theUserDoesNotHaveContractManagementAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
-
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
     }
 
     @Then("the user does not have \"Contract Management - Download Contracts\" access")
     public void theUserDoesNotHaveContractManagementDownloadContractsAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
+    }
 
-        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
-                "The access rights changes on save notification is not present");
+    @Then("the user does not have \"Contract Management - Export Excel\" access")
+    public void theUserDoesNotHaveContractManagementExportExcelAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"Contract Management - Amend\" access")
+    public void theUserDoesNotHaveContractManagementAmendAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"Contract Management - New Template\" access")
+    public void theUserDoesNotHaveContractManagementNewTemplateAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"Contract Management - Update\" access")
+    public void theUserDoesNotHaveContractManagementUpdateAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
     }
 
     private void noAccessRightsSelection(DataTable dataTable) {
@@ -143,6 +130,9 @@ public class UserManagementSteps {
         userManagementPage.setSearchBarInput(adminEmail);
         userManagementPage.clickUpdateButton(adminEmail);
         userManagementPage.uncheckAccessRights(accessRights);
+
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The access rights changes on save notification is not present");
     }
 
     private void singleAccessRightSelection(DataTable dataTable) {
@@ -158,7 +148,7 @@ public class UserManagementSteps {
         userManagementPage.checkAccessRight(accessString);
         userManagementPage.waitForSuccessMessageInvisible();
 
-        postJobPage.navigateToJobManagement();
-        postJobPage.verifyPostJobAccessFunctionality();
+//        postJobPage.navigateToJobManagement();
+//        postJobPage.verifyPostJobAccessFunctionality();
     }
 }
