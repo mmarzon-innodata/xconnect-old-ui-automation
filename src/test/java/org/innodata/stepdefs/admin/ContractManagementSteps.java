@@ -107,4 +107,19 @@ public class ContractManagementSteps {
     public void theContractTemplateUpdateButtonShouldNotBeVisibleOrAccessible() {
         contractManagementPage.contractTemplateUpdateButtonVisible(false);
     }
+
+    @And("clicks the \"Delete\" button of template name '(.+)'$")
+    public void clicksTheDeleteButtonOfTemplateName(String templateName) {
+        contractManagementPage.clickContractTemplateDeleteButton(templateName);
+    }
+
+    @Then("the contract template should be successfully deleted")
+    public void theContractTemplateShouldBeSuccessfullyDeleted() {
+        contractManagementPage.notificationVisible(true);
+    }
+
+    @And("the \"Contract Template - Delete\" button should not be visible or accessible")
+    public void theContractTemplateDeleteButtonShouldNotBeVisibleOrAccessible() {
+        contractManagementPage.contractTemplateDeleteButtonVisible(false);
+    }
 }

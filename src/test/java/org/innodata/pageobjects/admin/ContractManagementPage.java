@@ -57,7 +57,7 @@ public class ContractManagementPage extends BasePage {
     private final By templateContentTextBox = By.xpath("//div[@class='note-editable card-block' and @contenteditable='true']");
     private final By saveTemplateButton = By.xpath("//button[@type='submit' and contains(@class, 'btn-success') and text()='Save']");
     private final By updateTemplateButtons = By.xpath("//button[contains(@onclick, 'showUpdateTempModal(')]");
-    private final By deleteTemplateButton = By.xpath("//button[@type='button' and text()='Update' and contains(@onclick, 'showUpdateTempModal') and contains(@onclick, 'Innodata Lanka')]");
+    private final By deleteTemplateButtons = By.xpath("//button[@style='display:inline;' and contains(@onclick, 'showDeleteModal(')]");
     private final By templateNameDisplay = By.xpath("//a[normalize-space(text())='test template']");
 
     /* ---------- ARCHIVE CONTRACT locators ---------- */
@@ -67,6 +67,11 @@ public class ContractManagementPage extends BasePage {
     private By contractTemplateUpdateButton(String templateName) {
         String updateButtonXpath = String.format("//tr[td/a[contains(text(), '%s')]]//button[contains(text(), 'Update')]", templateName);
         return By.xpath(updateButtonXpath);
+    }
+
+    private By contractTemplateDeleteButton(String templateName) {
+        String deleteButtonXpath = String.format("//tr[td/a[contains(text(), '%s')]]//button[contains(text(), 'Delete')]", templateName);
+        return By.xpath(deleteButtonXpath);
     }
 
     private void navigateToContractManagement() {
@@ -199,6 +204,23 @@ public class ContractManagementPage extends BasePage {
             Assert.assertTrue(successNotification(), "The success notification is not present");
         } else {
             Assert.assertFalse(errorNotification(), "The error notification is not present");
+        }
+    }
+
+    public void clickContractTemplateDeleteButton(String templateName) {
+        click(contractTemplateTab);
+        click(contractTemplateDeleteButton(templateName));
+        click(By.xpath("//button[@onclick='DeleteTemplate()']"));
+    }
+
+    public void contractTemplateDeleteButtonVisible(boolean isExpectedVisible) {
+        hoverOverElement(contractTemplateTab);
+        click(contractTemplateTab);
+
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(deleteTemplateButtons), "The contract template buttons are not present");
+        } else {
+            Assert.assertFalse(isElementVisible(deleteTemplateButtons), "The contract template buttons are present");
         }
     }
 }

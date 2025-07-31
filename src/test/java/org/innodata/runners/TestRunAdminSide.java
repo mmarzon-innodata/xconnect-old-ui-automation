@@ -18,7 +18,7 @@ import io.cucumber.testng.CucumberOptions;
         // Use "or" to run scenarios that have either tag: "@admin or @jobm"
         // Use "not" to exclude a tag: "not @wip"
         // Combine as needed: "@admin and not @wip"
-        tags = "@admin and @download_contracts"
+        tags = "@admin and @update_template"
 )
 public class TestRunAdminSide extends AbstractTestNGCucumberTests {
 }

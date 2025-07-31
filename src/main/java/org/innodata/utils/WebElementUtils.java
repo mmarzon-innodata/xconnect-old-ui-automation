@@ -159,11 +159,11 @@ public class WebElementUtils {
         Assert.assertNotNull(locator, "Locator cannot be null");
 
         try {
-            WebElement element = waitForElementToBeClickable(locator);
-            scrollAndFocus(element);
+            WebElement element = driver.findElement(locator); // No visibility/clickable wait
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         } catch (Exception e) {
-            throw new RuntimeException("JavaScript click failed: " + locator, e);
+            throw new RuntimeException("JavaScript click failed for locator: " + locator, e);
         }
     }
 
