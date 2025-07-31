@@ -136,11 +136,11 @@ Feature: Access Rights for Contract Management Feature
 
   @admin @delete_template
   Scenario Outline: Verify that a user without "Delete" access cannot view or access the delete functionality
-    Given the user does not have "Contract Management - Delete" access
+    Then the user does not have "Contract Management - Delete" access
       |adminEmail|accessRight|
       |<adminEmail>|<accessRight>|
     When the user navigates to the "Contract Management" section
-    Then the "Contract Template - Delete" button should not be visible or accessible
+    And the "Contract Template - Delete" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Update|
+      |j3d@innodata.com|Contract-Delete|

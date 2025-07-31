@@ -4,6 +4,9 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.java.en_scouse.An;
+import io.cucumber.java.it.Ma;
+import org.innodata.pageobjects.LandingPage;
 import org.innodata.pageobjects.admin.PostJobPage;
 import org.innodata.pageobjects.admin.UserManagementPage;
 import org.testng.Assert;
@@ -15,10 +18,12 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class UserManagementSteps {
+    private final LandingPage landingPage;
     private final UserManagementPage userManagementPage;
     private final PostJobPage postJobPage;
 
     public UserManagementSteps() {
+        this.landingPage = new LandingPage();
         this.postJobPage = new PostJobPage();
         this.userManagementPage = new UserManagementPage();
     }
@@ -35,6 +40,11 @@ public class UserManagementSteps {
 
     @When("the user has access to the Contract Management functionality")
     public void theUserHasAccessToTheContractManagementFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
+    @When("the user has access to the User Management functionality")
+    public void theUserHasAccessToTheUserManagementFunctionality(DataTable dataTable) {
         singleAccessRightSelection(dataTable);
     }
 
@@ -113,6 +123,31 @@ public class UserManagementSteps {
         noAccessRightsSelection(dataTable);
     }
 
+    @Then("the user does not have \"Contract Management - Delete\" access")
+    public void theUserDoesNotHaveContractManagementDeleteAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"User Management\" access")
+    public void theUserDoesNotHaveUserManagementAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"User Management - AddUser\" access")
+    public void theUserDoesNotHaveUserManagementAddUserAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"User Management - Update\" access")
+    public void theUserDoesNotHaveUserManagementUpdateAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Then("the user does not have \"User Management - Set as Inactive\" access")
+    public void theUserDoesNotHaveUserManagementSetAsInActiveAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
     private void noAccessRightsSelection(DataTable dataTable) {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
@@ -126,7 +161,7 @@ public class UserManagementSteps {
                         .toList())
                 .orElse(List.of());
 
-        userManagementPage.navigateToTheUserManagement();
+        landingPage.navigateToUserManagement();
         userManagementPage.setSearchBarInput(adminEmail);
         userManagementPage.clickUpdateButton(adminEmail);
         userManagementPage.uncheckAccessRights(accessRights);
@@ -141,7 +176,7 @@ public class UserManagementSteps {
         String userEmail = userData.get("adminEmail");
         String accessString = userData.get("accessRight");
 
-        userManagementPage.navigateToTheUserManagement();
+        landingPage.navigateToUserManagement();
         userManagementPage.setSearchBarInput(userEmail);
         userManagementPage.clickUpdateButton(userEmail);
 
@@ -150,5 +185,80 @@ public class UserManagementSteps {
 
 //        postJobPage.navigateToJobManagement();
 //        postJobPage.verifyPostJobAccessFunctionality();
+    }
+
+    @And("the \"User Management\" menu should be visible and accessible")
+    public void theUserManagementMenuShouldBeVisibleAndAccessible() {
+        landingPage.navigateToMainIndex();
+        userManagementPage.userManagementNavigationVisible(true);
+    }
+
+    @And("the \"User Management\" menu should not be visible or accessible")
+    public void theUserManagementMenuShouldNotBeVisibleOrAccessible() {
+        landingPage.navigateToMainIndex();
+        userManagementPage.userManagementNavigationVisible(false);
+    }
+
+    @Then("the user navigates to the \"User Management\" section")
+    public void theUserNavigatesToTheUserManagementSection() {
+        landingPage.navigateToUserManagement();
+    }
+
+    @And("the \"Add User\" button should be visible and accessible")
+    public void theAddUserButtonShouldBeVisibleAndAccessible() {
+        userManagementPage.addUserButtonVisible(true);
+    }
+
+    @And("the \"Add User\" button should not be visible or accessible")
+    public void theAddUserButtonShouldNotBeVisibleOrAccessible() {
+        userManagementPage.addUserButtonVisible(false);
+    }
+
+    @Then("the \"User Management - Update\" button should be visible and accessible")
+    public void theUserManagementUpdateButtonShouldBeVisibleAndAccessible() {
+        userManagementPage.updateButtonVisible(true);
+    }
+
+    @And("the \"User Management - Update\" button should not be visible or accessible")
+    public void theUserManagementUpdateButtonShouldNotBeVisibleOrAccessible() {
+        userManagementPage.updateButtonVisible(false);
+    }
+
+    @And("the \"Set as Inactive\" button should be visible and accessible")
+    public void theSetAsInactiveButtonShouldBeVisibleAndAccessible() {
+        userManagementPage.setAsInactiveButtonVisible(true);
+    }
+
+    @And("the \"Set as Inactive\" button should not be visible or accessible")
+    public void theSetAsInactiveButtonShouldNotBeVisibleOrAccessible() {
+        userManagementPage.setAsInactiveButtonVisible(false);
+    }
+
+    @Then("the user is on the \"Add User\" page under User Management")
+    public void theUserIsOnTheAddUserPageUnderUserManagement() {
+        landingPage.navigateToUserManagement();
+        userManagementPage.clickAddUserButton();
+    }
+
+    @When("the user selects a file for photo and signature")
+    public void theUserSelectsAFileForPhotoAndSignature(DataTable dataTable) {
+        Map<String, String> userData = dataTable.asMaps().getFirst();
+
+        String firstName = userData.get("firstName");
+        String lastName = userData.get("lastName");
+        String positionTitle = userData.get("positionTitle");
+        String emailAddress = userData.get("emailAddress");
+        String password = userData.get("password");
+        String userType = userData.get("userType").toUpperCase();
+        String photo = userData.get("photo");
+
+        userManagementPage.setAddUserInformation(
+                firstName, lastName, positionTitle, emailAddress, password, userType, photo);
+    }
+
+    @And("the photo and e-signature should be uploaded successfully")
+    public void thePhotoAndESignatureShouldBeUploadedSuccessfully() {
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The success message is not present on saving user");
     }
 }

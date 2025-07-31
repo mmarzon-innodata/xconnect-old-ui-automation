@@ -36,6 +36,7 @@ public class FileUtils {
             }
             
             WebElement uploadInput = elementUtils.waitForElementVisibility(locator);
+            elementUtils.scrollAndFocus(uploadInput);
             uploadInput.sendKeys(filePaths.toString().trim());
         } catch (Exception e) {
             throw new RuntimeException("Failed to upload files: " + locator, e);
