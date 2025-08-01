@@ -104,17 +104,29 @@ Feature: Access Rights for User Management Feature
       |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
       |SampleUser|Sample |Test Automation|sample12345@samle.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
-#  # Update Added User Details
-#  Scenario: Verify that the user can update the added user details
-#    Given the user is on the "User Management" section
-#    When the user selects a user from the list
-#    And clicks the "Update" button
-#    And edits and saves the details
-#    Then the updated user details should be reflected in the user list
-#
-#  # Set User as Inactive
-#  Scenario: Verify setting a user account to Inactive
-#    Given the user is on the "User Management" section
-#    When the user selects a user from the list
-#    And clicks the "Set as Inactive" button
-#    Then the selected user's status should change to "Inactive"
+  # Update Added User Details
+  @admin @update_user_details
+  Scenario Outline: Verify that the user can update the added user details
+    Then the user navigates to the "User Management" section
+    When the user selects a user '<oldEmailAddress>' from the list
+    And clicks the "Update" of user '<oldEmailAddress>' button
+    And edits and saves the details of User Management
+      |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
+      |<firstName>|<lastName>|<positionTitle>|<emailAddress>|<password>|<userType>|<photo>|
+    Then the updated user details should be reflected in the user list
+      |firstName|lastName|positionTitle|emailAddress|userType|
+      |<firstName>|<lastName>|<positionTitle>|<emailAddress>|<userType>|
+    Examples:
+      |oldEmailAddress|firstName|lastName|positionTitle|emailAddress|password|userType|photo|
+      |sample12345@example.com|SampleUser Update|Sample Updated|Test Automation Updated|sample12345@example.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+
+  # Set User as Inactive
+  @admin @set_user_as_inactive
+  Scenario Outline: Verify setting a user account to Inactive
+    Then the user navigates to the "User Management" section
+    When the user selects a user '<emailAddress>' from the list
+    And clicks the "Set as Inactive" button of user '<emailAddress>'
+    Then the selected user '<emailAddress>' status should change to '<expectedStatus>'
+    Examples:
+      |emailAddress|expectedStatus|
+      |sample12345@example.com|Inactive|

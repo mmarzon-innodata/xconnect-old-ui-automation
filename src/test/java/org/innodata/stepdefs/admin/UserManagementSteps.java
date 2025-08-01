@@ -261,4 +261,60 @@ public class UserManagementSteps {
         Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
                 "The success message is not present on saving user");
     }
+
+    @When("the user selects a user '(.+)' from the list$")
+    public void theUserSelectsAUserFromTheList(String emailAddress) {
+        userManagementPage.selectTheUserRow(emailAddress);
+    }
+
+    @And("clicks the \"Update\" of user '(.+)' button$")
+    public void clicksTheUpdateOfUserButton(String emailAddress) {
+        userManagementPage.clickUpdateButton(emailAddress);
+    }
+
+    @And("edits and saves the details of User Management")
+    public void editsAndSavesTheDetails(DataTable dataTable) {
+        Map<String, String> userData = dataTable.asMaps().getFirst();
+
+        String firstName = userData.get("firstName");
+        String lastName = userData.get("lastName");
+        String positionTitle = userData.get("positionTitle");
+        String emailAddress = userData.get("emailAddress");
+        String password = userData.get("password");
+        String userType = userData.get("userType").toUpperCase();
+        String photo = userData.get("photo");
+
+        userManagementPage.setAddUserInformation(
+                firstName, lastName, positionTitle, emailAddress, password, userType, photo);
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The success message is not present on saving user");
+    }
+
+    @Then("the updated user details should be reflected in the user list")
+    public void theUpdateUserDetailsShouldBeReflectedInTheUserList(DataTable dataTable) {
+        Map<String, String> userData = dataTable.asMaps().getFirst();
+
+        String firstName = userData.get("firstName");
+        String lastName = userData.get("lastName");
+        String positionTitle = userData.get("positionTitle");
+        String emailAddress = userData.get("emailAddress");
+        String userType = userData.get("userType").toUpperCase();
+
+        userManagementPage.assertUpdatedUserDetails(firstName, lastName, positionTitle, emailAddress, userType);
+    }
+
+    @And("clicks the \"Set as Inactive\" button of user '(.+)'$")
+    public void clicksTheSetAsInactiveButtonOfUser(String emailAddress) {
+        userManagementPage.clickSetAsInactiveButton(emailAddress);
+        Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
+                "The success message is not present on saving user");
+    }
+
+    @Then("the selected user '(.+)' status should change to '(.+)'$")
+    public void theSelectedUserStatusShouldChangeTo(String emailAddress, String expectedStatus) {
+        landingPage.navigateToUserManagement();
+        userManagementPage.setSearchBarInput(emailAddress);
+        userManagementPage.assertUserStatus(emailAddress, expectedStatus);
+    }
+
 }
