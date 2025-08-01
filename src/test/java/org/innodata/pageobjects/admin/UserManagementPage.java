@@ -50,9 +50,49 @@ public class UserManagementPage extends BasePage {
         return By.xpath(updateBtnXpath);
     }
 
+    private By setAsInactiveButton(String email) {
+        String updateBtnXpath = String.format("//tr[td[normalize-space()='%s']]//button[contains(text(), 'Set as Inactive')]", email);
+        return By.xpath(updateBtnXpath);
+    }
+
     private By accessRightsCheckBox(String accessName) {
         String accessRightCheckBox = String.format("//input[@type='checkbox' and contains(normalize-space(@value), '%s')]", accessName);
         return By.xpath(accessRightCheckBox);
+    }
+
+    private By userRow(String email) {
+        String rowXpath = String.format("//tr[td[normalize-space()='%s']]", email);
+        return By.xpath(rowXpath);
+    }
+
+    private By firstName(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[1]", email);
+        return By.xpath(elementXpath);
+    }
+
+    private By lastName(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[2]", email);
+        return By.xpath(elementXpath);
+    }
+
+    private By titlePosition(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[3]", email);
+        return By.xpath(elementXpath);
+    }
+
+    private By emailAddress(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[4]", email);
+        return By.xpath(elementXpath);
+    }
+
+    private By userType(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[5]", email);
+        return By.xpath(elementXpath);
+    }
+
+    private By userStatus(String email) {
+        String elementXpath = String.format("(//tr[td[normalize-space()='%s']])//td[6]", email);
+        return By.xpath(elementXpath);
     }
 
     private String getTheUserId(String email) {
@@ -170,18 +210,70 @@ public class UserManagementPage extends BasePage {
         Assert.assertTrue(isElementVisible(addUserModal), "The add user modal dialog is not present");
     }
 
-    public void setAddUserInformation(String firstName,String lastName, String positionTitle,
+    public void setAddUserInformation(String firstName, String lastName, String positionTitle,
                                       String emailAddress, String password, String userType, String photo) {
-        enterText(firstNameInput, firstName);
-        enterText(lastNameInput, lastName);
-        enterText(positionTitleInput, positionTitle);
-        enterText(emailAddressInput, emailAddress);
-        enterText(passwordInput, password);
-        enterText(confirmPasswordInput, password);
-        selectDropdownByVisibleText(userTypeSelect, userType);
-        uploadFiles(uploadPhoto, Collections.singletonList(photo));
-        waitForElementInvisibility(projectsCheckboxLoadingDiv);
+        try {
+            enterText(firstNameInput, firstName);
+            enterText(lastNameInput, lastName);
+            enterText(positionTitleInput, positionTitle);
+            enterText(emailAddressInput, emailAddress);
+            enterText(passwordInput, password);
+            enterText(confirmPasswordInput, password);
+            selectDropdownByVisibleText(userTypeSelect, userType);
+            uploadFiles(uploadPhoto, Collections.singletonList(photo));
+            waitForElementInvisibility(projectsCheckboxLoadingDiv);
 
-        click(addUserSaveButton);
+            click(addUserSaveButton);
+        } catch (Exception e) {
+            Assert.fail("Failed to set Add User Information and Save: " + e.getMessage(), e);
+        }
+    }
+
+    public void selectTheUserRow(String emailAddress) {
+        enterTextJSThenPressEnter(searchBarInput, emailAddress);
+        hoverOverElement(userRow(emailAddress));
+    }
+
+    public void assertUpdatedUserDetails(String firstName, String lastName, String positionTitle, String emailAddress, String userType) {
+        try {
+            enterTextJSThenPressEnter(searchBarInput, emailAddress);
+
+            String actualFirstName = waitForElementVisibility(firstName(emailAddress)).getText().trim();
+            String actualLastName = waitForElementVisibility(lastName(emailAddress)).getText().trim();
+            String actualPositionTitle = waitForElementVisibility(titlePosition(emailAddress)).getText().trim();
+            String actualEmailAddress = waitForElementVisibility(emailAddress(emailAddress)).getText().trim();
+            String actualUserType = waitForElementVisibility(userType(emailAddress)).getText().trim();
+
+            hoverOverElement(firstName(emailAddress));
+            Assert.assertEquals(firstName, actualFirstName, "The first name does not match");
+
+            hoverOverElement(lastName(emailAddress));
+            Assert.assertEquals(lastName, actualLastName, "The last name does not match");
+
+            hoverOverElement(titlePosition(emailAddress));
+            Assert.assertEquals(positionTitle, actualPositionTitle, "The position/title does not match");
+
+            hoverOverElement(emailAddress(emailAddress));
+            Assert.assertEquals(emailAddress, actualEmailAddress, "The email address does not match");
+
+            hoverOverElement(userType(emailAddress));
+            Assert.assertEquals(userType, actualUserType, "The user type does not match");
+        } catch (Exception e) {
+            Assert.fail("Failed to assert updated user details: " + e.getMessage(), e);
+        }
+    }
+
+    public void clickSetAsInactiveButton(String email) {
+        hoverOverElement(setAsInactiveButton(email));
+        click(setAsInactiveButton(email));
+        hoverOverElement(By.xpath("//button[@onclick='setInactive()']"));
+        click(By.xpath("//button[@onclick='setInactive()']"));
+    }
+
+    public void assertUserStatus(String email, String status) {
+        String actualStatus = waitForElementVisibility(userStatus(email)).getText().trim();
+
+        hoverOverElement(userStatus(email));
+        Assert.assertEquals(status, actualStatus, "The user status does not matched");
     }
 }
