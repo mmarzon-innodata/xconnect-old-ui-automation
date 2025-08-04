@@ -2,6 +2,7 @@ package org.innodata.stepdefs.admin;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en_scouse.An;
@@ -148,6 +149,31 @@ public class UserManagementSteps {
         noAccessRightsSelection(dataTable);
     }
 
+    @Given("the user does not have \"Task Management\" access rights")
+    public void theUserDoesNotHaveTaskManagementAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user does not have \"Task Management - Create Task\" access rights")
+    public void theUserDoesNotHaveTaskManagementCreateTaskAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user does not have \"Task Management - New Invoice\" access rights")
+    public void theUserDoesNotHaveTaskManagementNewInvoiceAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user does not have \"Task Management - Approve Payment\" access rights")
+    public void theUserDoesNotHaveTaskManagementApprovePaymentAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user does not have \"Task Management - Approve\" access rights")
+    public void theUserDoesNotHaveTaskManagementApproveAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
     private void noAccessRightsSelection(DataTable dataTable) {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
@@ -182,9 +208,6 @@ public class UserManagementSteps {
 
         userManagementPage.checkAccessRight(accessString);
         userManagementPage.waitForSuccessMessageInvisible();
-
-//        postJobPage.navigateToJobManagement();
-//        postJobPage.verifyPostJobAccessFunctionality();
     }
 
     @And("the \"User Management\" menu should be visible and accessible")

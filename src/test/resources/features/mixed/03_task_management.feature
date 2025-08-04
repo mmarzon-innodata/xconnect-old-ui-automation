@@ -9,19 +9,23 @@ Feature: Access Rights for Task Management Feature
   So that only users with appropriate permissions can access, view, or perform actions like creating tasks or approving payments.
 
   Background:
-    Given the user is logged in
+    Given logged-in user as 'admin'
+    When the user has access to the User Management functionality
+      |adminEmail|accessRight|
+      |j3d@innodata.com|TaskManagement|
 
   # ----------------------
   # Task Management Menu
   # ----------------------
 
   Scenario: Verify that a user with the "Task Management" access right can view and access the menu
-    Given the user has "Task Management" access rights
-    When the user navigates to the main menu
-    Then the "Task Management" menu should be visible and accessible
+    Then the user navigates to the main menu
+    And the "Task Management" menu should be visible and accessible
 
   Scenario: Verify that a user without the "Task Management" access right cannot view or access the menu
     Given the user does not have "Task Management" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|TaskManagement|
     When the user navigates to the main menu
     Then the "Task Management" menu should not be visible or accessible
 
@@ -30,39 +34,74 @@ Feature: Access Rights for Task Management Feature
   # ----------------------
 
   Scenario: Verify that a user with the "Task Management - Create Task" access right can use the "Create Task" feature
-    Given the user has "Task Management - Create Task" access rights
-    When the user navigates to the "Task Management" section
-    Then the "Create Task" button should be visible and clickable
+    Then the user navigates to the "Task Management" section
+    And the "Create Task" button should be visible and clickable
 
-  Scenario: Verify that a user without the "Project Creation - New Project" access right cannot see the "New Project" button
-    Given the user does not have "Project Creation - New Project" access rights
-    When the user navigates to the "Project Creation" section
-    Then the "New Project" button should not be visible
+  Scenario: Verify that a user without the "Task Management - Create Task" access right cannot see the "Create Task" button
+    Given the user does not have "Task Management - Create Task" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Task-Create|
+    When the user navigates to the "Task Management" section
+    Then the "Create Task" button should not be visible
+
+  # ----------------------
+  # Approve Access
+  # ----------------------
+
+  Scenario: Verify that a user with the "Task Management - Approve" access right can use the "Approve" functionality
+    Then the user navigates to the "Task Management" section
+    And the "Task Management - Approve" button should be visible and functional
+
+  Scenario: Verify that a user without the "Task Management - Approve" access right cannot access the "Approve" button
+    Given the user does not have "Task Management - Approve" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Task-Approve|
+    When the user navigates to the "Task Management" section
+    Then the "Task Management - Approve" button should not be visible
+
 
   # ----------------------
   # New Invoice Access
   # ----------------------
 
   Scenario: Verify that a user with the "Task Management - New Invoice" access right can use the "New Invoice" functionality
-    Given the user has "Task Management - New Invoice" access rights
-    When the user navigates to the "Task Management" section
-    Then the "New Invoice" button should be visible and functional
+    Then the user navigates to the "Task Management" section
+    And the "Task Management - New Invoice" button should be visible and functional
 
   Scenario: Verify that a user without the "Task Management - New Invoice" access right cannot access the "New Invoice" button
     Given the user does not have "Task Management - New Invoice" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Task-View|
     When the user navigates to the "Task Management" section
-    Then the "New Invoice" button should not be visible
+    Then the "Tak Management - New Invoice" button should not be visible
 
   # ----------------------
   # Approve Payment Access
   # ----------------------
 
   Scenario: Verify that a user with the "Task Management - Approve Payment" access right can use the "Approve Payment" functionality
-    Given the user has "Task Management - Approve Payment" access rights
-    When the user navigates to the "Task Management" section
-    Then the "Approve Payment" button should be visible and functional
+    Then the user navigates to the "Task Management" section
+    And the "Task Management - Approve Payment" button should be visible and functional
 
   Scenario: Verify that a user without the "Task Management - Approve Payment" access right cannot access the "Approve Payment" button
     Given the user does not have "Task Management - Approve Payment" access rights
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Task-ApprovePayment|
     When the user navigates to the "Task Management" section
-    Then the "Approve Payment" button should not be visible
+    Then the "Task Management - Approve Payment" button should not be visible
+
+  # ----------------------
+  # Approve Payment Access
+  # ----------------------
+
+#  Scenario: Verify that a user with the "Task Management - Unhold" access right can use the "Unhold" functionality
+#    Then the user navigates to the "Task Management" section
+#    And the "Task Management - Unhold" button should be visible and functional
+#
+#  Scenario: Verify that a user without the "Task Management - Unhold" access right cannot access the "Unhold" button
+#    Given the user does not have "Task Management - Unhold" access rights
+#      |adminEmail|accessRight|
+#      |j3d@innodata.com |Task-Unhold|
+#    When the user navigates to the "Task Management" section
+#    Then the "Task Management - Unhold" button should not be visible
+
