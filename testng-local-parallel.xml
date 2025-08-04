@@ -1,7 +1,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="CrossBrowserSuite" parallel="tests" thread-count="2">
 
-    <!-- CRITICAL: Each test must have unique name and different browser parameter -->
+    <!-- Local Execution Configuration -->
+    <parameter name="execution.mode" value="local"/>
+    <parameter name="headless" value="false"/>
 
     <!-- Chrome Tests - Freelancer -->
     <test name="Chrome-Freelancer-Regression-Tests" preserve-order="false">
