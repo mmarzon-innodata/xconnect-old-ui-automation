@@ -5,9 +5,11 @@ Feature: Contract Management Feature
   So that I can effectively maintain contract records and templates.
 
   Background:
-    Given the user is logged in as an admin
-    And the user navigates to the "Manage Contracts" menu
-    And the user clicks "Contract Management"
+    Given logged-in user as 'admin'
+    And the user has access to the Contract Management functionality
+      |adminEmail|accessRight|
+      |j3d@innodata.com|ContractManagement|
+    And the user navigates to the "Contract Management" section
 
   # Download Contracts
   Scenario: Verify that the user can download contracts

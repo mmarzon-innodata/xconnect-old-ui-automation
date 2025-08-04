@@ -7,6 +7,6 @@ Feature: Dashboard Display
   Background:
     Given logged-in user as 'admin'
 
-  @admin
+  @admin @dashboard
   Scenario: Display the admin dashboard after login
     Then the admin dashboard should be displayed

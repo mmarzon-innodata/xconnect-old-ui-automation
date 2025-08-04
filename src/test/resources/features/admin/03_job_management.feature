@@ -14,7 +14,7 @@ Feature: Job Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|JobManagement|
 
-  @admin @jobm
+  @admin @post_job
   Scenario: Verify that a user with "Post Job" access can access and use the Post Job functionality
     When I am in the Job Management page
     And I click Post Job button
@@ -53,7 +53,7 @@ Feature: Job Management Feature
     Then I save the job
     And I should see a success message after posting the job
 
-  @admin
+  @admin @access_post_job
   Scenario: Verify that a user without "Post Job" access cannot view or access the Post Job functionality
     Then the user is logged in without Job Post access
       |adminEmail|accessRight|
@@ -62,7 +62,7 @@ Feature: Job Management Feature
     Then the 'Post A Job' navigation is clicked
     And the 'Post Job' button should not be visible or accessible
 
-  @admin
+  @admin @access_match_candidate
   Scenario: Verify that a user with "Match Candidate" access can access and use the Match Candidate functionality
     And the user navigates to the Job Management menu
     Then the "Match Candidate" button should be visible and accessible
@@ -73,7 +73,7 @@ Feature: Job Management Feature
       |SQA Tester|
     Then the Match Candidate page should be displayed
 
-  @admin
+  @admin @access_match_candidate
   Scenario: Verify that a user without "Match Candidate" access cannot view or access the Match Candidate functionality
     Then the user is logged in without Match Candidate access
       |adminEmail|accessRight|
@@ -83,7 +83,7 @@ Feature: Job Management Feature
       |jobName|
       |SQA Tester|
 
-  @admin
+  @admin @access_update_job
   Scenario: Verify that a user with the "Update Job" access right can see and use the Update functionality
     And the user navigates to the Job Management menu
     Then the "Update" button should be visible and accessible
@@ -98,7 +98,7 @@ Feature: Job Management Feature
     And clicks the save button
     Then the changes should be successfully saved and reflected
 
-  @admin
+  @admin @access_update_job
   Scenario: Verify that a user without the "Update Job" access right cannot see or use the Update functionality
     And the user does not have "Update Job" access rights
       |adminEmail|accessRight|
@@ -108,7 +108,7 @@ Feature: Job Management Feature
       |jobName|
       |SQA Tester|
 
-  @admin
+  @admin @access_delete_job
   Scenario: Verify that a user with the "Delete Job" access right can see and use the Delete functionality
     And the user navigates to the Job Management menu
     Then the "Delete" button should be visible and accessible
@@ -122,7 +122,7 @@ Feature: Job Management Feature
       |SQA Tester|
 #    Then the job should be successfully deleted
 
-  @admin
+  @admin @access_delete_job
   Scenario: Verify that a user without the "Delete Job" access right cannot see or use the Delete functionality
     And the user does not have "Delete Job" access
       |adminEmail|accessRight|

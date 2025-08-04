@@ -31,16 +31,6 @@ Feature: Access Rights for User Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|UserManagement|
 
-#  # Approve Functionality (from Task Management)
-#  Scenario: Verify that a user with the "Task Management - Approve" access right can access the "Approve" button
-#    When the user navigates to the "Task Management" section
-#    Then the "Approve" button should be visible and accessible
-#
-#  Scenario: Verify that a user without the "Task Management - Approve" access right cannot access or see the "Approve" button
-#    Given the user does not have "Task Management - Approve" access
-#    When the user navigates to the "Task Management" section
-#    Then the "Approve" button should not be visible or accessible
-
   # Add User
   @admin @add_user
   Scenario: Verify that a user with the "User Management - AddUser" access right can access and use the "AddUser" button
