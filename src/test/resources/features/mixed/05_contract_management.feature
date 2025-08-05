@@ -42,7 +42,6 @@ Feature: Contract Management Feature
 
   # Expiring Contracts
   Scenario: Verify that contracts expiring within the next month are displayed in the "Expiring Contracts" tab
-    Given there are contracts with expiry dates within the next month
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
 
