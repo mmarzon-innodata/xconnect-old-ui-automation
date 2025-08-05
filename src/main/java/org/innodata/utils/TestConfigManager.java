@@ -54,6 +54,10 @@ public class TestConfigManager {
         return getProperty("file_path");
     }
 
+    public static String getDownloadPath() {
+        return getProperty("download_path", "src/test/resources/downloads/");
+    }
+
     public static String getEnvironment() {
         return getProperty("environment", "local");
     }

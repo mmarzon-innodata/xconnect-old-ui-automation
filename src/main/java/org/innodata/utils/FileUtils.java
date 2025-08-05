@@ -10,7 +10,10 @@ import org.testng.Assert;
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 import java.io.File;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * Utility class for file operations and uploads
@@ -85,5 +88,54 @@ public class FileUtils {
     public String getAbsolutePath(String relativePath) {
         File file = new File(TestConfigManager.getFilePath() + relativePath);
         return file.getAbsolutePath();
+    }
+
+    public String getLatestDownloadedFileName(String prefix, String extension) {
+        String userHome = System.getProperty("user.home");
+        File downloadDir = new File(userHome + File.separator + "Downloads");
+
+        File[] matchingFiles = downloadDir.listFiles((dir, name) ->
+                name.startsWith(prefix) && name.endsWith(extension)
+        );
+
+        Assert.assertNotNull(matchingFiles, "Download directory not found or unreadable");
+        Assert.assertTrue(matchingFiles.length > 0,
+                "No file starting with '" + prefix + "' and ending with '" + extension + "' found in: " + downloadDir.getAbsolutePath());
+
+        File latestFile = Arrays.stream(matchingFiles)
+                .max(Comparator.comparingLong(File::lastModified))
+                .orElseThrow(() -> new AssertionError("Failed to identify the latest downloaded file."));
+
+        return latestFile.getName();
+    }
+
+    public void assertDownloadedFileContainsTexts(String expectedPrefix, List<String> expectedTexts, String extension) {
+        String userHome = System.getProperty("user.home");
+        File downloadDir = new File(userHome + File.separator + "Downloads");
+
+        File[] matchingFiles = downloadDir.listFiles((dir, name) ->
+                name.startsWith(expectedPrefix) && name.endsWith(extension)
+        );
+
+        Assert.assertNotNull(matchingFiles, "Download directory not found or unreadable");
+        Assert.assertTrue(matchingFiles.length > 0,
+                "No matching file starting with '" + expectedPrefix + "' and ending with '" + extension + "' found in: " + downloadDir.getAbsolutePath());
+
+        File latestFile = Arrays.stream(matchingFiles)
+                .max(Comparator.comparingLong(File::lastModified))
+                .orElseThrow(() -> new AssertionError("Failed to identify latest downloaded file."));
+
+        try (Scanner scanner = new Scanner(latestFile)) {
+            String content = scanner.useDelimiter("\\A").hasNext() ? scanner.next() : "";
+
+            for (String expected : expectedTexts) {
+                Assert.assertTrue(content.contains(expected),
+                        "Expected text not found in file: \"" + expected + "\"");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to read file: " + latestFile.getAbsolutePath(), e);
+        }
+
+        System.out.println("✅ Verified all expected texts exist in downloaded file.");
     }
 }

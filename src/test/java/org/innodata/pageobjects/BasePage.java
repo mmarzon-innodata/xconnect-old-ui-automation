@@ -115,6 +115,14 @@ public abstract class BasePage {
         fileUtils.verifyFilesExist(relativePathsInTarget);
     }
 
+    protected String getLatestDownloadedFileName(String prefix, String extension) {
+        return fileUtils.getLatestDownloadedFileName(prefix, extension);
+    }
+
+    protected void assertDownloadedFileContainsTexts(String expectedPrefix, List<String> expectedTexts, String extension) {
+        fileUtils.assertDownloadedFileContainsTexts(expectedPrefix, expectedTexts, extension);
+    }
+
     protected void enterTextByPasting(By locator, String textToPaste) {
         fileUtils.enterTextByPasting(locator, textToPaste);
     }

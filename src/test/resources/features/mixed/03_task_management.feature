@@ -91,7 +91,7 @@ Feature: Access Rights for Task Management Feature
     Then the "Task Management - Approve Payment" button should not be visible
 
   # ----------------------
-  # Approve Payment Access
+  # Unhold Access
   # ----------------------
 
 #  Scenario: Verify that a user with the "Task Management - Unhold" access right can use the "Unhold" functionality
