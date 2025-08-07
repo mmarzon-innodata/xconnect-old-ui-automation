@@ -20,6 +20,9 @@ public class ContractManagementPage extends BasePage {
     private final By jobsAccordion = By.xpath("//button[@class='accordion-button collapsed']");
     private final By filterJobResults = By.xpath("//button[contains(@class, 'list-group-item list-group-item-action')]");
 
+    private final By activeContractProjectCodes = By.xpath("//tbody[@id='HiredContracts']//td[4]");
+    private final By activeContractJobNames = By.xpath("//tbody[@id='HiredContracts']//td[3]");
+
     private final By historyDateFromInput = By.id("dateFromCompleted");
     private final By historyDateToInput = By.id("dateToCompleted");
     private final By historyStartedDates = By.xpath("//tbody[@id='CompletedContracts']//tr/td[8]");
@@ -132,6 +135,11 @@ public class ContractManagementPage extends BasePage {
         return By.xpath(elementXpath);
     }
 
+    private By filteredJobNameButton(String jobName) {
+        String buttonXpath = String.format("//button[@class='list-group-item list-group-item-action' and contains(text(), '%s')]", jobName);
+        return By.xpath(buttonXpath);
+    }
+
     private By expiryArchiveButton(String jobName, String projectCode, String freelancerName) {
         String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s'", jobName, projectCode, freelancerName);
         return By.xpath(elementXpath);
@@ -147,6 +155,26 @@ public class ContractManagementPage extends BasePage {
     private void navigateToContractManagement() {
         hoverOverElement(manageContractsMainNav);
         click(manageContractsMainNav);
+    }
+
+    public void navigateToContractHistory() {
+        hoverOverElement(contractHistoryTab);
+        click(contractHistoryTab);
+    }
+
+    public void navigateToExpiryContract() {
+        hoverOverElement(expiryContractTab);
+        click(expiryContractTab);
+    }
+
+    public void navigateToContractTemplate() {
+        hoverOverElement(contractTemplateTab);
+        click(contractTemplateTab);
+    }
+
+    public void navigateToArchiveContract() {
+        hoverOverElement(archiveContractTab);
+        click(archiveContractTab);
     }
 
     public void insertTextAtTopOfSummernote(String text) {
@@ -294,6 +322,10 @@ public class ContractManagementPage extends BasePage {
         }
     }
 
+    public void hoveActiveContractRowRecord(String jobName, String projectCode, String freelancerName) {
+        hoverOverElement(managementCheckbox(jobName, projectCode, freelancerName));
+    }
+
     public void downloadContract(String jobName, String projectCode, String freelancerName) {
         enterTextJSThenPressEnter(searchBar, freelancerName);
         hoverOverElement(activeContractTab);
@@ -323,6 +355,12 @@ public class ContractManagementPage extends BasePage {
         Assert.assertTrue(downloadedFile.contains(expectedPrefix), "Downloading the contract is not successful");
     }
 
+    public void downloadedExcelContractFileIsSuccessful() {
+        String downloadedFile = getLatestDownloadedFileName("Contract", ".xlsx");
+
+        Assert.assertTrue(downloadedFile.contains("Contract"), "Downloading the excel contract is not successful");
+    }
+
     public void downloadedContractFileShouldContains(String jobName, String projectCode, String freelancerName) {
         String contractProjectCode = waitForElementVisibility(managementCheckbox(jobName, projectCode, freelancerName)).getAttribute("value");
 
@@ -335,19 +373,31 @@ public class ContractManagementPage extends BasePage {
                 "Contract", List.of(jobName, projectCode, freelancerName), ".xlsx");
     }
 
-    public void filterTheJobByProject(String expectedProject, List<String> expectedJob) {
-        selectDropdownByVisibleText(filterByProjectSelect, expectedProject);
+    public void filterTheJobByProject(String projectCode, String jobName) {
+        selectDropdownByVisibleText(filterByProjectSelect, projectCode);
+        if(!isElementVisible(filteredJobNameButton(jobName))) {
+            Assert.fail(String.format("The filtered job name '%s' is not present", jobName));
+        }
+        click(filteredJobNameButton(jobName));
+    }
 
-        if(isElementVisible(jobsAccordion)) {
-            hoverOverElement(jobsAccordion);
-            click(jobsAccordion);
+    public void assertFilteredContractsResults(String expectedProjectCode, String expectedJobName) {
+        List<String> projectCodes = getElementsTexts(activeContractProjectCodes);
+        List<String> jobNames = getElementsTexts(activeContractJobNames);
+
+        if (projectCodes.isEmpty() || jobNames.isEmpty()) {
+            System.err.println("There is no record");
+            return;
         }
 
-        List<String> filteredJobs = getElementsTexts(filterJobResults);
+        for (String projectCode : projectCodes) {
+            Assert.assertEquals(projectCode, expectedProjectCode,
+                    String.format("The actual project code '%s' and the expected project code '%s' did not matched", projectCode, expectedProjectCode));
+        }
 
-        for (String expected : expectedJob) {
-            Assert.assertTrue(filteredJobs.contains(expected),
-                    "Expected filtered jobs result '" + expected + "' was not found in the actual filtered jobs results: " + filteredJobs);
+        for (String jobName : jobNames) {
+            Assert.assertEquals(jobName, expectedJobName,
+                    String.format("The actual job name '%s' and the expected job name '%s' did not matched", jobName, expectedJobName));
         }
     }
 
@@ -364,7 +414,7 @@ public class ContractManagementPage extends BasePage {
         List<String> endedDateResults = getElementsTexts(historyEndDates);
 
         if(startedDateResults.isEmpty() || endedDateResults.isEmpty()) {
-            System.out.println("There is no record");
+            System.err.println("There is no record");
             return;
         }
 
