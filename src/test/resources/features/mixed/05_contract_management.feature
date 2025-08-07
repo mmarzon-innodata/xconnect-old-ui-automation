@@ -12,33 +12,65 @@ Feature: Contract Management Feature
     And the user navigates to the "Contract Management" section
 
   # Download Contracts
-  Scenario: Verify that the user can download contracts
+  Scenario Outline: Verify that the user can download contracts
     When the user selects a contract from the list
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
     And clicks the "Download Contracts" button
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
     Then the contract file should download successfully
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
     And the downloaded file should contain relevant contract data
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
+    Examples:
+      |jobName|projectCode|freelancerName|
+      |       |           |              |
 
   # Export to Excel
-  Scenario: Verify that the user can export data to Excel
+  Scenario Outline: Verify that the user can export data to Excel
     When the user clicks the "Export to Excel" button
     Then an Excel file should be downloaded
     And the file should contain the relevant contract data
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
+    Examples:
+      |jobName|projectCode|freelancerName|
+      |       |           |              |
 
   # Filter by Project and Job
-  Scenario: Verify that the user is able to filter by project and job
-    When the user applies filter by selecting a project and a job
+  Scenario Outline: Verify that the user is able to filter by project and job
+    When the user applies filter by selecting a project '<projectCode>' and a job '<jobName>'
     Then only contracts matching the selected project and job should be displayed
+      |projectCode|jobName|
+      |<projectCode>|<jobName>|
+    Examples:
+      |projectCode|jobName|
+      |SQA TEST 03|SQA Tester 05|
 
-  Scenario: Verify that the user is able to filter projects with multiple jobs
-    When the user selects a project
-    And selects multiple jobs under the project
+  Scenario Outline: Verify that the user is able to filter projects with multiple jobs
+    When the user selects a project '<projectCode>' and selects multiple job '<jobName>'
     Then only contracts matching the selected project and jobs should be displayed
+      |projectCode|jobName|
+      |<projectCode>|<jobName>|
+    Examples:
+      |projectCode|jobName|
+      |SQA TEST 03|SQA Tester 06|
+      |SQA TEST 03|SQA Tester 07|
 
   # Contract History
-  Scenario: Verify that the user can filter contracts based on date range
+  Scenario Outline: Verify that the user can filter contracts based on date range
     When the user navigates to the "Contract History" tab
-    And selects "Date From" and "Date To"
+    And selects Date From '<dateFrom>' and Date To '<dateTo>'
     Then only contracts within the specified date range should be displayed
+      |dateFrom|dateTo|
+      |<dateFrom>|<dateTo>|
+    Examples:
+      |dateFrom|dateTo|
+      |  sad |   sad|
+
 
   # Expiring Contracts
   Scenario: Verify that contracts expiring within the next month are displayed in the "Expiring Contracts" tab
@@ -46,35 +78,72 @@ Feature: Contract Management Feature
     Then only contracts expiring within the next month should be listed
 
   # Contract Templates
-  Scenario: Verify that the new template button is accessible and functional
+  Scenario Outline: Verify that the new template button is accessible and functional
     When the user navigates to the "Contract Template" tab
     And clicks the "New Template" button
     And enters a template name and content
+      |templateName|location|templateContent|
+      |<templateName>|<location>|<templateContent>|
     And clicks "Save"
     Then the new contract template should be saved and visible in the list
+      |templateName|location|
+      |<templateName>|<location>|
+    Examples:
+      |templateName|location|templateContent|
+      |            |        |               |
 
-  Scenario: Verify that the user can update the added template
+  Scenario Outline: Verify that the user can update the added template
     When the user navigates to the "Contract Template" tab
     And selects a template to edit
-    And clicks the "Update" button
+      |templateName|location|
+      |<templateName>|<location>|
+    And clicks the "Update" of '<templateName>' button
     And modifies the template details
+      |templateName|location|templateContent|
+      |<templateName>|<location>|<templateContent>|
     And clicks "Save"
     Then the changes should be reflected in the template list
+      |templateName|location|
+      |<templateName>|<location>|
+    Examples:
+      |templateName|location|templateContent|
+      |    fsdf   |        |               |
 
-  Scenario: Verify that the user can delete the added template
+  Scenario Outline: Verify that the user can delete the added template
     When the user navigates to the "Contract Template" tab
     And selects a template to delete
-    And clicks the "Delete" button
+      |templateName|location|
+      |<templateName>|<location>|
+    And clicks the "Delete" of '<templateName>' button
     Then the template should be removed from the list
+      |templateName|location|
+      |<templateName>|<location>|
+    Examples:
+      |templateName|location|templateContent|
+      |    fsdf   |        |               |
 
   # Archive Contract
-  Scenario: Verify that the user has an option to archive a contract
+  Scenario Outline: Verify that the user has an option to archive a contract
     When the user navigates to the "Expiry Contracts" tab
     And clicks the "Archive" button on a contract
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
     And navigates to the "Archive Contract" tab
     Then the archived contract should be listed there
+      |jobName|projectCode|freelancerName|
+      |<jobName>|<projectCode>|<freelancerName>|
+    Examples:
+      |jobName|projectCode|freelancerName|
+      |       |           |              |
 
-  Scenario: Verify that the user can filter archived contracts based on date range
+  Scenario Outline: Verify that the user can filter archived contracts based on date range
     When the user navigates to the "Archive Contract" tab
     And selects "Start Date" and "End Date" for filtering
+      |dateFrom|dateTo|
+      |<dateFrom>|<dateTo>|
     Then only archived contracts within the specified date range should be displayed
+      |dateFrom|dateTo|
+      |<dateFrom>|<dateTo>|
+    Examples:
+      |dateFrom|dateTo|
+      |        |      |
