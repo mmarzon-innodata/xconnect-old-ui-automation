@@ -110,4 +110,8 @@ public class DeliverWorkPage extends BasePage {
         Assert.assertTrue(isElementVisible(activeTaskRowRecord(taskDescription)),
                 "The task is not found in the completed tab");
     }
+
+    public void assertTaskRemarkTextArea() {
+        Assert.assertTrue(isElementVisible(taskRemarksTextArea), "The text are for remark is not present");
+    }
 }

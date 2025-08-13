@@ -76,6 +76,14 @@ Feature: Deliver Work Feature
       |taskDescription|taskStatus|
       |Task - Sample Feature|On-Going|
 
+  @hold_job_remarks
+  Scenario Outline: Verify that the hold job displays the entered remarks
+    When the user navigates to the "Hold" tab
+    Then the task '<taskDescription>' should include the value from the "remarks" field
+    Examples:
+      |taskDescription|
+      |Task - Sample Feature|
+
   @hold_job
   Scenario Outline: Verify that the user can set a job as hold
     When clicks the "Start" button for a task '<taskDescription>'
@@ -86,14 +94,6 @@ Feature: Deliver Work Feature
     Examples:
       |taskDescription|remarks|
       |Task - Sample Feature|this is a tests remarks|
-
-#  @hold_job_remarks
-#  Scenario Outline: Verify that the hold job displays the entered remarks
-#    When the user navigates to the "Hold" tab
-#    Then the task '<taskDescription>' should include the value from the "remarks" field
-#    Examples:
-#      |taskDescription|
-#      |Task - Sample Feature|
 
   @complete_job
   Scenario Outline: Verify that the user can complete a job with all required fields filled

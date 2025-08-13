@@ -80,7 +80,8 @@ public class DeliverWorkSteps {
 
     @Then("the task '(.+)' should include the value from the \"remarks\" field$")
     public void theTaskShouldIncludeTheValueFromTheRemarksField(String taskDescription) {
-        deliverWorkPage.assertTaskInTheHoldTab(taskDescription);
+        deliverWorkPage.clickActiveTabStartButton(taskDescription);
+        deliverWorkPage.assertTaskRemarkTextArea();
     }
 
     @And("the task '(.+)' should appear in the \"Completed\" tab$")
