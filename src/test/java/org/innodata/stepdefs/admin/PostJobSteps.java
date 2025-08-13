@@ -262,10 +262,9 @@ public class PostJobSteps {
     public void theUserNavigatesToTheJobManagementMenu() { postJobPage.navigateToMainMenu(); }
 
     @Then("the \"Match Candidate\" button should be visible and accessible")
-    public void theMatchCandidateButtonShouldBeVisibleAndAccessible(DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps().getFirst();
-        boolean isVisible = postJobPage.matchCandidateButtonIsVisible(data.get("jobName"));
-        Assert.assertTrue(isVisible, "The 'Match Candidate' button is not present given the job name");
+    public void theMatchCandidateButtonShouldBeVisibleAndAccessible() {
+        boolean isVisible = postJobPage.matchCandidateButtonIsVisible();
+        Assert.assertTrue(isVisible, "The 'Match Candidate' button are not present");
     }
 
     @When("the user clicks the \"Match Candidate\" button")
@@ -280,23 +279,15 @@ public class PostJobSteps {
     }
 
     @Then("the \"Match Candidate\" button should not be visible or accessible")
-    public void theMatchCandidateButtonShouldNotBeVisibleOrAccessible(DataTable dataTable) {
-        Map<String, String> data = dataTable.asMaps().getFirst();
-
+    public void theMatchCandidateButtonShouldNotBeVisibleOrAccessible() {
         Assert.assertTrue(postJobPage.postJobButtonIsVisible(), "The 'Post Job' button is present");
-
-        boolean isVisible = postJobPage.matchCandidateButtonIsVisible(data.get("jobName"));
-        Assert.assertFalse(isVisible, "The 'Match Candidate' button is present given the job name");
+        Assert.assertFalse(postJobPage.matchCandidateButtonIsVisible(), "The 'Match Candidate' buttons are not present");
     }
 
     @Then("the \"Update\" button should be visible and accessible")
-    public  void theUpdateButtonShouldBeVisibleAndAccessible(DataTable dataTable) {
+    public  void theUpdateButtonShouldBeVisibleAndAccessible() {
         postJobPage.waitUntilSpinnerDisappear();
-
-        Map<String, String> jobData = dataTable.asMaps().getFirst();
-
-        Assert.assertTrue(postJobPage.updateButtonIsVisible(jobData.get("jobName")),
-                "The 'Update' button is not present given the job name");
+        Assert.assertTrue(postJobPage.updateButtonIsVisible(), "The 'Update' button is not present given the job name");
     }
 
     @When("the user clicks the \"Update\" button")
@@ -327,19 +318,13 @@ public class PostJobSteps {
     public void theChangesShouldBeSuccessfullySavedAndReflected() { postJobPage.verifySuccessJobPost(); }
 
     @Then("the \"Update\" button should not be visible or accessible")
-    public void theUpdateButtonShouldNotBeVisibleOrAccessible(DataTable dataTable) {
-        Map<String,String> data = dataTable.asMaps().getFirst();
-
-        Assert.assertFalse(postJobPage.updateButtonIsVisible(data.get("jobName")),
-                "The 'Update' button is present given the job name");
+    public void theUpdateButtonShouldNotBeVisibleOrAccessible() {
+        Assert.assertFalse(postJobPage.updateButtonIsVisible(), "The 'Update' button is present given the job name");
     }
 
     @Then("the \"Delete\" button should be visible and accessible")
-    public void theDeleteButtonShouldBeVisibleAndAccessible(DataTable dataTable) {
-        Map<String,String> data = dataTable.asMaps().getFirst();
-
-        Assert.assertTrue(postJobPage.deleteButtonIsVisible(data.get("jobName")),
-                "The 'Delete' button is not present given the job name");
+    public void theDeleteButtonShouldBeVisibleAndAccessible() {
+        Assert.assertTrue(postJobPage.deleteButtonIsVisible(), "The 'Delete' button is not present given the job name");
     }
 
     @When("the user clicks the \"Delete\" button for a job")
@@ -350,21 +335,15 @@ public class PostJobSteps {
     }
 
     @And("a confirmation or success message should appear")
-    public void aConfirmationOrSuccessMessageShouldAppear(DataTable dataTable) {
-        Map<String,String> data = dataTable.asMaps().getFirst();
-
-        Assert.assertTrue(postJobPage.deleteJobModalDialogIsVisible(),
-                "The Confirmation delete job dialog is not present given the job name");
+    public void aConfirmationOrSuccessMessageShouldAppear() {
+        Assert.assertTrue(postJobPage.deleteJobModalDialogIsVisible(), "The Confirmation delete job dialog is not present given the job name");
         postJobPage.clickConfirmDeleteButton();
         Assert.assertTrue(postJobPage.successNotificationAppeared(), "The success message after deletion is not present");
     }
 
     @Then("the \"Delete\" button should not be visible or accessible")
-    public void theDeleteButtonShouldNotBeVisibleOrAccessible(DataTable dataTable) {
-        Map<String,String> data = dataTable.asMaps().getFirst();
-
-        Assert.assertFalse(postJobPage.deleteButtonIsVisible(data.get("jobName")),
-                "The 'Delete' button is present given the job name");
+    public void theDeleteButtonShouldNotBeVisibleOrAccessible() {
+        Assert.assertFalse(postJobPage.deleteButtonIsVisible(), "The 'Delete' button is present given the job name");
     }
 
 

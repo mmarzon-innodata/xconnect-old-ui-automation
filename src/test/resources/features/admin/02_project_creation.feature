@@ -8,7 +8,7 @@ Feature: Project Creation Feature
     Given logged-in user as 'admin'
     When I am in the Project Creation page
 
-  @admin
+  @admin @new_project
   Scenario Outline: Verify that the user can add new project
     And I click the New Project button
     Then I enter the project details
@@ -29,7 +29,7 @@ Feature: Project Creation Feature
       |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
       |SQA01      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
 
-    @admin
+    @admin @duplicate_project
     Scenario Outline: Verify that the user cannot add duplicate project
       And I click the New Project button
       Then I enter the project details
@@ -46,7 +46,7 @@ Feature: Project Creation Feature
         |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
         |SQA01      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
 
-      @admin
+      @admin @update_project
       Scenario Outline: Verify that the user can update the project
         Then I search the project code
           |projectCode|
@@ -71,7 +71,7 @@ Feature: Project Creation Feature
 
 
 
-    @admin
+    @admin @delete_project
     Scenario Outline: Verify that the user can delete project creation
       Then I search the project code
       |projectCode|

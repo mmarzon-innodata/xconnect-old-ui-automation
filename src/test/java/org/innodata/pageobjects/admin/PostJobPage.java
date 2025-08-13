@@ -9,6 +9,10 @@ import org.testng.Assert;
 import java.time.Duration;
 
 public class PostJobPage extends BasePage {
+    private final By matchCandidateButtons = By.xpath("//div[@id='ActiveJobs']//button[contains(@onclick, 'DisplayMatch')]");
+    private final By updateButtons = By.xpath("//div[@id='ActiveJobs']//button[contains(@onclick, 'showUpdateModal')]");
+    private final By deleteButtons = By.xpath("//div[@id='ActiveJobs']//button[contains(@onclick, 'showDeleteModal')]");
+
     // Job Details
     private final By jobNameTextBox = By.id("JobName");
     private final By projectCodeTextBox = By.id("ProjectCode");
@@ -352,11 +356,11 @@ public class PostJobPage extends BasePage {
     * Match Update Delete and other scenarios
     * */
 
-    public boolean matchCandidateButtonIsVisible(String jobName) { return isElementVisible(matchCandidate(jobName)); }
+    public boolean matchCandidateButtonIsVisible() { return isElementVisible(matchCandidateButtons); }
 
-    public boolean updateButtonIsVisible(String jobName) { return isElementVisible(updateButton(jobName)); }
+    public boolean updateButtonIsVisible() { return isElementVisible(updateButtons); }
 
-    public boolean deleteButtonIsVisible(String jobName) { return isElementVisible(deleteButton(jobName)); }
+    public boolean deleteButtonIsVisible() { return isElementVisible(deleteButtons); }
 
     public void clickTheMatchCandidateButton(String jobName) { click(matchCandidate(jobName));}
 

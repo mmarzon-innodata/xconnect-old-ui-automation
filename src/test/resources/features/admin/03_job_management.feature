@@ -11,53 +11,53 @@ Feature: Job Management Feature
   Background:
     Given logged-in user as 'admin'
     And the user has access to the Job Management functionality
-      |adminEmail|accessRight|
-      |j3d@innodata.com|JobManagement|
+      | adminEmail       | accessRight   |
+      | j3d@innodata.com | JobManagement |
 
   @admin @post_job
   Scenario: Verify that a user with "Post Job" access can access and use the Post Job functionality
     When I am in the Job Management page
     And I click Post Job button
     Then I enter the job details
-    |jobName|projectCode|jobType|jobDescription|jobOverview|
-    |SQA Tester 08|SQA TEST 03|Ongoing|The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards.|We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users.|
+      | jobName       | projectCode | jobType | jobDescription                                                                                                                      | jobOverview                                                                                                                                                      |
+      | SQA Tester 08 | SQA TEST 03 | Ongoing | The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards. | We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users. |
     Then I enter preference details
-    |numOfHeads|dueDate|paymentModel|rateInUSD|weeklyLimit|durationInDays|experienceLevel|workSched|
-    |5|8/30/2025|Fixed|10|15 hours/week|7|Beginner|Flexible|
+      | numOfHeads | dueDate   | paymentModel | rateInUSD | weeklyLimit   | durationInDays | experienceLevel | workSched |
+      | 5          | 8/30/2025 | Fixed        | 10        | 15 hours/week | 7              | Beginner        | Flexible  |
     And I enter education details
-    |levelAttained|course|
-    |Phd|Computer Science|
+      | levelAttained | course           |
+      | Phd           | Computer Science |
     Then I enter skills
-    |skillsProficiency|skills|
-    |Beginner         |Unit Testing|
-    |Expert           |Integration Testing|
+      | skillsProficiency | skills              |
+      | Beginner          | Unit Testing        |
+      | Expert            | Integration Testing |
     Then I select location
-    |location|
-    |Philippines|
+      | location    |
+      | Philippines |
     Then I enter language and proficiency
-    |language|proficiency|
-    |English|Advanced|
+      | language | proficiency |
+      | English  | Advanced    |
     And I select assessment name
-    |assessmentName|
-    |Testing|
+      | assessmentName |
+      | Testing        |
     Then I enter tools
-    |appName|link|
-    |Sample App|sample link|
+      | appName    | link        |
+      | Sample App | sample link |
     And I select interviewer
-    |interviewerName|
-    |Abegail Minoza|
-    |Lyca Alien Roslinda|
+      | interviewerName     |
+      | Abegail Minoza      |
+      | Lyca Alien Roslinda |
     Then I select a contract approver
-    |contractApproverName|
-    |Marvin Marzon|
+      | contractApproverName |
+      | Marvin Marzon        |
     Then I save the job
     And I should see a success message after posting the job
 
   @admin @access_post_job
   Scenario: Verify that a user without "Post Job" access cannot view or access the Post Job functionality
     Then the user is logged in without Job Post access
-      |adminEmail|accessRight|
-      |j3d@innodata.com|Job-Post|
+      | adminEmail       | accessRight |
+      | j3d@innodata.com | Job-Post    |
     When the user navigates to the main menu
     Then the 'Post A Job' navigation is clicked
     And the 'Post Job' button should not be visible or accessible
@@ -66,72 +66,57 @@ Feature: Job Management Feature
   Scenario: Verify that a user with "Match Candidate" access can access and use the Match Candidate functionality
     And the user navigates to the Job Management menu
     Then the "Match Candidate" button should be visible and accessible
-      |jobName|
-      |SQA Tester|
     When the user clicks the "Match Candidate" button
-      |jobName|
-      |SQA Tester|
+      | jobName    |
+      | SQA Tester |
     Then the Match Candidate page should be displayed
 
   @admin @access_match_candidate
   Scenario: Verify that a user without "Match Candidate" access cannot view or access the Match Candidate functionality
     Then the user is logged in without Match Candidate access
-      |adminEmail|accessRight|
-      |j3d@innodata.com|Job-Match|
+      | adminEmail       | accessRight |
+      | j3d@innodata.com | Job-Match   |
     When the 'Post A Job' navigation is clicked
     Then the "Match Candidate" button should not be visible or accessible
-      |jobName|
-      |SQA Tester|
 
   @admin @access_update_job
   Scenario: Verify that a user with the "Update Job" access right can see and use the Update functionality
     And the user navigates to the Job Management menu
     Then the "Update" button should be visible and accessible
-      |jobName|
-      |SQA Tester|
     When the user clicks the "Update" button
-      |jobName|
-      |SQA Tester|
+      | jobName    |
+      | SQA Tester |
     And updates the job fields
-      |jobName   |projectCode |jobType|jobDescription                                                                                         |jobOverview                                                                                                                              |
-      |SQA Tester|SQATEST_02  |Ongoing|The SQA Tester is responsible for executing test cases, logging defects, and validating fixes to ensure software quality.|We're looking for a detail-oriented SQA Tester to ensure high-quality software delivery through thorough validation and defect tracking.|
+      | jobName    | projectCode | jobType | jobDescription                                                                                                            | jobOverview                                                                                                                              |
+      | SQA Tester | SQATEST_02  | Ongoing | The SQA Tester is responsible for executing test cases, logging defects, and validating fixes to ensure software quality. | We're looking for a detail-oriented SQA Tester to ensure high-quality software delivery through thorough validation and defect tracking. |
     And clicks the save button
     Then the changes should be successfully saved and reflected
 
   @admin @access_update_job
   Scenario: Verify that a user without the "Update Job" access right cannot see or use the Update functionality
     And the user does not have "Update Job" access rights
-      |adminEmail|accessRight|
-      |j3d@innodata.com|Job-Update|
+      | adminEmail       | accessRight |
+      | j3d@innodata.com | Job-Update  |
     When the user navigates to the Job Management menu
     Then the "Update" button should not be visible or accessible
-      |jobName|
-      |SQA Tester|
 
   @admin @access_delete_job
   Scenario: Verify that a user with the "Delete Job" access right can see and use the Delete functionality
     And the user navigates to the Job Management menu
     Then the "Delete" button should be visible and accessible
-      |jobName|
-      |SQA Tester|
     When the user clicks the "Delete" button for a job
-      |jobName|
-      |SQA Tester|
+      | jobName    |
+      | SQA Tester |
     And a confirmation or success message should appear
-      |jobName|
-      |SQA Tester|
 #    Then the job should be successfully deleted
 
   @admin @access_delete_job
   Scenario: Verify that a user without the "Delete Job" access right cannot see or use the Delete functionality
     And the user does not have "Delete Job" access
-      |adminEmail|accessRight|
-      |j3d@innodata.com|Job-Delete|
+      | adminEmail       | accessRight |
+      | j3d@innodata.com | Job-Delete  |
     When the user navigates to the Job Management menu
     Then the "Delete" button should not be visible or accessible
-      |jobName|
-      |SQA Tester|
-
 
 #  Scenario: Verify that a user with the "Job Hold" access right can access and use the "Hold" functionality
 #    And the user navigates to the Job Management menu
