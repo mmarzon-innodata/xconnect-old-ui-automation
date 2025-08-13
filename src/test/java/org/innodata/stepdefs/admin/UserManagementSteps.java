@@ -21,11 +21,9 @@ import java.util.stream.Collectors;
 public class UserManagementSteps {
     private final LandingPage landingPage;
     private final UserManagementPage userManagementPage;
-    private final PostJobPage postJobPage;
 
     public UserManagementSteps() {
         this.landingPage = new LandingPage();
-        this.postJobPage = new PostJobPage();
         this.userManagementPage = new UserManagementPage();
     }
 
@@ -44,7 +42,7 @@ public class UserManagementSteps {
         singleAccessRightSelection(dataTable);
     }
 
-    @When("the user has access to the User Management functionality")
+    @When("the user has access to the Task Management functionality")
     public void theUserHasAccessToTheUserManagementFunctionality(DataTable dataTable) {
         singleAccessRightSelection(dataTable);
     }

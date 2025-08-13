@@ -10,7 +10,14 @@ public class TaskManagementPage extends BasePage {
     private final By taskSubNav = By.xpath("//li[contains(@class, 'nav-item') and contains(@style, 'display:inline')]/a[contains(@href, 'TaskManagement')]");
 
     private final By createTaskButton = By.xpath("//buton[@onclick='showAddTask()']");
+    private final By createTaskModal = By.xpath("(//div[@class='modal-content'])[2]");
     private final By addNewTaskModal = By.xpath("//div[@class='modal fade show' and @id='modal-Task' and contains(@style, 'display: block;')]//div[@class='modal-content']");
+
+    private final By projectCodeSelect = By.id("projectSelect");
+    private final By jobCodeSelect = By.id("jobSelect");
+    private final By taskDescriptionTextArea = By.name("TaskDescription");
+    private final By createTaskSaveButton = By.xpath("(//button[text()='Save'])[2]");
+    private final By successfulTaskMessage = By.xpath("//div[contains(text(), 'task(s) added successfully')]");
 
     private final By forPaymentVerificationTab = By.id("custom-content-above-payment-tab");
     private final By viewInvoiceButton = By.xpath("//button[@class='btn btn-primary pull-right' and text()='View Invoice']");
@@ -18,6 +25,11 @@ public class TaskManagementPage extends BasePage {
     private final By completedTab = By.xpath("(//a[@id='custom-content-above-profile-tab'])[1]");
     private final By completedApproveButton = By.id("approveSelectedBtn");
     private final By forPaymentVerificationApproveButton = By.xpath("(//button[@class='btn btn-success pull-right' and text()='Approve'])[2]");
+
+    private By selectFreelancer(String freelancerName) {
+        String checkboxXpath = String.format("//div[@id='freelancerCheckboxContainer']//label[normalize-space()='%s']/preceding-sibling::input[@type='checkbox']", freelancerName);
+        return By.xpath(checkboxXpath);
+    }
 
     public void taskNavigationVisible(boolean isExpectedVisible) {
         hoverOverElement(taskAndProjectMainNav);
@@ -78,6 +90,20 @@ public class TaskManagementPage extends BasePage {
             Assert.assertFalse(isElementVisible(forPaymentVerificationApproveButton),
                     "The approve button of for payment verification is present");
         }
+    }
+
+    public void setCreateTask(String projectCode, String jobCode, String taskDescription, String freelancerName) {
+        hoverOverElement(createTaskButton);
+        click(createTaskButton);
+
+        waitForElementsVisibility(createTaskModal);
+        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
+        selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
+        enterText(taskDescriptionTextArea, taskDescription);
+        click(selectFreelancer(freelancerName));
+
+        click(createTaskSaveButton);
+        Assert.assertTrue(isElementVisible(successfulTaskMessage), "The success message is not present");
     }
 
 }

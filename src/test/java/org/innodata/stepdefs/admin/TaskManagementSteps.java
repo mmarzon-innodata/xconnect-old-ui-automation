@@ -1,10 +1,14 @@
 package org.innodata.stepdefs.admin;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.cucumber.java.it.Ma;
 import org.innodata.pageobjects.LandingPage;
 import org.innodata.pageobjects.admin.TaskManagementPage;
+
+import java.util.Map;
 
 public class TaskManagementSteps {
     private final LandingPage landingPage;
@@ -68,5 +72,17 @@ public class TaskManagementSteps {
     @Then("the \"Task Management - Approve Payment\" button should not be visible")
     public void theTaskManagementApprovePaymentButtonShouldNotBeVisible() {
         taskManagementPage.forPaymentVerificationApproveButtonVisible(false);
+    }
+
+    @And("create a task for a specific user")
+    public void createATaskForASpecificUser(DataTable dataTable) {
+        Map<String, String> taskData = dataTable.asMaps().getFirst();
+
+        String projectCode = taskData.get("projectCode");
+        String jobName = taskData.get("jobName");
+        String taskDescription = taskData.get("taskDescription");
+        String freelancerName = taskData.get("freelancerName");
+
+        taskManagementPage.setCreateTask(projectCode, jobName, taskDescription, freelancerName);
     }
 }
