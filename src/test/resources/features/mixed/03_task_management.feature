@@ -10,7 +10,7 @@ Feature: Access Rights for Task Management Feature
 
   Background:
     Given logged-in user as 'admin'
-    When the user has access to the User Management functionality
+    When the user has access to the Task Management functionality
       |adminEmail|accessRight|
       |j3d@innodata.com|TaskManagement|
 
