@@ -11,7 +11,10 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
 
+import java.io.File;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.logging.Level;
 
 public class DriverFactory {
@@ -87,6 +90,12 @@ public class DriverFactory {
                 System.out.println("🌐 Initializing Chrome driver");
                 WebDriverManager.chromedriver().setup();
                 ChromeOptions chromeOptions = createChromeOptions();
+                Map<String, Object> prefs = new HashMap<>();
+                prefs.put("download.default_directory", System.getProperty("user.home") + File.separator + "Downloads");
+                prefs.put("download.prompt_for_download", false);
+                prefs.put("download.directory_upgrade", true);
+                prefs.put("safebrowsing.enabled", true);
+                chromeOptions.setExperimentalOption("prefs", prefs);
                 driver = new ChromeDriver(chromeOptions);
                 System.out.println("✅ Chrome driver created successfully");
                 break;

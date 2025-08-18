@@ -3,10 +3,15 @@ package org.innodata.pageobjects.admin;
 import org.innodata.pageobjects.BasePage;
 import org.innodata.utils.TestConfigManager;
 import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class PostJobPage extends BasePage {
     private final By matchCandidateButtons = By.xpath("//div[@id='ActiveJobs']//button[contains(@onclick, 'DisplayMatch')]");
@@ -40,6 +45,7 @@ public class PostJobPage extends BasePage {
     private final By toolsTab = By.xpath("(//ul[@class='nav nav-tabs']//li[@class='nav-item'])[10]");
     private final By interviewerTab = By.xpath("//ul[@class='nav nav-tabs']//a[contains(@href, '#custom-content-Interviewer')]");
     private final By contractTab = By.xpath("(//ul[@class='nav nav-tabs']//li[@class='nav-item'])[12]");
+    private final By contractExhibitTab = By.id("inner-exhibit-tab");
 
     // Education
     private final By selectLevelAttained = By.id("LevelAttained");
@@ -155,6 +161,62 @@ public class PostJobPage extends BasePage {
         return By.xpath(deleteButtonXpath);
     }
 
+    public void activateSummernoteEditorByExactPlaceholder(String placeholder) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+
+        // Locate the <i> element containing the exact placeholder text
+        WebElement placeholderElement = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class,'note-editable') and contains(@class,'card-block')]//i[normalize-space(text())='" + placeholder + "']")
+        ));
+
+        // Click the editable area (parent div) to activate Summernote
+        WebElement editableArea = placeholderElement.findElement(By.xpath("./ancestor::div[contains(@class,'note-editable')]"));
+        editableArea.click();
+
+        // Ensure it becomes active
+        wait.until(ExpectedConditions.elementToBeClickable(editableArea));
+        new Actions(driver).moveToElement(editableArea).click().perform();
+    }
+
+    public void replaceExactSummernotePlaceholder(String placeholder, String replacement) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+
+        // Locate the exact <i> placeholder element
+        WebElement placeholderElement = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//div[contains(@class,'note-editable') and contains(@class,'card-block')]//i[normalize-space(text())='" + placeholder + "']")
+        ));
+
+        // Click the placeholder so Summernote focuses there
+        new Actions(driver)
+                .moveToElement(placeholderElement)
+                .click()
+                .pause(Duration.ofMillis(200)) // slight pause so Summernote registers the focus
+                .perform();
+
+        // Now replace its content via JavaScript
+        String script = """
+        const node = arguments[0];
+        const replacement = arguments[1];
+        
+        // Place cursor in the node
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        
+        // Replace text
+        node.innerHTML = replacement;
+
+        // Notify Summernote that content changed
+        const editable = node.closest('.note-editable');
+        editable.dispatchEvent(new Event('input', { bubbles: true }));
+        editable.dispatchEvent(new Event('change', { bubbles: true }));
+    """;
+
+        ((JavascriptExecutor) driver).executeScript(script, placeholderElement, replacement);
+    }
+
     // ======= Navigation Methods =======
 
     public void navigateToJobManagement() { navigateTo(TestConfigManager.getUrl() + "/mainindex");}
@@ -177,6 +239,7 @@ public class PostJobPage extends BasePage {
     public void navigateToToolsTab() { click(toolsTab); }
     public void navigateToInterviewerTab() { click(interviewerTab); }
     public void navigateToContractTab() { click(contractTab); }
+    public void navigateToContractExhibitTab() { click(contractExhibitTab); }
 
     // ======= Data Entry Methods =======
 
@@ -245,6 +308,14 @@ public class PostJobPage extends BasePage {
         selectDropdownByTextWithinLocator(selectApproverName, contractApproverName);
         click(approverAddBtn);
     }
+
+    public void addContractExhibit(String descHtml, String deliverablesHtml, String feeHtml, String materialsHtml) {
+        replaceExactSummernotePlaceholder("[insert description of the Services]", descHtml);
+        replaceExactSummernotePlaceholder("[insert list of deliverables and final delivery date]", deliverablesHtml);
+        replaceExactSummernotePlaceholder("[insert per unit price, or lump sum for project]", feeHtml);
+        replaceExactSummernotePlaceholder("[List materials, if any, or write \"None\"]", materialsHtml);
+    }
+
 
     // ======= Validation / Wait Methods =======
     public void waitUntilSpinnerDisappear() { waitForElementInvisibility(spinnerDiv); }

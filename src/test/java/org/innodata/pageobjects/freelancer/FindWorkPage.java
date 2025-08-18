@@ -211,7 +211,7 @@ public class FindWorkPage extends BasePage {
         List<WebElement> projectNamesList = waitForElementsVisibility(currentProjectNames);
 
         List<String> actualProjects = projectNamesList.stream()
-                .map(el -> el.getText().trim())
+                .map(el -> el.getText().trim().split("\\s*-\\s*", 2)[1]) // split into 2 parts, get second part
                 .toList();
 
         Set<String> expectedSet = new HashSet<>(expectedProjects);

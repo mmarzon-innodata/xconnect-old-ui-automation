@@ -26,6 +26,7 @@ public class UserManagementPage extends BasePage {
     private final By firstNameInput = By.id("FirstName");
     private final By lastNameInput = By.id("LastName");
     private final By positionTitleInput = By.id("PositionTitle");
+    private final By locationSelect = By.id("ContractLocation");
     private final By emailAddressInput = By.id("UserName");
     private final By passwordInput = By.id("Password");
     private final By confirmPasswordInput = By.id("ConfirmPassword");
@@ -210,12 +211,13 @@ public class UserManagementPage extends BasePage {
         Assert.assertTrue(isElementVisible(addUserModal), "The add user modal dialog is not present");
     }
 
-    public void setAddUserInformation(String firstName, String lastName, String positionTitle,
+    public void setAddUserInformation(String firstName, String lastName, String positionTitle, String location,
                                       String emailAddress, String password, String userType, String photo) {
         try {
             enterText(firstNameInput, firstName);
             enterText(lastNameInput, lastName);
             enterText(positionTitleInput, positionTitle);
+            selectDropdownByVisibleText(locationSelect, location);
             enterText(emailAddressInput, emailAddress);
             enterText(passwordInput, password);
             enterText(confirmPasswordInput, password);

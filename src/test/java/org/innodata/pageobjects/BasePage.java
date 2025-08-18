@@ -123,6 +123,10 @@ public abstract class BasePage {
         fileUtils.assertDownloadedFileContainsTexts(expectedPrefix, expectedTexts, extension);
     }
 
+    protected void assertDownloadedExcelContainsTexts(String expectedPrefix, List<String> expectedTexts, String extension) {
+        fileUtils.assertDownloadedExcelContainsTexts(expectedPrefix, expectedTexts, extension);
+    }
+
     protected void enterTextByPasting(By locator, String textToPaste) {
         fileUtils.enterTextByPasting(locator, textToPaste);
     }

@@ -29,7 +29,7 @@ Feature: Access Rights for Resource Pool Feature
     Then the "Resource Pool" menu should not be visible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Assessment|
+      |j3d@innodata.com|ResourcePool|
 
   @admin @access_for_assessment
   Scenario Outline: Verify that a user without "For Assessment" access cannot view or access the functionality
@@ -42,7 +42,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Assessment|TestUser           |Automation        |SQA Tester 08|
+      |j3d@innodata.com|Assessment|Marvin           |Marzon        |SQA Tester 10|
 
   @admin @access_for_assessment
   Scenario Outline: Verify that a user with the "For Assessment" access right can access and use the "For Assessment" functionality
@@ -52,7 +52,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |TestUser           |Automation        |SQA Tester 08|
+      |Marvin          |Marzon       |SQA Tester 10|
 
   @admin @access_hire
   Scenario Outline: Verify that a user with the "Resource Pool - Hire" access right can access and use the "Hire" functionality
@@ -62,7 +62,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |TestUser           |Automation        |SQA Tester 08|
+      |Marvin           |Marzon        |SQA Tester 10|
 
   @admin @access_hire
   Scenario Outline: Verify that a user without "Resource Pool - Hire" access cannot view or access the functionality
@@ -75,7 +75,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Hire|TestUser           |Automation        |SQA Tester 08|
+      |j3d@innodata.com|Resource-Hire|Marvin           |Marzon        |SQA Tester 10|
 
   @admin @access_decline
   Scenario Outline: Verify that a user with the "Resource Pool - Decline" access right can access and use the "Decline" functionality
@@ -85,7 +85,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |TestUser           |Automation        |SQA Tester 08|
+      |Marvin           |Marzon        |SQA Tester 10|
 
   @admin @access_decline
   Scenario Outline: Verify that a user without "Resource Pool - Decline" access cannot view or access the functionality
@@ -98,7 +98,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Decline|TestUser           |Automation        |SQA Tester 08|
+      |j3d@innodata.com|Resource-Decline|Marvin           |Marzon       |SQA Tester 10|
 
 #  @admin @auto_decline
 #  Scenario: Verify that a user with the "Resource Pool - Auto-Decline" access right can access and use the "Auto-Decline" functionality
@@ -120,7 +120,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |Chris           |benasa        |Software Engineer|
+      |Marvin           |Marzon        |Software Engineer|
 
   @admin @access_for_interview
   Scenario Outline: Verify that a user without "Resource Pool - Interview" access cannot view or access the functionality

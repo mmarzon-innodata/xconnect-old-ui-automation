@@ -43,6 +43,11 @@ public class UserManagementSteps {
     }
 
     @When("the user has access to the Task Management functionality")
+    public void theUserHasAccessToTheTaskManagementFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
+    @When("the user has access to the User Management functionality")
     public void theUserHasAccessToTheUserManagementFunctionality(DataTable dataTable) {
         singleAccessRightSelection(dataTable);
     }
@@ -268,13 +273,14 @@ public class UserManagementSteps {
         String firstName = userData.get("firstName");
         String lastName = userData.get("lastName");
         String positionTitle = userData.get("positionTitle");
+        String location = userData.get("location");
         String emailAddress = userData.get("emailAddress");
         String password = userData.get("password");
         String userType = userData.get("userType").toUpperCase();
         String photo = userData.get("photo");
 
         userManagementPage.setAddUserInformation(
-                firstName, lastName, positionTitle, emailAddress, password, userType, photo);
+                firstName, lastName, positionTitle, location, emailAddress, password, userType, photo);
     }
 
     @And("the photo and e-signature should be uploaded successfully")
@@ -300,13 +306,14 @@ public class UserManagementSteps {
         String firstName = userData.get("firstName");
         String lastName = userData.get("lastName");
         String positionTitle = userData.get("positionTitle");
+        String location = userData.get("location");
         String emailAddress = userData.get("emailAddress");
         String password = userData.get("password");
         String userType = userData.get("userType").toUpperCase();
         String photo = userData.get("photo");
 
         userManagementPage.setAddUserInformation(
-                firstName, lastName, positionTitle, emailAddress, password, userType, photo);
+                firstName, lastName, positionTitle, location, emailAddress, password, userType, photo);
         Assert.assertTrue(userManagementPage.successOnSaveIsVisible(),
                 "The success message is not present on saving user");
     }
