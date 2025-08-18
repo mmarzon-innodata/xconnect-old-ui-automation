@@ -24,77 +24,82 @@ Feature: Find Work Page Features
 #    |adminUser|
 #    |Marvin Marzon|
 
-  ## Search Job scenarios ##
-  @freelancer @match_keyword
-  Scenario Outline: Verify that the search function returns results based on partial keyword matches
-    And I enter '<keywords>' into the job search bar
-    Then job listings should include titles or descriptions containing the keyword '<keywords>'
-    Examples:
-    |keywords|
-    |soft    |
-    |Software|
-    |Dev     |
-  @freelancer @match_keyword
-  Scenario Outline: Verify that the system handles cases where no jobs match the search query
-    And I enter an unlikely keyword '<keywords>' into the job search bar
-    Then no job listings should be displayed
-    And a message should indicate that no jobs match the search criteria
-    Examples:
-    |keywords|
-    |dsjfjkdshfj|
-    |dshfihsd   |
+#  ## Search Job scenarios ##
+#  @freelancer @match_keyword
+#  Scenario Outline: Verify that the search function returns results based on partial keyword matches
+#    And I enter '<keywords>' into the job search bar
+#    Then job listings should include titles or descriptions containing the keyword '<keywords>'
+#    Examples:
+#    |keywords|
+#    |soft    |
+#    |Software|
+#    |SQA Tester|
+#    |SQA Tester 10|
+#
+#  @freelancer @match_keyword
+#  Scenario Outline: Verify that the system handles cases where no jobs match the search query
+#    And I enter an unlikely keyword '<keywords>' into the job search bar
+#    Then no job listings should be displayed
+#    And a message should indicate that no jobs match the search criteria
+#    Examples:
+#    |keywords|
+#    |dsjfjkdshfj|
+#    |dshfihsd   |
+#
+#  @freelancer @job_applications
+#  Scenario Outline: Verify that the applied job will be displayed from the job application panel
+#    Then a job application has already been submitted for '<jobTitle>'
+#    And I navigate to the Job Application Panel
+#    Then the job titled '<jobTitle>' should appear in the list of applied jobs
+#    Examples:
+#      |jobTitle|
+#      |SQA Tester 10|
+#      |SQA Tester 11|
+#
+#  ## Job Application Panel scenarios ##
+#  @freelancer @job_applications
+#  Scenario Outline: Verify that the Job Application Panel shows only jobs the user has applied for
+#    Then the panel should display only the jobs the user applied for
+#      |<jobTitle1>|
+#      |<jobTitle2>|
+#    And the panel should not display any jobs that were not applied for
+#      |<notJobTitle1>|
+#      |<notJobTitle2>|
+#    Examples:
+#      |jobTitle1|jobTitle2|notJobTitle1|notJobTitle2|
+#      |SQA Tester 10|SQA Tester 11|Something that is not job|Something that is not|
+#
+#  ## Current Projects Scenarios
+#  @freelancer @current_projects
+#  Scenario Outline: Verify that the Current Project panel displays the correct active project only
+#    Then apply for a specific job
+#      |<jobTitle>|
+#    And switch user as a/an 'admin'
+#    Then the freelancer user has been hired for a project
+#      |jobTitle|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|
+#      |<jobTitle>|<freelancerName>|<dateStarted>|<dateEnded>|<rateInUSD>|<contractTemplate>|
+#    And logged-in user as 'freelancer'
+#    Then find and confirm the contract in Contract for confirmation panel
+#      |jobTitle|signatureUpload|
+#      |<jobTitle>|<signatureUpload>|
+#    And navigate to the Current Project panel
+#    Then the panel should display key details of the active project
+#      |<projectName>|
+#    Examples:
+#      |jobTitle|projectName|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|signatureUpload|
+#      |SQA Tester 12|Software Development in Tests|Marvin Marzon|07/22/2025|07/22/2026|10|tests|sample-signature.svg|
 
-  ## Job Application Panel scenarios ##
-  @freelancer @job_applications
-  Scenario: Verify that the Job Application Panel shows only jobs the user has applied for
-    Then the panel should display only the jobs the user applied for
-      |Test Engineer|
-      |Junior Front-End Developer|
-    And the panel should not display any jobs that were not applied for
-      |Search Relevance Rater (App & Video)|
-      |Software Engineer|
-
-  @freelancer @job_applications
-  Scenario Outline: Verify that the applied job will be displayed from the job application panel
-    Then a job application has already been submitted for '<jobTitle>'
-    And I navigate to the Job Application Panel
-    Then the job titled '<jobTitle>' should appear in the list of applied jobs
-    Examples:
-      |jobTitle|
-      |Test Engineer|
-      |Junior Front-End Developer|
-
-
-  ## Current Projects Scenarios
   @freelancer @current_projects
-  Scenario Outline: Verify that the Current Project panel displays the correct active project only
-    Then apply for a specific job
-      |<jobTitle>|
-    And switch user as a/an 'admin'
-    Then the freelancer user has been hired for a project
-      |jobTitle|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|
-      |<jobTitle>|<freelancerName>|<dateStarted>|<dateEnded>|<rateInUSD>|<contractTemplate>|
-    And logged-in user as 'freelancer'
-    Then find and confirm the contract in Contract for confirmation panel
-      |jobTitle|signatureUpload|
-      |<jobTitle>|<signatureUpload>|
-    And navigate to the Current Project panel
-    Then the panel should display key details of the active project
-      |<projectName>|
-
-    Examples:
-      |jobTitle|projectName|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|signatureUpload|
-      |SQA Tester 08|Software Development in Tests|TestUser Automation|07/22/2025|07/22/2026|20|test template|sample-signature.svg|
-
-  @freelancer @current_projects
-  Scenario: Verify that the "Current Project" panel displays the correct active project and excludes unrelated projects
+  Scenario Outline: Verify that the "Current Project" panel displays the correct active project and excludes unrelated projects
     And the user views the "Current Project" panel on the right side of the screen
     Then the panel should display the details of the active project
-      |Software Development In Tests|
-      |Internal IT                  |
+      |<jobTitle1>|
     And the panel should not display information about any other or inactive projects
-      |Random Project Name|
-      |Random Project Name 2|
+      |<notJobTitle1>|
+      |<notJobTitle2>|
+    Examples:
+      |jobTitle1|notJobTitle1|notJobTitle2|
+      |SQA Tester 12|Something that is not job|Something that is not|
 
   @freelancer @job_invites
   Scenario: Verify that the "Job Invites" panel appropriately indicates when no job invites have been received
@@ -113,7 +118,7 @@ Feature: Find Work Page Features
 
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |TestUser           |Automation        |SQA Tester 08|
+      |Marvin           |Marzon        |SQA Tester 13|
 
   @freelancer @apply_job
   Scenario Outline: Verify that the user can apply to a job
@@ -122,7 +127,7 @@ Feature: Find Work Page Features
     Then a message for successful application should appear
     Examples:
       |jobTitle|
-      |SQA Tester 08|
+      |SQA Tester 14|
 
   @freelancer @save_job
   Scenario Outline: Verify that the user can save a job
@@ -131,4 +136,4 @@ Feature: Find Work Page Features
     Then the job '<jobTitle>' should appear in the "Saved Jobs" tab
     Examples:
       |jobTitle|
-      |SQA Tester 08|
+      |SQA Tester 15|

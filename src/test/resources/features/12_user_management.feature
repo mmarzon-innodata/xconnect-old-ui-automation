@@ -87,12 +87,12 @@ Feature: Access Rights for User Management Feature
   Scenario Outline: Verify that the user is able to upload photo and e-Signature
     Then the user is on the "Add User" page under User Management
     When the user selects a file for photo and signature
-      |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
-      |<firstName>|<lastName>|<positionTitle>|<emailAddress>|<password>|<userType>|<photo>|
+      |firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
+      |<firstName>|<lastName>|<positionTitle>|<location>|<emailAddress>|<password>|<userType>|<photo>|
     And the photo and e-signature should be uploaded successfully
     Examples:
-      |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
-      |SampleUser|Sample |Test Automation|sample12345@samle.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+      |firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
+      |SampleUser|Sample |Test Automation|Others|sample12345@samle.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
   # Update Added User Details
   @admin @update_user_details
@@ -101,14 +101,14 @@ Feature: Access Rights for User Management Feature
     When the user selects a user '<oldEmailAddress>' from the list
     And clicks the "Update" of user '<oldEmailAddress>' button
     And edits and saves the details of User Management
-      |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
-      |<firstName>|<lastName>|<positionTitle>|<emailAddress>|<password>|<userType>|<photo>|
+      |firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
+      |<firstName>|<lastName>|<positionTitle>|<location>|<emailAddress>|<password>|<userType>|<photo>|
     Then the updated user details should be reflected in the user list
-      |firstName|lastName|positionTitle|emailAddress|userType|
-      |<firstName>|<lastName>|<positionTitle>|<emailAddress>|<userType>|
+      |firstName|lastName|positionTitle|location|emailAddress|userType|
+      |<firstName>|<lastName>|<positionTitle>|<location>|<emailAddress>|<userType>|
     Examples:
-      |oldEmailAddress|firstName|lastName|positionTitle|emailAddress|password|userType|photo|
-      |sample12345@example.com|SampleUser Update|Sample Updated|Test Automation Updated|sample12345@example.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+      |oldEmailAddress|firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
+      |sample12345@example.com|SampleUser Update|Sample Updated|Philippines|Test Automation Updated|sample12345@example.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
   # Set User as Inactive
   @admin @set_user_as_inactive

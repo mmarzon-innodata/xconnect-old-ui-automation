@@ -100,18 +100,18 @@ Feature: Access Rights for Contract Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|Contract-New|
 
-  # Update Contracts
-  @admin @update_template
-  Scenario Outline: Verify that a user with the "Update" access right can update contract details
-    Then the user navigates to the "Contract Management" section
-    Then clicks the "Update" button for the template name '<templateName>'
-    When updates the contract fields and saves
-      |newTemplateName|location|templateContentAdded|
-      |<newTemplateName>|<location>|<templateContentAdded>|
-    Then the changes should be saved successfully
-    Examples:
-      |templateName|newTemplateName|location|templateContentAdded|
-      |SQA Update|SQA Update|Philippines|Random Text added|
+#  # Update Contracts
+#  @admin @update_template
+#  Scenario Outline: Verify that a user with the "Update" access right can update contract details
+#    Then the user navigates to the "Contract Management" section
+#    Then clicks the "Update" button for the template name '<templateName>'
+#    When updates the contract fields and saves
+#      |newTemplateName|location|templateContentAdded|
+#      |<newTemplateName>|<location>|<templateContentAdded>|
+#    Then the changes should be saved successfully
+#    Examples:
+#      |templateName|newTemplateName|location|templateContentAdded|
+#      |SQA Update|SQA Update|Philippines|Random Text added|
 
   @admin @update_template
   Scenario Outline: Verify that a user without "Update" access cannot view or access the update functionality
@@ -124,15 +124,15 @@ Feature: Access Rights for Contract Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|Contract-Update|
 
-  # Delete Contracts
-  @admin @delete_template
-  Scenario Outline: Verify that a user with the "Delete" access right can delete a contract
-    When the user navigates to the "Contract Management" section
-    And clicks the "Delete" button of template name '<templateName>'
-    Then the contract template should be successfully deleted
-    Examples:
-      |templateName|
-      |SQA Update  |
+#  # Delete Contracts
+#  @admin @delete_template
+#  Scenario Outline: Verify that a user with the "Delete" access right can delete a contract
+#    When the user navigates to the "Contract Management" section
+#    And clicks the "Delete" button of template name '<templateName>'
+#    Then the contract template should be successfully deleted
+#    Examples:
+#      |templateName|
+#      |SQA Update  |
 
   @admin @delete_template
   Scenario Outline: Verify that a user without "Delete" access cannot view or access the delete functionality

@@ -5,7 +5,8 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/mixed/"
+                "src/test/resources/features/15_find_work.feature",
+                "src/test/resources/features/20_deliver_work.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {

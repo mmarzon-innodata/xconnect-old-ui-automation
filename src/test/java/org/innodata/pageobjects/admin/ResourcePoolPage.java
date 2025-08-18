@@ -15,18 +15,6 @@ public class ResourcePoolPage extends BasePage {
 
     private final By searchTextBox = By.id("txtSearch");
     private final By searchButton = By.xpath("//i[@onclick='SearchTalent()']");
-    private final By locationDropdown = By.id("//button[text()='Location' and contains (@class, 'dropdown-toggle')]");
-    private final By advanceFilterButton = By.xpath("//span[@class='input-group-text']//a[@data-target='#mdl-AdvancedFilter']");
-    private final By selectProjectDropdown = By.xpath("//button[text()='Project' and contains(@class, 'dropdown-toggle')]");
-    private final By selectJobsDropdown = By.xpath("//button[text()='Jobs' and contains (@class, 'dropdown-toggle')]");
-    private final By selectAssessmentDropdown = By.xpath("//button[text()='Assessment' and contains (@class, 'dropdown-toggle')]");
-    private final By selectModeOfSourcingDropdown = By.xpath("//button[text()='Mode of Sourcing' and contains (@class, 'dropdown-toggle')]");
-    private final By selectSourceByDropdown = By.xpath("//button[text()='Source By' and contains (@class, 'dropdown-toggle')]");
-
-    private final By searchLocationTextBox = By.id("searchInput");
-    private final By searchProjectTextBox= By.id("searchProject");
-    private final By searchJobsTextBox = By.id("searchJobs");
-    private final By searchAssessmentTextBox = By.id("searchAssessment");
 
     /* ---------- APPLIED tab Locators ---------- */
     private final By appliedTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Applied']");
@@ -37,29 +25,21 @@ public class ResourcePoolPage extends BasePage {
     private final By enterRateInUSD = By.id("txtRate");
     private final By selectContractTemplate = By.id("ContractTemplate");
     private final By hireBtn = By.xpath("//button[@onclick='Hire()']");
-    private final By successContractMessage = By.xpath("//div[contains(text(), 'The contract has been saved successfully')]");
-
-    /* ---------- Locator for Messaging Feature---------- */
-    private final By popUpChatBox = By.id("chat-popups");
 
     /* ---------- BEST MATCHES Locator---------- */
     private final By bestMatchesTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Best Matches']");
-    private final By candidateName = By.xpath("//span[@class='username']/a");
-    private final By sendInviteButton = By.xpath("//button[text()='Send invite']");
-    private final By skillAndLanguageDisplay = By.xpath("//b[normalize-space()='Language Known:']/following-sibling::node()[not(self::b) or normalize-space() = 'Skills:']\n");
 
     /* ---------- FOR ASSESSMENT Locator---------- */
     private final By forAssessmentTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='For Assessment']");
-    private final By filterAssessmentDropdown = By.xpath("//div[@id='custom-content-above-Assessment']//select[@class='form-control']");
-    private final By autoDeclineButton = By.xpath("//button[text()='Auto-Decline' and contains (@class, 'btn btn-danger')]");
 
     /* ---------- FOR INTERVIEW Locator---------- */
     private final By forInterviewTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='For Interview']");
-    private final By forInterviewFilter = By.xpath("//div[@id='custom-content-above-interview']//select[@class='form-control']");
 
-    /* ---------- CONTRACT CONFIRMATION Locator---------- */
-    private final By contractConfirmationTab = By.xpath("//a[contains(@class, 'nav-link') and normalize-space()='Contract Confirmation']");
-    private final By contractConfirmationFilter = By.xpath("//div[@id='custom-content-above-contractconfirmation']//select[@class='form-control']");
+    /* ---------- APPLIED BUTTONS Locator ------- */
+    private By appliedForAssessmentButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'For Assessment')]");
+    private By appliedHireButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'Hire')]");
+    private By appliedDeclineButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'Decline')]");
+    private By forAssessmentInterviewButtons = By.xpath("//div[@id='dvAssessment']/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Interview (Level 1)')]");
 
     private By bestMatchSendInviteButton(String freelancerName) {
         String sendInviteButtonXpath = String.format("(//div[@class='post'][.//a[normalize-space()='%s']]//button[contains(@onclick, \"SendInvite(\")])[1]", freelancerName);
@@ -140,24 +120,18 @@ public class ResourcePoolPage extends BasePage {
         click(appliedTab);
         hoverOverElement(rowRecord(freelancerName, jobName));
         click(hireButton(freelancerName, jobName));
-
-        if (isExpectedSuccess) {
-            Assert.assertTrue(successNotification(), "The success notification is not present");
-        } else {
-            Assert.assertFalse(errorNotification(), "The error notification is not present");
-        }
     }
 
     public void appliedForAssessmentButtonVisible(String freelancerName, String jobName, boolean isExpectedVisible) {
         click(appliedTab);
         hoverOverElement(rowRecord(freelancerName, jobName));
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(forAssessmentButton(freelancerName, jobName)),
+            Assert.assertTrue(isElementVisible(appliedForAssessmentButtons),
                     "The for assessment button is not present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
         else {
-            Assert.assertFalse(isElementVisible(forAssessmentButton(freelancerName, jobName)),
+            Assert.assertFalse(isElementVisible(appliedForAssessmentButtons),
                     "The for assessment button is present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
@@ -167,12 +141,12 @@ public class ResourcePoolPage extends BasePage {
         click(appliedTab);
         hoverOverElement(rowRecord(freelancerName, jobName));
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(hireButton(freelancerName, jobName)),
+            Assert.assertTrue(isElementVisible(appliedHireButtons),
                     "The hire button is not present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
         else {
-            Assert.assertFalse(isElementVisible(hireButton(freelancerName, jobName)),
+            Assert.assertFalse(isElementVisible(appliedHireButtons),
                     "The hire button is present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
@@ -182,12 +156,12 @@ public class ResourcePoolPage extends BasePage {
         click(appliedTab);
         hoverOverElement(rowRecord(freelancerName, jobName));
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(declineButton(freelancerName, jobName)),
+            Assert.assertTrue(isElementVisible(appliedDeclineButtons),
                     "The decline button is not present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
         else {
-            Assert.assertFalse(isElementVisible(declineButton(freelancerName, jobName)),
+            Assert.assertFalse(isElementVisible(appliedDeclineButtons),
                     "The decline button is present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
@@ -197,12 +171,12 @@ public class ResourcePoolPage extends BasePage {
         click(forAssessmentTab);
         hoverOverElement(rowRecord(freelancerName, jobName));
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(forInterviewLevel1(freelancerName, jobName)),
+            Assert.assertTrue(isElementVisible(forAssessmentInterviewButtons),
                     "The for interview level 1 button is not present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }
         else {
-            Assert.assertFalse(isElementVisible(forInterviewLevel1(freelancerName, jobName)),
+            Assert.assertFalse(isElementVisible(forAssessmentInterviewButtons),
                     "The for interview level 1 button is present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
         }

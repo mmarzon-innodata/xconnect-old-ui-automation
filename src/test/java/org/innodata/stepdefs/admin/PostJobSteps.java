@@ -6,6 +6,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.innodata.context.TestContext;
 import org.innodata.context.UserContext;
+import org.innodata.pageobjects.LandingPage;
 import org.innodata.pageobjects.admin.PostJobPage;
 import org.innodata.pageobjects.admin.UserManagementPage;
 import org.innodata.utils.Screenshot;
@@ -18,10 +19,12 @@ import java.util.Map;
 import java.util.Optional;
 
 public class PostJobSteps {
+    private final LandingPage landingPage;
     private final PostJobPage postJobPage;
 
 
     public PostJobSteps() {
+        this.landingPage = new LandingPage();
         this.postJobPage = new PostJobPage();
     }
 
@@ -239,6 +242,20 @@ public class PostJobSteps {
         softly.assertAll();
     }
 
+    @Then("I fill-in the contract exhibit")
+    public void iFillInTheContractExhibit(DataTable dataTable) {
+        postJobPage.navigateToContractExhibitTab();
+
+        Map<String, String> exhibitData = dataTable.asMaps().getFirst();
+
+        String DESC_SERVICES_PLACEHOLDER = exhibitData.get("DESC_SERVICES_PLACEHOLDER");
+        String DELIVERABLES_PLACEHOLDER = exhibitData.get("DELIVERABLES_PLACEHOLDER");
+        String FEE_SCHEDULE_PLACEHOLDER = exhibitData.get("FEE_SCHEDULE_PLACEHOLDER");
+        String MATERIALS_PLACEHOLDER = exhibitData.get("MATERIALS_PLACEHOLDER");
+
+        postJobPage.addContractExhibit(DESC_SERVICES_PLACEHOLDER, DELIVERABLES_PLACEHOLDER, FEE_SCHEDULE_PLACEHOLDER, MATERIALS_PLACEHOLDER);
+    }
+
     @Then("I save the job")
     public void iSaveTheJob() { postJobPage.clickSaveButton(); }
 
@@ -246,7 +263,7 @@ public class PostJobSteps {
     public void iShouldSeeASuccessMessageAfterPostingTheJOb() { postJobPage.verifySuccessJobPost(); }
 
     @When("the user navigates to the main menu")
-    public void theUserNavigatesToTheMainMenu() { postJobPage.navigateToMainMenu(); }
+    public void theUserNavigatesToTheMainMenu() { landingPage.navigateToMainIndex(); }
 
     @Then("the 'Post A Job' navigation is clicked")
     public void theJobManagementMenuShouldNotBeDisplayed() {
@@ -259,7 +276,7 @@ public class PostJobSteps {
     }
 
     @And("the user navigates to the Job Management menu")
-    public void theUserNavigatesToTheJobManagementMenu() { postJobPage.navigateToMainMenu(); }
+    public void theUserNavigatesToTheJobManagementMenu() { landingPage.navigateToMainIndex(); }
 
     @Then("the \"Match Candidate\" button should be visible and accessible")
     public void theMatchCandidateButtonShouldBeVisibleAndAccessible() {

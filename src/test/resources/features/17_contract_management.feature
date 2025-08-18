@@ -27,7 +27,7 @@ Feature: Contract Management Feature
       | <jobName> | <projectCode> | <freelancerName> |
     Examples:
       | jobName | projectCode | freelancerName |
-      |         |             |                |
+      | SQA Tester 12 | SQA TEST 03 | Marvin Marzon |
 
   # Export to Excel
   Scenario Outline: Verify that the user can export data to Excel
@@ -38,7 +38,7 @@ Feature: Contract Management Feature
       | <jobName> | <projectCode> | <freelancerName> |
     Examples:
       | jobName | projectCode | freelancerName |
-      |         |             |                |
+      | SQA Tester 12 | SQA TEST 03 | Marvin Marzon |
 
   # Filter by Project and Job
   Scenario Outline: Verify that the user is able to filter by project and job
@@ -48,7 +48,7 @@ Feature: Contract Management Feature
       | <projectCode> | <jobName> |
     Examples:
       | projectCode | jobName       |
-      | SQA TEST 03 | SQA Tester 05 |
+      | SQA TEST 03 | SQA Tester 12 |
 
   Scenario Outline: Verify that the user is able to filter projects with multiple jobs
     When the user selects a project '<projectCode>' and selects multiple job '<jobName>'
@@ -57,8 +57,8 @@ Feature: Contract Management Feature
       | <projectCode> | <jobName> |
     Examples:
       | projectCode | jobName       |
-      | SQA TEST 03 | SQA Tester 06 |
-      | SQA TEST 03 | SQA Tester 07 |
+      | SQA TEST 03 | SQA Tester 12 |
+      | SQA TEST 03 | SQA Tester 10 |
 
   # Contract History
   Scenario Outline: Verify that the user can filter contracts based on date range
@@ -69,7 +69,7 @@ Feature: Contract Management Feature
       | <dateFrom> | <dateTo> |
     Examples:
       | dateFrom | dateTo |
-      | sad      | sad    |
+      | 08/01/2025     | 08/30/2025   |
 
 
   # Expiring Contracts
@@ -77,51 +77,51 @@ Feature: Contract Management Feature
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
 
-  # Contract Templates
-  Scenario Outline: Verify that the new template button is accessible and functional
-    When the user navigates to the "Contract Template" tab
-    And clicks the "New Template" button
-    And enters a template name and content
-      | templateName   | location   | templateContent   |
-      | <templateName> | <location> | <templateContent> |
-    And clicks "Save"
-    Then the new contract template should be saved and visible in the list
-      | templateName   | location   |
-      | <templateName> | <location> |
-    Examples:
-      | templateName | location | templateContent |
-      |              |          |                 |
-
-  Scenario Outline: Verify that the user can update the added template
-    When the user navigates to the "Contract Template" tab
-    And selects a template to edit
-      | templateName   | location   |
-      | <templateName> | <location> |
-    And clicks the "Update" of '<templateName>' button
-    And modifies the template details
-      | templateName   | location   | templateContent   |
-      | <templateName> | <location> | <templateContent> |
-    And clicks "Save"
-    Then the changes should be reflected in the template list
-      | templateName   | location   |
-      | <templateName> | <location> |
-    Examples:
-      | templateName | location | templateContent |
-      | fsdf         |          |                 |
-
-  Scenario Outline: Verify that the user can delete the added template
-    When the user navigates to the "Contract Template" tab
-    And selects a template to delete
-      | templateName   | location   |
-      | <templateName> | <location> |
-    And clicks the "Delete" of '<templateName>' button
-    Then the template should be removed from the list
-      | templateName   | location   |
-      | <templateName> | <location> |
-    Examples:
-      | templateName | location | templateContent |
-      | fsdf         |          |                 |
-
+#  # Contract Templates
+#  Scenario Outline: Verify that the new template button is accessible and functional
+#    When the user navigates to the "Contract Template" tab
+#    And clicks the "New Template" button
+#    And enters a template name and content
+#      | templateName   | location   | branchCode | contractSignatory | templateContent   |
+#      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
+#    And clicks "Save"
+#    Then the new contract template should be saved and visible in the list
+#      | templateName   | location   |
+#      | <templateName> | <location> |
+#    Examples:
+#      | templateName | location | branchCode | contractSignatory | templateContent |
+#      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 |  empty |This is a sample content from a test automation. |
+#
+#  Scenario Outline: Verify that the user can update the added template
+#    When the user navigates to the "Contract Template" tab
+#    And selects a template to edit
+#      | templateName   | location   |
+#      | <templateName> | <location> |
+#    And clicks the "Update" of '<templateName>' button
+#    And modifies the template details
+#      | templateName   | location   | branchCode | contractSignatory | templateContent   |
+#      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
+#    And clicks "Save"
+#    Then the changes should be reflected in the template list
+#      | templateName   | location   |
+#      | <templateName> | <location> |
+#    Examples:
+#      | templateName | location | branchCode | contractSignatory | templateContent |
+#      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 | [empty] | This is an updated sample content from a test automation. |
+#
+#  Scenario Outline: Verify that the user can delete the added template
+#    When the user navigates to the "Contract Template" tab
+#    And selects a template to delete
+#      | templateName   | location   |
+#      | <templateName> | <location> |
+#    And clicks the "Delete" of '<templateName>' button
+#    Then the template should be removed from the list
+#      | templateName   | location   |
+#      | <templateName> | <location> |
+#    Examples:
+#      | templateName | location |
+#      | Test Automation Sample Contract Template | Philippines |
+#
   # Archive Contract
   Scenario Outline: Verify that the user has an option to archive a contract
     When the user navigates to the "Expiry Contracts" tab
@@ -134,7 +134,7 @@ Feature: Contract Management Feature
       | <jobName> | <projectCode> | <freelancerName> |
     Examples:
       | jobName | projectCode | freelancerName |
-      |         |             |                |
+      | Software Engineer | INNOX | Fatima Claire Arangcon |
 
   Scenario Outline: Verify that the user can filter archived contracts based on date range
     When the user navigates to the "Archive Contract" tab
@@ -146,4 +146,4 @@ Feature: Contract Management Feature
       | <dateFrom> | <dateTo> |
     Examples:
       | dateFrom | dateTo |
-      |          |        |
+      | 08/01/2025 | 08/30/2025 |

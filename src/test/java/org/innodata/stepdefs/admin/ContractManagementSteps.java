@@ -135,7 +135,7 @@ public class ContractManagementSteps {
     }
 
     @And("clicks the \"Download Contracts\" button")
-    public void clicksTheDownloadContractsButton(DataTable dataTable) {
+    public void clicksTheDownloadContractsButton(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String jobName = userData.get("jobName");
@@ -157,7 +157,7 @@ public class ContractManagementSteps {
     }
 
     @And("the downloaded file should contain relevant contract data")
-    public void theDownloadFileShouldContainRelevantContractData(DataTable dataTable) {
+    public void theDownloadFileShouldContainRelevantContractData(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String jobName = userData.get("jobName");
@@ -168,7 +168,7 @@ public class ContractManagementSteps {
     }
 
     @When("the user clicks the \"Export to Excel\" button")
-    public void theUserClicksTheExportToExcelButton() {
+    public void theUserClicksTheExportToExcelButton() throws InterruptedException {
         contractManagementPage.downloadExcelContracts();
     }
 
@@ -189,12 +189,12 @@ public class ContractManagementSteps {
     }
 
     @When("the user applies filter by selecting a project '(.+)' and a job '(.+)'$")
-    public void theUserAppliesFilterBySelectingAProjectAndAJob(String projectCode, String jobName) {
+    public void theUserAppliesFilterBySelectingAProjectAndAJob(String projectCode, String jobName) throws InterruptedException {
         contractManagementPage.filterTheJobByProject(projectCode, jobName);
     }
 
     @Then("only contracts matching the selected project and job should be displayed")
-    public void onlyContractsMatchingTheSelectedProjectAndJobShouldBeDisplayed(DataTable dataTable) {
+    public void onlyContractsMatchingTheSelectedProjectAndJobShouldBeDisplayed(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String jobName = userData.get("jobName");
@@ -204,12 +204,12 @@ public class ContractManagementSteps {
     }
 
     @When("the user selects a project '(.+)' and selects multiple job '(.+)'$")
-    public void theUserSelectsAProjectAndSelectsMultipleJob(String projectCode, String jobName) {
+    public void theUserSelectsAProjectAndSelectsMultipleJob(String projectCode, String jobName) throws InterruptedException {
         contractManagementPage.filterTheJobByProject(projectCode, jobName);
     }
 
     @Then("only contracts matching the selected project and jobs should be displayed")
-    public void onlyContractsMatchingTheSelectedProjectAndJobsShouldBeDisplayed(DataTable dataTable) {
+    public void onlyContractsMatchingTheSelectedProjectAndJobsShouldBeDisplayed(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String jobName = userData.get("jobName");
@@ -224,7 +224,7 @@ public class ContractManagementSteps {
     }
 
     @And("selects Date From '(.+)' and Date To '(.+)'$")
-    public void selectsDateFromAndDateTo(String dateFrom, String dateTo) {
+    public void selectsDateFromAndDateTo(String dateFrom, String dateTo) throws InterruptedException {
         contractManagementPage.contractHistoryByDate(dateFrom, dateTo);
     }
 
@@ -264,9 +264,11 @@ public class ContractManagementSteps {
 
         String templateName = templateData.get("templateName");
         String location = templateData.get("location");
+        String branchCode = templateData.get("branchCode");
+        String contractSignatory = templateData.get("contractSignatory");
         String templateContent = templateData.get("templateContent");
 
-        contractManagementPage.setTemplateInformation(templateName, location, templateContent);
+        contractManagementPage.setTemplateInformation(templateName, location, branchCode, contractSignatory, templateContent);
     }
 
     @And("clicks \"Save\"")
@@ -305,9 +307,11 @@ public class ContractManagementSteps {
 
         String templateName = templateData.get("templateName");
         String location = templateData.get("location");
+        String branchCode = templateData.get("branchCode");
+        String contractSignatory = templateData.get("contractSignatory");
         String templateContent = templateData.get("templateContent");
 
-        contractManagementPage.setTemplateInformation(templateName, location, templateContent);
+        contractManagementPage.setTemplateInformation(templateName, location, branchCode, contractSignatory, templateContent);
     }
 
     @Then("the changes should be reflected in the template list")

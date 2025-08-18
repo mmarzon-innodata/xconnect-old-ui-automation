@@ -5,8 +5,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
 
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -51,8 +53,8 @@ public class ContractManagementPage extends BasePage {
 
     private final By activeContractTab = By.id("custom-content-above-home-tab");
     private final By contractHistoryTab = By.id("custom-content-above-profile-tab");
-    private final By expiryContractTab = By.xpath("(//a[@id='custom-content-above-payment-tab'])[1]");
-    private final By contractTemplateTab = By.xpath("(//a[@id='custom-content-above-payment-tab'])[2]");
+    private final By expiryContractTab = By.xpath("//a[text()='Expiry Contract']");
+    private final By contractTemplateTab = By.xpath("//a[text()='Contract Template']");
     private final By archiveContractTab = By.id("custom-content-above-archive-tab");
 
     private final By downloadContractButton = By.id("btnDownloadContracts");
@@ -62,6 +64,8 @@ public class ContractManagementPage extends BasePage {
     private final By newTemplateButton = By.xpath("//button[contains(text(), 'New Template') and contains(@onclick, 'showAddNewTemplate')]");
     private final By templateNameTextBox = By.id("templateName");
     private final By selectTemplateLocation = By.id("templateLocation");
+    private final By branchCodeTextbox = By.id("Branch");
+    private final By contractSignatorySelect = By.id("ContractSignatoryId");
     private final By updateTemplateButtons = By.xpath("//button[contains(@onclick, 'showUpdateTempModal(')]");
     private final By deleteTemplateButtons = By.xpath("//button[@style='display:inline;' and contains(@onclick, 'showDeleteModal(')]");
 
@@ -141,13 +145,17 @@ public class ContractManagementPage extends BasePage {
     }
 
     private By expiryArchiveButton(String jobName, String projectCode, String freelancerName) {
-        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s'", jobName, projectCode, freelancerName);
+        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]//button[text()='Amend']", jobName, projectCode, freelancerName);
+        return By.xpath(elementXpath);
+    }
+
+    private By expiryContractRowRecord(String jobName, String projectCode, String freelancerName) {
+        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]", jobName, projectCode, freelancerName);
         return By.xpath(elementXpath);
     }
 
     private By archiveContractRowRecord(String jobName, String projectCode, String freelancerName) {
-        String elementXpath = String.format("//tbody[@id='ArchiveContracts']//tr[td[3][normalize-space()='%s'] " +
-                "and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]", jobName, projectCode, freelancerName);
+        String elementXpath = String.format("//tbody[@id='ArchiveContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]", jobName, projectCode, freelancerName);
         return By.xpath(elementXpath);
     }
 
@@ -326,21 +334,26 @@ public class ContractManagementPage extends BasePage {
         hoverOverElement(managementCheckbox(jobName, projectCode, freelancerName));
     }
 
-    public void downloadContract(String jobName, String projectCode, String freelancerName) {
-        enterTextJSThenPressEnter(searchBar, freelancerName);
+    public void downloadContract(String jobName, String projectCode, String freelancerName) throws InterruptedException {
+        enterTextJSThenPressEnter(searchBar, jobName);
         hoverOverElement(activeContractTab);
         click(activeContractTab);
         hoverOverElement(managementRowRecord(jobName,projectCode, freelancerName));
 
         click(managementCheckbox(jobName,projectCode, freelancerName));
+        Thread.sleep(3000);
         click(downloadContractButton);
 
         Assert.assertTrue(isElementVisible(freelancerHeaderNav), "Downloading the contract is not successful");
+
+        Thread.sleep(3000);
     }
 
-    public void downloadExcelContracts() {
+    public void downloadExcelContracts() throws InterruptedException {
         hoverOverElement(activeContractTab);
         click(activeContractTab);
+        Thread.sleep(2000);
+        hoverOverElement(exportToExcelButton);
         click(exportToExcelButton);
 
         Assert.assertTrue(isElementVisible(freelancerHeaderNav), "Downloading the contract is not successful");
@@ -349,7 +362,7 @@ public class ContractManagementPage extends BasePage {
     public void downloadedContractFileIsSuccessful(String jobName, String projectCode, String freelancerName) {
         String contractProjectCode = waitForElementVisibility(managementCheckbox(jobName, projectCode, freelancerName)).getAttribute("value");
 
-        String expectedPrefix = String.format("%s-%s", contractProjectCode, projectCode);
+        String expectedPrefix = String.format("%s-%s", contractProjectCode, jobName);
         String downloadedFile = getLatestDownloadedFileName(expectedPrefix, ".pdf");
 
         Assert.assertTrue(downloadedFile.contains(expectedPrefix), "Downloading the contract is not successful");
@@ -364,16 +377,17 @@ public class ContractManagementPage extends BasePage {
     public void downloadedContractFileShouldContains(String jobName, String projectCode, String freelancerName) {
         String contractProjectCode = waitForElementVisibility(managementCheckbox(jobName, projectCode, freelancerName)).getAttribute("value");
 
-        String expectedPrefix = String.format("%s-%s", contractProjectCode, projectCode);
+        String expectedPrefix = String.format("%s-%s", contractProjectCode, jobName);
         assertDownloadedFileContainsTexts(expectedPrefix, Collections.singletonList(freelancerName), ".pdf");
     }
 
     public void downloadedExcelContractsFileShouldContains(String jobName, String projectCode, String freelancerName) {
-        assertDownloadedFileContainsTexts(
+        assertDownloadedExcelContainsTexts(
                 "Contract", List.of(jobName, projectCode, freelancerName), ".xlsx");
     }
 
-    public void filterTheJobByProject(String projectCode, String jobName) {
+    public void filterTheJobByProject(String projectCode, String jobName) throws InterruptedException {
+        Thread.sleep(3000);
         selectDropdownByVisibleText(filterByProjectSelect, projectCode);
         if(!isElementVisible(filteredJobNameButton(jobName))) {
             Assert.fail(String.format("The filtered job name '%s' is not present", jobName));
@@ -381,7 +395,9 @@ public class ContractManagementPage extends BasePage {
         click(filteredJobNameButton(jobName));
     }
 
-    public void assertFilteredContractsResults(String expectedProjectCode, String expectedJobName) {
+    public void assertFilteredContractsResults(String expectedProjectCode, String expectedJobName) throws InterruptedException {
+        Thread.sleep(3000);
+
         List<String> projectCodes = getElementsTexts(activeContractProjectCodes);
         List<String> jobNames = getElementsTexts(activeContractJobNames);
 
@@ -401,35 +417,45 @@ public class ContractManagementPage extends BasePage {
         }
     }
 
-    public void contractHistoryByDate(String dateFrom, String dateTo) {
+    public void contractHistoryByDate(String dateFrom, String dateTo) throws InterruptedException {
         hoverOverElement(contractHistoryTab);
         click(contractHistoryTab);
 
         enterText(historyDateFromInput, dateFrom);
         enterText(historyDateToInput, dateTo);
+
+        Thread.sleep(3000);
     }
 
     public void assertContractHistoryFilteredResult(String dateFrom, String dateTo) {
         List<String> startedDateResults = getElementsTexts(historyStartedDates);
         List<String> endedDateResults = getElementsTexts(historyEndDates);
 
-        if(startedDateResults.isEmpty() || endedDateResults.isEmpty()) {
+        if (startedDateResults.isEmpty() || endedDateResults.isEmpty()) {
             System.err.println("There is no record");
             return;
         }
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        LocalDate from = LocalDate.parse(dateFrom, formatter);
-        LocalDate to = LocalDate.parse(dateTo, formatter);
+        // Formatter for input parameters (from feature file)
+        DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
 
+        // Formatter for UI values (from the web page)
+        DateTimeFormatter uiFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        // Parse the given date range
+        LocalDate from = LocalDate.parse(dateFrom, inputFormatter);
+        LocalDate to = LocalDate.parse(dateTo, inputFormatter);
+
+        // Validate Started Dates from UI
         for (String start : startedDateResults) {
-            LocalDate startDate = LocalDate.parse(start.trim(), formatter);
+            LocalDate startDate = LocalDate.parse(start.trim(), uiFormatter);
             Assert.assertTrue((!startDate.isBefore(from) && !startDate.isAfter(to)),
                     "Start date '" + start + "' is not within the range: " + dateFrom + " - " + dateTo);
         }
 
+        // Validate End Dates from UI
         for (String end : endedDateResults) {
-            LocalDate endDate = LocalDate.parse(end.trim(), formatter);
+            LocalDate endDate = LocalDate.parse(end.trim(), uiFormatter);
             Assert.assertTrue((!endDate.isBefore(from) && !endDate.isAfter(to)),
                     "End date '" + end + "' is not within the range: " + dateFrom + " - " + dateTo);
         }
@@ -463,17 +489,19 @@ public class ContractManagementPage extends BasePage {
     }
 
     public void clickNewTemplateButton() {
-        hoverOverElement(expiryContractTab);
-        click(expiryContractTab);
+        hoverOverElement(contractTemplateTab);
+        click(contractTemplateTab);
         hoverOverElement(newTemplateButton);
         click(newTemplateButton);
     }
 
-    public void setTemplateInformation(String templateName, String location, String templateContent) {
+    public void setTemplateInformation(String templateName, String location, String branchCode, String contractSignatory, String templateContent) {
         waitForElementVisibility(updateTemplateModal);
         hoverOverElement(updateTemplateModal);
         enterText(templateNameTextBox, templateName);
         selectDropdownByVisibleText(selectTemplateLocation, location);
+        enterText(branchCodeTextbox, branchCode);
+        selectDropdownByVisibleText(contractSignatorySelect, contractSignatory);
         insertTextAtTopOfSummernote(templateContent);
     }
 
@@ -499,8 +527,10 @@ public class ContractManagementPage extends BasePage {
         hoverOverElement(expiryContractTab);
         click(expiryContractTab);
 
-        hoverOverElement(expiryArchiveButton(jobName, projectCode, freelancerName));
+        hoverOverElement(expiryContractRowRecord(jobName, projectCode, freelancerName));
         click(expiryArchiveButton(jobName, projectCode, freelancerName));
+
+//        Assert.assertTrue(successNotification(), "The success notification is not present");
     }
 
     public void archiveContractRecordVisible(String jobName, String projectCode, String freelancerName, boolean isExpectedVisible) {
@@ -525,23 +555,31 @@ public class ContractManagementPage extends BasePage {
         List<String> startedDateResults = getElementsTexts(archiveStartedDates);
         List<String> endedDateResults = getElementsTexts(archiveEndDates);
 
-        if(startedDateResults.isEmpty() || endedDateResults.isEmpty()) {
+        if (startedDateResults.isEmpty() || endedDateResults.isEmpty()) {
             System.out.println("There is no record");
             return;
         }
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        LocalDate from = LocalDate.parse(dateFrom, formatter);
-        LocalDate to = LocalDate.parse(dateTo, formatter);
+        // Formatter for input parameters (from feature file)
+        DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
 
+        // Formatter for UI values (from the web page)
+        DateTimeFormatter uiFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        // Parse the given date range from feature file
+        LocalDate from = LocalDate.parse(dateFrom, inputFormatter);
+        LocalDate to = LocalDate.parse(dateTo, inputFormatter);
+
+        // Validate Started Dates from UI
         for (String start : startedDateResults) {
-            LocalDate startDate = LocalDate.parse(start.trim(), formatter);
+            LocalDate startDate = LocalDate.parse(start.trim(), uiFormatter);
             Assert.assertTrue((!startDate.isBefore(from) && !startDate.isAfter(to)),
                     "Start date '" + start + "' is not within the range: " + dateFrom + " - " + dateTo);
         }
 
+        // Validate End Dates from UI
         for (String end : endedDateResults) {
-            LocalDate endDate = LocalDate.parse(end.trim(), formatter);
+            LocalDate endDate = LocalDate.parse(end.trim(), uiFormatter);
             Assert.assertTrue((!endDate.isBefore(from) && !endDate.isAfter(to)),
                     "End date '" + end + "' is not within the range: " + dateFrom + " - " + dateTo);
         }

@@ -5,9 +5,13 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = {
-                "src/test/resources/features/admin/01_dashboard_display.feature",
-                "src/test/resources/features/admin/02_project_creation.feature",
-                "src/test/resources/features/admin/03_job_management.feature"
+                "src/test/resources/features/12_user_management.feature",
+                "src/test/resources/features/13_project_creation.feature",
+                "src/test/resources/features/14_job_management.feature",
+                "src/test/resources/features/16_resource_pool.feature",
+                "src/test/resources/features/17_contract_management.feature",
+                "src/test/resources/features/18_contract_management.feature",
+                "src/test/resources/features/19_task_management.feature"
         },
         glue = "org.innodata.stepdefs",
         plugin = {

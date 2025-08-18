@@ -1,7 +1,6 @@
 package org.innodata.utils;
 
 import org.jcodec.api.awt.AWTSequenceEncoder;
-import org.jcodec.common.model.Rational;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

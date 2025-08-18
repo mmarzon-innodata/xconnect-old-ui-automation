@@ -24,7 +24,6 @@ Feature: Project Creation Feature
       | Marvin Marzon  |
     Then I click on the save button
     And wait for the success notification disappear
-
     Examples:
       | projectCode | projectName | projectDescription    | projectManager | clientName | deliveryUnit | bUHead   |
       | SQA01       | Software QA | Testing purposes only | Rhysand        | Feyre      | FleetFloot   | Bat Boys |
@@ -41,7 +40,6 @@ Feature: Project Creation Feature
       | Marvin Marzon  |
     And I click on the save button
     Then I should see an error message when adding duplicate project
-
     Examples:
       | projectCode | projectName | projectDescription    | projectManager | clientName | deliveryUnit | bUHead   |
       | SQA01       | Software QA | Testing purposes only | Rhysand        | Feyre      | FleetFloot   | Bat Boys |
@@ -64,7 +62,6 @@ Feature: Project Creation Feature
     Then I should see the updated project code details
       | projectName   | projectDescription   | projectManager   | clientName   | deliveryUnit   | bUHead   |
       | <projectName> | <projectDescription> | <projectManager> | <clientName> | <deliveryUnit> | <bUHead> |
-
     Examples:
       | projectCode | projectName                | projectDescription | projectManager | clientName | deliveryUnit | bUHead |
       | SQA01       | Software Quality Assurance | Automation Testing | Pochi          | FoodPanda  | Urban Corp   | Chichi |
@@ -76,7 +73,6 @@ Feature: Project Creation Feature
       | <projectCode> |
     And I delete the project code
     Then The deletion should be successful
-
     Examples:
       | projectCode |
       | SQA01       |
