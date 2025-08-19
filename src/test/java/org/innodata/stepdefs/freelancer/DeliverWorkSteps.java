@@ -5,20 +5,26 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.pageobjects.LandingPage;
 import org.innodata.pageobjects.freelancer.DeliverWorkPage;
 import org.testng.Assert;
 
 import java.util.Map;
 
 public class DeliverWorkSteps {
+    private final LandingPage landingPage;
     private final DeliverWorkPage deliverWorkPage;
 
     public DeliverWorkSteps() {
+        this.landingPage = new LandingPage();
         this.deliverWorkPage = new DeliverWorkPage();
     }
 
     @When("the user navigates to the \"Active Job\" tab")
-    public void theUserNavigatesToTheActiveJobTab() { deliverWorkPage.navigateToActiveTaskTab(); }
+    public void theUserNavigatesToTheActiveJobTab() {
+        landingPage.navigateToDeliverWork();
+        deliverWorkPage.navigateToActiveTaskTab();
+    }
 
     @Then("the list should display all active jobs assigned to the user")
     public void theListShouldDisplayAllActiveJobsAssignedToTheUser(DataTable dataTable) {
@@ -29,6 +35,7 @@ public class DeliverWorkSteps {
 
     @And("clicks the \"Start\" button for a task '(.+)'$")
     public void clicksTheStartButtonForATask(String taskDescription) {
+        landingPage.navigateToDeliverWork();
         deliverWorkPage.clickActiveTabStartButton(taskDescription);
     }
 
@@ -47,6 +54,11 @@ public class DeliverWorkSteps {
         deliverWorkPage.assertTaskStatus(taskStatus);
     }
 
+    @Then("the active task should be updated to '(.+)' for the task '(.+)'$")
+    public void theActiveTaskShouldBeUpdatedTo(String taskStatus, String taskDescription) {
+        deliverWorkPage.assertActiveTaskStatus(taskDescription, taskStatus);
+    }
+
     @And("clicks the '(.+)' button of Task Modal$")
     public void clicksTheButtonOfTaskModal(String buttonName) {
         deliverWorkPage.clickTaskModalButton(buttonName);
@@ -54,8 +66,11 @@ public class DeliverWorkSteps {
 
     @Given("a task '(.+)' is in 'Pending' status$")
     public void aTaskIsInPendingStatus(String taskDescription) {
-        Assert.assertTrue(deliverWorkPage.activeTaskStatus(taskDescription).equalsIgnoreCase("PENDING"),
-                "The current task is not in a pending status");
+        landingPage.navigateToDeliverWork();
+
+        String status = deliverWorkPage.activeTaskStatus(taskDescription);
+        Assert.assertTrue(status.contains("Pending"),
+                "The current task is not in a pending status. Expected: Pending, Actual: " + status);
     }
 
     @Then("the job status should revert to '(.+)'$")
@@ -75,13 +90,13 @@ public class DeliverWorkSteps {
 
     @When("the user navigates to the \"Hold\" tab")
     public void theUserNavigatesToTheHoldTab() {
+        landingPage.navigateToDeliverWork();
         deliverWorkPage.navigateToHoldAndCancelledTaskTab();
     }
 
-    @Then("the task '(.+)' should include the value from the \"remarks\" field$")
-    public void theTaskShouldIncludeTheValueFromTheRemarksField(String taskDescription) {
-        deliverWorkPage.clickActiveTabStartButton(taskDescription);
-        deliverWorkPage.assertTaskRemarkTextArea();
+    @Then("the task '(.+)' should include the value '(.+)' from the \"remarks\" field$")
+    public void theTaskShouldIncludeTheValueFromTheRemarksField(String taskDescription, String remarks) {
+        deliverWorkPage.assertTaskRemarkInTheHoldCancelledTab(taskDescription, remarks);
     }
 
     @And("the task '(.+)' should appear in the \"Completed\" tab$")
@@ -92,6 +107,7 @@ public class DeliverWorkSteps {
 
     @When("the user navigates to the \"Completed Jobs\" tab")
     public void userNavigatesToTheCompletedJobsTab() {
+        landingPage.navigateToDeliverWork();
         deliverWorkPage.navigateToCompletedTaskTab();
     }
 

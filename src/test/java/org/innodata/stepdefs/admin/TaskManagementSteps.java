@@ -76,6 +76,8 @@ public class TaskManagementSteps {
 
     @And("create a task for a specific user")
     public void createATaskForASpecificUser(DataTable dataTable) {
+        landingPage.navigateToTaskManagement();
+
         Map<String, String> taskData = dataTable.asMaps().getFirst();
 
         String projectCode = taskData.get("projectCode");

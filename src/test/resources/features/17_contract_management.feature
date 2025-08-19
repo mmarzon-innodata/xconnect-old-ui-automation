@@ -12,6 +12,7 @@ Feature: Contract Management Feature
     And the user navigates to the "Contract Management" section
 
   # Download Contracts
+  @admin @download_contracts
   Scenario Outline: Verify that the user can download contracts
     When the user selects a contract from the list
       | jobName   | projectCode   | freelancerName   |
@@ -30,6 +31,7 @@ Feature: Contract Management Feature
       | SQA Tester 12 | SQA TEST 03 | Marvin Marzon |
 
   # Export to Excel
+  @admin @export_excel
   Scenario Outline: Verify that the user can export data to Excel
     When the user clicks the "Export to Excel" button
     Then an Excel file should be downloaded
@@ -41,6 +43,7 @@ Feature: Contract Management Feature
       | SQA Tester 12 | SQA TEST 03 | Marvin Marzon |
 
   # Filter by Project and Job
+  @admin @filter_contracts
   Scenario Outline: Verify that the user is able to filter by project and job
     When the user applies filter by selecting a project '<projectCode>' and a job '<jobName>'
     Then only contracts matching the selected project and job should be displayed
@@ -50,6 +53,7 @@ Feature: Contract Management Feature
       | projectCode | jobName       |
       | SQA TEST 03 | SQA Tester 12 |
 
+  @admin @filter_multiple_jobs
   Scenario Outline: Verify that the user is able to filter projects with multiple jobs
     When the user selects a project '<projectCode>' and selects multiple job '<jobName>'
     Then only contracts matching the selected project and jobs should be displayed
@@ -61,6 +65,7 @@ Feature: Contract Management Feature
       | SQA TEST 03 | SQA Tester 10 |
 
   # Contract History
+  @admin @contract_history
   Scenario Outline: Verify that the user can filter contracts based on date range
     When the user navigates to the "Contract History" tab
     And selects Date From '<dateFrom>' and Date To '<dateTo>'
@@ -73,10 +78,12 @@ Feature: Contract Management Feature
 
 
   # Expiring Contracts
+  @admin @expiring_contracts
   Scenario: Verify that contracts expiring within the next month are displayed in the "Expiring Contracts" tab
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
 
+#/** NOT IMPLEMENTED YET
 #  # Contract Templates
 #  Scenario Outline: Verify that the new template button is accessible and functional
 #    When the user navigates to the "Contract Template" tab
@@ -121,8 +128,10 @@ Feature: Contract Management Feature
 #    Examples:
 #      | templateName | location |
 #      | Test Automation Sample Contract Template | Philippines |
-#
+#**/
+
   # Archive Contract
+  @admin @archive_contract
   Scenario Outline: Verify that the user has an option to archive a contract
     When the user navigates to the "Expiry Contracts" tab
     And clicks the "Archive" button on a contract
@@ -134,8 +143,9 @@ Feature: Contract Management Feature
       | <jobName> | <projectCode> | <freelancerName> |
     Examples:
       | jobName | projectCode | freelancerName |
-      | Software Engineer | INNOX | Fatima Claire Arangcon |
+      | SQA Tester 12 | SQA Tester 12 | Marvin Marzon |
 
+  @admin @filter_archived_contracts
   Scenario Outline: Verify that the user can filter archived contracts based on date range
     When the user navigates to the "Archive Contract" tab
     And selects "Start Date" and "End Date" for filtering

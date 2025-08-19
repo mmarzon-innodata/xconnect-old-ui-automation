@@ -100,6 +100,7 @@ Feature: Access Rights for Contract Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|Contract-New|
 
+#/** NOT IMPLEMENTED YET
 #  # Update Contracts
 #  @admin @update_template
 #  Scenario Outline: Verify that a user with the "Update" access right can update contract details
@@ -112,6 +113,7 @@ Feature: Access Rights for Contract Management Feature
 #    Examples:
 #      |templateName|newTemplateName|location|templateContentAdded|
 #      |SQA Update|SQA Update|Philippines|Random Text added|
+#**/
 
   @admin @update_template
   Scenario Outline: Verify that a user without "Update" access cannot view or access the update functionality
@@ -124,6 +126,7 @@ Feature: Access Rights for Contract Management Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|Contract-Update|
 
+#/** NOT IMPLEMENTED YET
 #  # Delete Contracts
 #  @admin @delete_template
 #  Scenario Outline: Verify that a user with the "Delete" access right can delete a contract
@@ -133,6 +136,7 @@ Feature: Access Rights for Contract Management Feature
 #    Examples:
 #      |templateName|
 #      |SQA Update  |
+#**/
 
   @admin @delete_template
   Scenario Outline: Verify that a user without "Delete" access cannot view or access the delete functionality
