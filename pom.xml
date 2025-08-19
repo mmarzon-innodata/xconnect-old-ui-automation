@@ -17,6 +17,19 @@
         <allure.version>2.29.1</allure.version>
         <testng.version>7.10.1</testng.version>
         <driverManager.version>6.1.0</driverManager.version>
+        <common.lang3.version>3.12.0</common.lang3.version>
+        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+        <maven.surefire.report.plugin.version>3.1.2</maven.surefire.report.plugin.version>
+        <allure.maven.plugin.version>2.11.2</allure.maven.plugin.version>
+        <jcodec.version>0.2.5</jcodec.version>
+        <ashot.version>1.5.4</ashot.version>
+        <poi-ooxml.version>5.4.1</poi-ooxml.version>
+        <pdfbox.version>2.0.27</pdfbox.version>
+        <commons-io.version>2.16.1</commons-io.version>
+        <project.build.directory>${basedir}/target</project.build.directory>
+        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+        <surefire.reports.directory>${project.build.directory}/surefire-reports</surefire.reports.directory>
+        <surefire.suite.xml>testng-production-smoke-testing.xml</surefire.suite.xml>
     </properties>
 
     <!-- Repositories for Dependencies -->
@@ -108,39 +121,40 @@
         <dependency>
             <groupId>org.jcodec</groupId>
             <artifactId>jcodec</artifactId>
-            <version>0.2.5</version>
+            <version>${jcodec.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jcodec</groupId>
             <artifactId>jcodec-javase</artifactId>
-            <version>0.2.5</version>
+            <version>${jcodec.version}</version>
         </dependency>
 
         <!-- Screenshot -->
         <dependency>
             <groupId>ru.yandex.qatools.ashot</groupId>
             <artifactId>ashot</artifactId>
-            <version>1.5.4</version>
+            <version>${ashot.version}</version>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml -->
+        <!-- poi-oomxl -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
-            <version>5.4.1</version>
+            <version>${poi-ooxml.version}</version>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/org.apache.pdfbox/pdfbox -->
+        <!-- pdfbox -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
-            <version>2.0.27</version>
+            <version>${pdfbox.version}</version>
         </dependency>
 
+        <!-- Apache Commons Lang -->
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.16.1</version> <!-- latest stable -->
+            <version>${commons-io.version}</version>
         </dependency>
 
 
@@ -162,21 +176,21 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.1.2</version>
+                <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <!-- CRITICAL: Use 'tests' for parallel execution to ensure TestNG parameters work -->
                     <parallel>tests</parallel>
                     <threadCount>4</threadCount>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng-production-end-to-eng.xml</suiteXmlFile>
+                        <suiteXmlFile>${surefire.suite.xml}</suiteXmlFile>
                     </suiteXmlFiles>
                     <useFile>true</useFile>
-                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                    <reportsDirectory>${surefire.reports.directory}</reportsDirectory>
 
                     <!-- CRITICAL: Only set non-conflicting system properties -->
                     <!-- DO NOT set browser or execution.mode here - let TestNG XML handle it -->
                     <systemPropertyVariables>
-                        <allure.results.directory>target/allure-results</allure.results.directory>
+                        <allure.results.directory>${allure.results.directory}</allure.results.directory>
                     </systemPropertyVariables>
 
                     <!-- CRITICAL: Preserve TestNG parameter passing -->
@@ -192,7 +206,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.1.2</version>
+                <version>${maven.surefire.plugin.version}</version>
                 <executions>
                     <execution>
                         <id>surefire-report</id>
@@ -208,9 +222,9 @@
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
-                <version>2.11.2</version>
+                <version>${allure.maven.plugin.version}</version>
                 <configuration>
-                    <resultsDirectory>${project.basedir}/target/allure-results</resultsDirectory>
+                    <resultsDirectory>${allure.results.directory}</resultsDirectory>
                 </configuration>
             </plugin>
 
