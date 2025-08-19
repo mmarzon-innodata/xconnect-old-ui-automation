@@ -65,7 +65,7 @@ Feature: Contract Management Feature
       | SQA TEST 03 | SQA Tester 10 |
 
   # Contract History
-  @admin @contract_history
+  @admin @contract_history @smoke
   Scenario Outline: Verify that the user can filter contracts based on date range
     When the user navigates to the "Contract History" tab
     And selects Date From '<dateFrom>' and Date To '<dateTo>'
@@ -78,7 +78,7 @@ Feature: Contract Management Feature
 
 
   # Expiring Contracts
-  @admin @expiring_contracts
+  @admin @expiring_contracts @smoke
   Scenario: Verify that contracts expiring within the next month are displayed in the "Expiring Contracts" tab
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
@@ -145,7 +145,7 @@ Feature: Contract Management Feature
       | jobName | projectCode | freelancerName |
       | SQA Tester 12 | SQA Tester 12 | Marvin Marzon |
 
-  @admin @filter_archived_contracts
+  @admin @filter_archived_contracts @smoke
   Scenario Outline: Verify that the user can filter archived contracts based on date range
     When the user navigates to the "Archive Contract" tab
     And selects "Start Date" and "End Date" for filtering

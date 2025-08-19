@@ -13,12 +13,12 @@ Feature: Project Creation Feature
   # ------------------------
   # Project Creation Menu Visibility
   # ------------------------
-  @admin @project_creation_menu
+  @admin @project_creation_menu @smoke
   Scenario: User with "Project Creation" right can view the menu
     When the user navigates to the main menu
     Then the "Project Creation" menu should be visible and accessible
 
-  @admin  @no_project_creation_menu
+  @admin  @no_project_creation_menu @smoke
   Scenario: User without "Project Creation" right cannot view the menu
     Given the user has no "Project Creation" access
       |adminEmail|accessRight|
@@ -29,7 +29,7 @@ Feature: Project Creation Feature
   # ------------------------
   # Project Creation - New Project
   # ------------------------
-  @admin @new_project
+  @admin @new_project @smoke
   Scenario: User without "Project Creation - New Project" right cannot see new project button
     Given the user has no "Project Creation - New Project" access
       |adminEmail|accessRight|
@@ -78,7 +78,7 @@ Feature: Project Creation Feature
   # ------------------------
   # Project Creation - Update
   # ------------------------
-  @admin @update_project
+  @admin @update_project @smoke
   Scenario: User without "Project Creation - Update" right cannot see update button
     Given the user has no "Project Creation - Update" access
       |adminEmail|accessRight|
@@ -112,7 +112,7 @@ Feature: Project Creation Feature
   # ------------------------
   # Project Creation - Delete
   # ------------------------
-  @admin @delete_project
+  @admin @delete_project @smoke
   Scenario: User without "Project Creation - Delete" right cannot see delete button
     Given the user has no "Project Creation - Delete" access
         |adminEmail|accessRight|

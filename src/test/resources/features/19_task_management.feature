@@ -18,10 +18,12 @@ Feature: Access Rights for Task Management Feature
   # Task Management Menu
   # ----------------------
 
+    @admin @task_management_menu @smoke
   Scenario: Verify that a user with the "Task Management" access right can view and access the menu
     Then the user navigates to the main menu
     And the "Task Management" menu should be visible and accessible
 
+  @admin  @no_task_management_menu @smoke
   Scenario: Verify that a user without the "Task Management" access right cannot view or access the menu
     Given the user does not have "Task Management" access rights
       |adminEmail|accessRight|
@@ -32,11 +34,12 @@ Feature: Access Rights for Task Management Feature
   # ----------------------
   # Create Task Access
   # ----------------------
-
+  @admin @create_task @smoke
   Scenario: Verify that a user with the "Task Management - Create Task" access right can use the "Create Task" feature
     Then the user navigates to the "Task Management" section
     And the "Create Task" button should be visible and clickable
 
+  @admin @create_task
   Scenario: Verify that a user without the "Task Management - Create Task" access right cannot see the "Create Task" button
     Given the user does not have "Task Management - Create Task" access rights
       |adminEmail|accessRight|
@@ -47,11 +50,12 @@ Feature: Access Rights for Task Management Feature
   # ----------------------
   # Approve Access
   # ----------------------
-
+  @admin @task_management_approve @smoke
   Scenario: Verify that a user with the "Task Management - Approve" access right can use the "Approve" functionality
     Then the user navigates to the "Task Management" section
     And the "Task Management - Approve" button should be visible and functional
 
+  @admin @task_management_approve
   Scenario: Verify that a user without the "Task Management - Approve" access right cannot access the "Approve" button
     Given the user does not have "Task Management - Approve" access rights
       |adminEmail|accessRight|
@@ -63,11 +67,12 @@ Feature: Access Rights for Task Management Feature
   # ----------------------
   # New Invoice Access
   # ----------------------
-
+  @admin @task_management_new_invoice @smoke
   Scenario: Verify that a user with the "Task Management - New Invoice" access right can use the "New Invoice" functionality
     Then the user navigates to the "Task Management" section
     And the "Task Management - New Invoice" button should be visible and functional
 
+  @admin @task_management_new_invoice
   Scenario: Verify that a user without the "Task Management - New Invoice" access right cannot access the "New Invoice" button
     Given the user does not have "Task Management - New Invoice" access rights
       |adminEmail|accessRight|
@@ -78,11 +83,12 @@ Feature: Access Rights for Task Management Feature
   # ----------------------
   # Approve Payment Access
   # ----------------------
-
+  @admin @task_management_approve_payment @smoke
   Scenario: Verify that a user with the "Task Management - Approve Payment" access right can use the "Approve Payment" functionality
     Then the user navigates to the "Task Management" section
     And the "Task Management - Approve Payment" button should be visible and functional
 
+  @admin @task_management_approve_payment
   Scenario: Verify that a user without the "Task Management - Approve Payment" access right cannot access the "Approve Payment" button
     Given the user does not have "Task Management - Approve Payment" access rights
       |adminEmail|accessRight|

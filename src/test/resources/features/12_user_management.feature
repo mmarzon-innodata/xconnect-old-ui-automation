@@ -15,12 +15,12 @@ Feature: Access Rights for User Management Feature
       |j3d@innodata.com|UserManagement|
 
   # Access to User Management Menu
-  @admin @user_management
+  @admin @user_management @smoke
   Scenario: Verify that a user with the "User Management" access right can view and access the menu
     Then the user navigates to the main menu
     And the "User Management" menu should be visible and accessible
 
-  @admin @user_management
+  @admin @user_management @smoke
   Scenario Outline: Verify that a user without "User Management" access cannot view or access the menu
     Then the user does not have "User Management" access
       |adminEmail|accessRight|
@@ -32,7 +32,7 @@ Feature: Access Rights for User Management Feature
       |j3d@innodata.com|UserManagement|
 
   # Add User
-  @admin @add_user
+  @admin @add_user @smoke
   Scenario: Verify that a user with the "User Management - AddUser" access right can access and use the "AddUser" button
     Then the user navigates to the "User Management" section
     And the "Add User" button should be visible and accessible
@@ -49,7 +49,7 @@ Feature: Access Rights for User Management Feature
       |j3d@innodata.com|User-AddUser|
 
   # Update User
-  @admin @update_user
+  @admin @update_user @smoke
   Scenario: Verify that a user with the "User Management - Update" access right can access and use the "Update" button
     Then the user navigates to the "User Management" section
     And the "User Management - Update" button should be visible and accessible
@@ -66,7 +66,7 @@ Feature: Access Rights for User Management Feature
       |j3d@innodata.com|User-Update|
 
   # Set as Inactive
-  @admin @inactive_user
+  @admin @inactive_user @smoke
   Scenario: Verify that a user with the "User Management - Set as Inactive" access right can access and use the "Set as Inactive" button
     Then the user navigates to the "User Management" section
     And the "Set as Inactive" button should be visible and accessible
