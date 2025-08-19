@@ -139,6 +139,7 @@ Feature: Job Management Feature
       | jobName    |
       | SQA Tester 09 |
 
+#/** COULD NOT TESTED DUE TO UNAVAILABLE FUNCTIONALITY
 #  Scenario: Verify that a user with the "Job Hold" access right can access and use the "Hold" functionality
 #    And the user navigates to the Job Management menu
 #    Then the "Hold" button should be visible and accessible
@@ -155,8 +156,7 @@ Feature: Job Management Feature
 #    Then the user does not have "Job Management - Hold" access
 #    When the user navigates to the job management menu
 #    Then the "Hold" button should not be visible or accessible
-
-
+#**/
 
 
 

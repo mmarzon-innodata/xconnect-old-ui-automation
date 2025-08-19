@@ -8,7 +8,7 @@ public class DeliverWorkPage extends BasePage {
 
     private enum TaskButton {
         PENDING,
-        COMPLETED,
+        COMPLETE,
         HOLD,
         CLOSE
     }
@@ -29,13 +29,28 @@ public class DeliverWorkPage extends BasePage {
         return By.xpath(rowXpath);
     }
 
+    private By holdCancelledTaskRowRecord(String taskDescription) {
+        String rowXpath = String.format("//div[@id='dvHoldTask']//div[@class='user-block'][.//small[contains(normalize-space(), 'Task Description: %s')]]", taskDescription);
+        return By.xpath(rowXpath);
+    }
+
+    private By holdCancelledTaskRemarksLabel(String taskDescription) {
+        String textAreaXpath = String.format("//div[@id='dvHoldTask']//div[@class='user-block']    [.//small[contains(., 'Task Description: %s')]]//small[contains(., 'Remarks')]", taskDescription);
+        return By.xpath(textAreaXpath);
+    }
+
+    private By completedTaskRowRecord(String taskDescription) {
+        String rowXpath = String.format("//div[@id='dvCompletedTask']//div[@class='user-block'][.//small[contains(normalize-space(), 'Task Description: %s')]]", taskDescription);
+        return By.xpath(rowXpath);
+    }
+
     private By activeTaskActiveButton(String taskDescription) {
         String buttonXpath = String.format("//div[@id='dvActiveTask']//div[@class='user-block'][.//small[contains(normalize-space(), 'Task Description: %s')]]//button[contains(@style, 'display: inline')]", taskDescription);
         return By.xpath(buttonXpath);
     }
 
     private By activeTaskStatusLabel(String taskDescription) {
-        String labelXpath = String.format("//div[@id='dvActiveTask']//div[@class='user-block'][.//small[contains(normalize-space(), 'Task Description: %s')]]//small[3]", taskDescription);
+        String labelXpath = String.format("//div[@id='dvActiveTask']//div[@class='user-block'][.//small[contains(normalize-space(), 'Task Description: %s')]]//small[contains(text(), 'Status')]", taskDescription);
         return By.xpath(labelXpath);
     }
 
@@ -69,7 +84,13 @@ public class DeliverWorkPage extends BasePage {
     public void assertTaskStatus(String taskStatus) {
         hoverOverElement(taskModal);
         hoverOverElement(taskStatusLabel);
-        Assert.assertEquals(waitForElementVisibility(taskStatusLabel).getText(), taskStatus, "The task status did not matched");
+        Assert.assertEquals(waitForElementVisibility(taskStatusLabel).getText().trim(), taskStatus, "The task status did not matched");
+    }
+
+    public void assertActiveTaskStatus(String taskDescription, String expectedStatus) {
+        String actualStatus = activeTaskStatus(taskDescription);
+        Assert.assertTrue(actualStatus.contains(expectedStatus),
+                "The active task status did not contain " + expectedStatus + ". Actual status: " + actualStatus);
     }
 
     public void clickTaskModalButton(String buttonName) {
@@ -77,11 +98,14 @@ public class DeliverWorkPage extends BasePage {
             case PENDING:
                 click(By.id("btnPending"));
                 break;
-            case COMPLETED:
+            case COMPLETE:
                 click(By.id("btnComplete"));
+                click(By.id("confirmCompleteBtn"));
+                Assert.assertTrue(successNotification(), "The success notification is not displayed after completing the task");
                 break;
             case HOLD:
                 click(By.id("btnHold"));
+                Assert.assertTrue(successNotification(), "The success notification is not displayed after holding the task");
                 break;
             case CLOSE:
                 click(By.xpath("//div[@id='modal-StartJob']//button[@data-dismiss='modal' and normalize-space()='Close']"));
@@ -92,6 +116,8 @@ public class DeliverWorkPage extends BasePage {
     }
 
     public String activeTaskStatus(String taskDescription) {
+        hoverOverElement(activeTaskTab);
+        click(activeTaskTab);
         return waitForElementVisibility(activeTaskStatusLabel(taskDescription)).getText().trim();
     }
 
@@ -100,14 +126,25 @@ public class DeliverWorkPage extends BasePage {
     }
 
     public void assertTaskInTheHoldTab(String taskDescription) {
+        hoverOverElement(holdAndCancelledTaskTab);
         click(holdAndCancelledTaskTab);
-        Assert.assertTrue(isElementVisible(activeTaskRowRecord(taskDescription)),
+        Assert.assertTrue(isElementVisible(holdCancelledTaskRowRecord(taskDescription)),
                 "The task is not found in the hold/cancelled tab");
     }
 
+    public void assertTaskRemarkInTheHoldCancelledTab(String taskDescription, String expectedRemark) {
+        hoverOverElement(holdAndCancelledTaskTab);
+        click(holdAndCancelledTaskTab);
+        hoverOverElement(holdCancelledTaskRowRecord(taskDescription));
+        String remarks = waitForElementVisibility(holdCancelledTaskRemarksLabel(taskDescription)).getText().trim();
+        Assert.assertTrue(remarks.contains(expectedRemark),
+                "The hold task remark did not contains" + expectedRemark + ". Expected: " + expectedRemark + ", Actual: " + remarks);
+    }
+
     public void assertTaskInTheCompletedTab(String taskDescription) {
+        hoverOverElement(completedTaskTab);
         click(completedTaskTab);
-        Assert.assertTrue(isElementVisible(activeTaskRowRecord(taskDescription)),
+        Assert.assertTrue(isElementVisible(completedTaskRowRecord(taskDescription)),
                 "The task is not found in the completed tab");
     }
 

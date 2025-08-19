@@ -17,13 +17,15 @@ Feature: Deliver Work Feature
     And create a task for a specific user
       |projectCode|jobName|taskDescription|freelancerName|
       |<projectCode>|<jobName>|<taskDescription>|<freelancerName>|
+    And logged-in user as 'freelancer'
     When the user navigates to the "Active Job" tab
     Then the list should display all active jobs assigned to the user
       |taskDescription|
       |<taskDescription>|
     Examples:
       |adminEmail|accessRight|projectCode|jobName|taskDescription|freelancerName|
-      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 07|Task - Sample Feature|TestUser Automation|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 12|Task - Sample Feature 4|Marvin Marzon|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 12|Task - Sample Feature 5|Marvin Marzon|
 
   @start_job
   Scenario Outline: Verify that the user can start an assigned job
@@ -33,7 +35,7 @@ Feature: Deliver Work Feature
 
     Examples:
       |taskDescription|
-      |Task - Sample Feature|
+      |Task - Sample Feature 4|
 
   @start_job_status
   Scenario Outline: Verify that clicking "Start" updates the job status to "On-Going"
@@ -42,8 +44,9 @@ Feature: Deliver Work Feature
     Then the task status should be updated to '<taskStatus>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature|On-Going|
+      |Task - Sample Feature 4|On-going|
 
+#/** NOT APPLICABLE AND NOT IMPLEMENTED
 #  @complete_job_validation
 #  Scenario: Verify that the user cannot complete the job if the output field is empty
 #    When the user starts a job
@@ -51,21 +54,23 @@ Feature: Deliver Work Feature
 #    And clicks the "Complete" button
 #    Then the system should prevent job completion
 #    And an error message should be displayed
-
+#
 #  @completed_output_check
 #  Scenario: Verify that completed job displays the correct value in the output field
 #    When the user navigates to the "Completed Jobs" tab
 #    Then the job details should include the value entered in the "output" field
+#
+#*/
 
   @pending_job
   Scenario Outline: Verify that the user can set a job as pending
     When the user navigates to the "Active Job" tab
     And clicks the "Start" button for a task '<taskDescription>'
     And clicks the 'Pending' button of Task Modal
-    Then the task status should be updated to '<taskStatus>'
+    Then the active task should be updated to '<taskStatus>' for the task '<taskDescription>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature|Pending|
+      |Task - Sample Feature 4|Pending|
 
   @resume_pending_job
   Scenario Outline: Verify that the user can resume a pending job
@@ -74,15 +79,7 @@ Feature: Deliver Work Feature
     Then the job status should revert to '<taskStatus>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature|On-Going|
-
-  @hold_job_remarks
-  Scenario Outline: Verify that the hold job displays the entered remarks
-    When the user navigates to the "Hold" tab
-    Then the task '<taskDescription>' should include the value from the "remarks" field
-    Examples:
-      |taskDescription|
-      |Task - Sample Feature|
+      |Task - Sample Feature 4|On-going|
 
   @hold_job
   Scenario Outline: Verify that the user can set a job as hold
@@ -93,7 +90,15 @@ Feature: Deliver Work Feature
     And the task '<taskDescription>' should appear in the "Hold" tab
     Examples:
       |taskDescription|remarks|
-      |Task - Sample Feature|this is a tests remarks|
+      |Task - Sample Feature 4|this is a tests remarks|
+
+  @hold_job_remarks
+  Scenario Outline: Verify that the hold job displays the entered remarks
+    When the user navigates to the "Hold" tab
+    Then the task '<taskDescription>' should include the value '<remarks>' from the "remarks" field
+    Examples:
+      |taskDescription|remarks|
+      |Task - Sample Feature 4|this is a tests remarks|
 
   @complete_job
   Scenario Outline: Verify that the user can complete a job with all required fields filled
@@ -103,7 +108,7 @@ Feature: Deliver Work Feature
     And the task '<taskDescription>' should appear in the "Completed" tab
     Examples:
       |taskDescription|remarks|
-      |Task - Sample Feature|this is a tests remarks|
+      |Task - Sample Feature 5|this is a tests remarks|
 
   @completed_jobs
   Scenario Outline: Verify that the Completed tab contains all completed jobs
@@ -111,8 +116,9 @@ Feature: Deliver Work Feature
     Then the tab should list all task '<taskDescription>' marked as completed
     Examples:
       |taskDescription|
-      |Task - Sample Feature|
+      |Task - Sample Feature 5|
 
+#/** NOT APPLICABLE IN TEST AUTOMATION
 #  @timesheet_template
 #  Scenario: Verify that the user can download the timesheet template
 #    When the user navigates to the "Upload Timesheet" panel
@@ -126,3 +132,4 @@ Feature: Deliver Work Feature
 #    And clicks the "Upload" button
 #    Then the timesheet should be uploaded successfully
 #    And a confirmation message should be displayed
+#**/

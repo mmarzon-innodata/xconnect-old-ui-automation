@@ -6,10 +6,40 @@ Feature: Project Creation Feature
 
   Background:
     Given logged-in user as 'admin'
-    When I am in the Project Creation page
+    When the user has access to the Project Management functionality
+        |adminEmail|accessRight|
+        |j3d@innodata.com|ProjectCreation|
+
+  # ------------------------
+  # Project Creation Menu Visibility
+  # ------------------------
+  @admin @project_creation_menu
+  Scenario: User with "Project Creation" right can view the menu
+    When the user navigates to the main menu
+    Then the "Project Creation" menu should be visible and accessible
+
+  @admin  @no_project_creation_menu
+  Scenario: User without "Project Creation" right cannot view the menu
+    Given the user has no "Project Creation" access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|ProjectCreation|
+    When the user navigates to the main menu
+    Then the "Project Creation" menu should not be visible
+
+  # ------------------------
+  # Project Creation - New Project
+  # ------------------------
+  @admin @new_project
+  Scenario: User without "Project Creation - New Project" right cannot see new project button
+    Given the user has no "Project Creation - New Project" access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Proj-New|
+    When the user navigates to Project Creation
+    Then the "Create New Project" button should not be visible
 
   @admin @new_project
   Scenario Outline: Verify that the user can add new project
+    Then the user navigates to Project Creation
     And I click the New Project button
     Then I enter the project details
       | projectCode   | projectName   | projectDescription   | projectManager   | clientName   | deliveryUnit   | bUHead   |
@@ -30,6 +60,7 @@ Feature: Project Creation Feature
 
   @admin @duplicate_project
   Scenario Outline: Verify that the user cannot add duplicate project
+    Then the user navigates to Project Creation
     And I click the New Project button
     Then I enter the project details
       | projectCode   | projectName   | projectDescription   | projectManager   | clientName   | deliveryUnit   | bUHead   |
@@ -44,8 +75,20 @@ Feature: Project Creation Feature
       | projectCode | projectName | projectDescription    | projectManager | clientName | deliveryUnit | bUHead   |
       | SQA01       | Software QA | Testing purposes only | Rhysand        | Feyre      | FleetFloot   | Bat Boys |
 
+  # ------------------------
+  # Project Creation - Update
+  # ------------------------
+  @admin @update_project
+  Scenario: User without "Project Creation - Update" right cannot see update button
+    Given the user has no "Project Creation - Update" access
+      |adminEmail|accessRight|
+      |j3d@innodata.com|Proj-Update|
+    When the user navigates to Project Creation
+    Then the "Update" button should not be visible
+
   @admin @update_project
   Scenario Outline: Verify that the user can update the project
+    When the user navigates to Project Creation
     Then I search the project code
       | projectCode   |
       | <projectCode> |
@@ -66,8 +109,20 @@ Feature: Project Creation Feature
       | projectCode | projectName                | projectDescription | projectManager | clientName | deliveryUnit | bUHead |
       | SQA01       | Software Quality Assurance | Automation Testing | Pochi          | FoodPanda  | Urban Corp   | Chichi |
 
+  # ------------------------
+  # Project Creation - Delete
+  # ------------------------
+  @admin @delete_project
+  Scenario: User without "Project Creation - Delete" right cannot see delete button
+    Given the user has no "Project Creation - Delete" access
+        |adminEmail|accessRight|
+        |j3d@innodata.com|Proj-Delete|
+    When the user navigates to Project Creation
+    Then the "Delete" button should not be visible
+
   @admin @delete_project
   Scenario Outline: Verify that the user can delete project creation
+    When the user navigates to Project Creation
     Then I search the project code
       | projectCode   |
       | <projectCode> |

@@ -33,4 +33,5 @@ public class LandingPage extends BasePage {
     public void navigateToTalentInvitation() { navigateTo(TestConfigManager.getUrl() + "/TalentInvitation"); }
 
     public void navigateToTaskManagement() { navigateTo(TestConfigManager.getUrl() + "/TaskManagement"); }
+    public void navigateToDeliverWork() { navigateTo(TestConfigManager.getUrl() + "/DeliverWork"); }
 }

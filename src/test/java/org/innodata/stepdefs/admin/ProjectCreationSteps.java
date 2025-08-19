@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.innodata.pageobjects.LandingPage;
 import org.innodata.pageobjects.admin.ProjectCreationPage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
@@ -12,16 +13,20 @@ import java.util.List;
 import java.util.Map;
 
 public class ProjectCreationSteps {
+    private final LandingPage landingPage;
     private final ProjectCreationPage projectCreationPage;
     private String localProjectCode;
 
     public ProjectCreationSteps() {
+        this.landingPage = new LandingPage();
         this.localProjectCode = "";
         this.projectCreationPage = new ProjectCreationPage();
     }
 
     @When("I am in the Project Creation page")
-    public void iAmInProjectCreationPage(){ projectCreationPage.navigateToProjectCreationPage();}
+    public void iAmInProjectCreationPage(){
+        landingPage.navigateToMainIndex();
+    }
 
     @And("I click the New Project button")
     public void iClickNewProjectButton(){ projectCreationPage.iclickOnNewProjectCreationBtn(); }
@@ -171,6 +176,36 @@ public class ProjectCreationSteps {
         );
 
         projectCreationPage.waitSuccessNotificationNotPresent();
+    }
+
+    @Then("the \"Project Creation\" menu should be visible and accessible")
+    public void theProjectCreationMenuShouldBeVisibleAndAccessible() {
+        projectCreationPage.assertProjectCreationNavigationIsDisplayed(true);
+    }
+
+    @Then("the \"Project Creation\" menu should not be visible")
+    public void theProjectCreationMenuShouldNotBeVisible() {
+        projectCreationPage.assertProjectCreationNavigationIsDisplayed(false);
+    }
+
+    @When("the user navigates to Project Creation")
+    public void theUserNavigatesToProjectCreation() {
+        landingPage.navigateToProjectCreation();
+    }
+
+    @Then("the \"Create New Project\" button should not be visible")
+    public void theCreateNewProjectButtonShouldNotBeVisible() {
+        projectCreationPage.assertNewProjectButtonIsDisplayed(false);
+    }
+
+    @Then("the \"Update\" button should not be visible")
+    public void theUpdateButtonShouldNotBeVisible() {
+        projectCreationPage.assertUpdateButtonsIsDisplayed(false);
+    }
+
+    @Then("the \"Delete\" button should not be visible")
+    public void theDeleteButtonShouldNotBeVisible() {
+        projectCreationPage.assertDeleteButtonsIsDisplayed(false);
     }
 }
 

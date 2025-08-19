@@ -92,7 +92,7 @@ Feature: Access Rights for User Management Feature
     And the photo and e-signature should be uploaded successfully
     Examples:
       |firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
-      |SampleUser|Sample |Test Automation|Others|sample12345@samle.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+      |SampleUser|Sample |Test Automation|Others|sample12345@sample.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
   # Update Added User Details
   @admin @update_user_details
@@ -108,7 +108,7 @@ Feature: Access Rights for User Management Feature
       |<firstName>|<lastName>|<positionTitle>|<location>|<emailAddress>|<userType>|
     Examples:
       |oldEmailAddress|firstName|lastName|positionTitle|location|emailAddress|password|userType|photo|
-      |sample12345@example.com|SampleUser Update|Sample Updated|Philippines|Test Automation Updated|sample12345@example.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+      |sample12345@sample.com|SampleUser Update|Sample Updated|Test Automation Updated|Philippines|sample12345@example.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
   # Set User as Inactive
   @admin @set_user_as_inactive

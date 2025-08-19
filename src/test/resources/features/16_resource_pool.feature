@@ -100,6 +100,7 @@ Feature: Access Rights for Resource Pool Feature
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
       |j3d@innodata.com|Resource-Decline|Marvin           |Marzon       |SQA Tester 10|
 
+#/** COULD NOT BE TESTED DUE TO UNAVAILABLE FUNCTIONALITY
 #  @admin @auto_decline
 #  Scenario: Verify that a user with the "Resource Pool - Auto-Decline" access right can access and use the "Auto-Decline" functionality
 #    Given the user has "Resource Pool - Auto-Decline" access
@@ -111,6 +112,7 @@ Feature: Access Rights for Resource Pool Feature
 #    Given the user does not have "Resource Pool - Auto-Decline" access
 #    When the user navigates to the Resource Pool page
 #    Then the "Auto-Decline" button should not be visible
+#**/
 
   @admin @access_for_interview
   Scenario Outline: Verify that a user with the "Resource Pool - Interview" access right can access and use the "Interview" functionality

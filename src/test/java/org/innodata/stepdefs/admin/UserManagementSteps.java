@@ -52,6 +52,11 @@ public class UserManagementSteps {
         singleAccessRightSelection(dataTable);
     }
 
+    @When("the user has access to the Project Management functionality")
+    public void theUserHasAccessToTheProjectManagementFunctionality(DataTable dataTable) {
+        singleAccessRightSelection(dataTable);
+    }
+
     @Then("the user is logged in without Job Post access")
     public void theUserIsLoggedInWithoutJobManagementAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
@@ -174,6 +179,26 @@ public class UserManagementSteps {
 
     @Given("the user does not have \"Task Management - Approve\" access rights")
     public void theUserDoesNotHaveTaskManagementApproveAccessRights(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user has no \"Project Creation\" access")
+    public void theUserHasNoProjectCreationAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user has no \"Project Creation - New Project\" access")
+    public void theUserHasNoProjectCreationNewProjectAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user has no \"Project Creation - Update\" access")
+    public void theUserHasNoProjectCreationUpdateAccess(DataTable dataTable) {
+        noAccessRightsSelection(dataTable);
+    }
+
+    @Given("the user has no \"Project Creation - Delete\" access")
+    public void theUserHasNoProjectCreationDeleteAccess(DataTable dataTable) {
         noAccessRightsSelection(dataTable);
     }
 
