@@ -15,12 +15,12 @@ Feature: Access Rights for Resource Pool Feature
       |adminEmail|accessRight|
       |j3d@innodata.com|ResourcePool|
 
-  @admin @access_resource_pool
+  @admin @access_resource_pool @smoke
   Scenario: Verify that a user with the "Resource Pool" access right can view and access the menu
     When the user navigates to the main menu
     Then the "Resource Pool" menu should be visible and accessible
 
-  @admin @access_resource_pool
+  @admin @access_resource_pool @smoke
   Scenario Outline: Verify that a user without "Resource Pool" access cannot view or access the menu
     And the user does not have "Resource Pool" access
       |adminEmail|accessRight|

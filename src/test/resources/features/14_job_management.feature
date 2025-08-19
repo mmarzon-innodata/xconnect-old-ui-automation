@@ -65,7 +65,7 @@ Feature: Job Management Feature
       |SQA Tester 14|SQA TEST 03|Ongoing|The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards.|We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users.|5|8/30/2025|Fixed|10|15 hours/week|7|Beginner|Flexible|Phd|Computer Science|Beginner|Unit Testing|Expert|Integration Testing|English|Advanced|Philippines|Testing|Sample App|sample link|Lyca Alien Roslinda|Abegail Minoza|Marvin Marzon|This is the detailed description of the services.|Final Report (Dec 31, 2025)<br>2. Source Code<br>3. Documentation|$5,000 fixed price for the project|Laptop, Project Access Credentials, Test Environment|
       |SQA Tester 15|SQA TEST 03|Ongoing|The SQA Tester will execute test cases, identify and document defects, and verify fixes to ensure software meets quality standards.|We're seeking a meticulous SQA Tester to play a critical role in our product development lifecycle, ensuring the delivery of high-quality software to our users.|5|8/30/2025|Fixed|10|15 hours/week|7|Beginner|Flexible|Phd|Computer Science|Beginner|Unit Testing|Expert|Integration Testing|English|Advanced|Philippines|Testing|Sample App|sample link|Lyca Alien Roslinda|Abegail Minoza|Marvin Marzon|This is the detailed description of the services.|Final Report (Dec 31, 2025)<br>2. Source Code<br>3. Documentation|$5,000 fixed price for the project|Laptop, Project Access Credentials, Test Environment|
 
-  @admin @access_post_job
+  @admin @access_post_job @smoke
   Scenario: Verify that a user without "Post Job" access cannot view or access the Post Job functionality
     Then the user is logged in without Job Post access
       | adminEmail       | accessRight |
@@ -86,7 +86,7 @@ Feature: Job Management Feature
       | jobName    |
       | SQA Tester 09 |
 
-  @admin @access_match_candidate
+  @admin @access_match_candidate @smoke
   Scenario: Verify that a user without "Match Candidate" access cannot view or access the Match Candidate functionality
     Then the user is logged in without Match Candidate access
       | adminEmail       | accessRight |
@@ -110,7 +110,7 @@ Feature: Job Management Feature
       | jobName    | projectCode | jobType | jobDescription                                                                                                            | jobOverview                                                                                                                              |
       | SQA Tester 09 | SQA TEST 03 | Ongoing | The SQA Tester is responsible for executing test cases, logging defects, and validating fixes to ensure software quality. | We're looking for a detail-oriented SQA Tester to ensure high-quality software delivery through thorough validation and defect tracking. |
 
-  @admin @access_update_job
+  @admin @access_update_job @smoke
   Scenario: Verify that a user without the "Update Job" access right cannot see or use the Update functionality
     And the user does not have "Update Job" access rights
       | adminEmail       | accessRight |
@@ -118,7 +118,7 @@ Feature: Job Management Feature
     When the user navigates to the Job Management menu
     Then the "Update" button should not be visible or accessible
 
-  @admin @access_delete_job
+  @admin @access_delete_job @smoke
   Scenario: Verify that a user without the "Delete Job" access right cannot see or use the Delete functionality
     And the user does not have "Delete Job" access
       | adminEmail       | accessRight |
