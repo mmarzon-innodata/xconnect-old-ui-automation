@@ -89,7 +89,7 @@ public class FindWorkPage extends BasePage {
     }
 
     public void enterSearchBar(String jobTitle) {
-        enterTextSimple(searchBarInput, jobTitle);
+        enterTextJSThenPressEnter(searchBarInput, jobTitle);
 
         waitForElementInvisibility(preLoaderDiv);
         click(bestMatchTab);
