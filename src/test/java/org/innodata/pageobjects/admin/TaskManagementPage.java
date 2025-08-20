@@ -102,7 +102,7 @@ public class TaskManagementPage extends BasePage {
         click(selectFreelancer(freelancerName));
 
         click(createTaskSaveButton);
-        Assert.assertTrue(isElementVisible(successfulTaskMessage), "The success message is not present");
+        Assert.assertTrue(successNotification(), "The success message is not present");
     }
 
 }

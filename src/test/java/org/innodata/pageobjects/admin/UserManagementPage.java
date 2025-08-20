@@ -144,13 +144,15 @@ public class UserManagementPage extends BasePage {
         click(projectsTabLi);
         waitForElementInvisibility(projectsCheckboxLoadingDiv);
 
-        WebElement element = waitForElementVisibility(selectAllProjectsInput);
-        boolean isChecked = element.isSelected();
+        WebElement checkbox = waitForElementToBeClickable(selectAllProjectsInput);
 
-        int clickCount = isChecked ? 2 : 1;
-
-        for (int i = 0; i < clickCount; i++) {
-            element.click();
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+            // Recheck after click
+            if (!waitForElementToBeClickable(selectAllProjectsInput).isSelected()) {
+                // Try again if state didn’t change
+                waitForElementToBeClickable(selectAllProjectsInput).click();
+            }
         }
     }
 

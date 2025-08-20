@@ -143,7 +143,7 @@ Feature: Contract Management Feature
       | <jobName> | <projectCode> | <freelancerName> |
     Examples:
       | jobName | projectCode | freelancerName |
-      | SQA Tester 12 | SQA Tester 12 | Marvin Marzon |
+      | SQA Tester 12 | SQA Tester 03 | Marvin Marzon |
 
   @admin @filter_archived_contracts @smoke
   Scenario Outline: Verify that the user can filter archived contracts based on date range

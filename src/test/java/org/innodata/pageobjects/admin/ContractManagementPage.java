@@ -19,8 +19,6 @@ public class ContractManagementPage extends BasePage {
     private final By searchBar = By.id("searchInput");
 
     private final By filterByProjectSelect = By.id("projectSelectFilter");
-    private final By jobsAccordion = By.xpath("//button[@class='accordion-button collapsed']");
-    private final By filterJobResults = By.xpath("//button[contains(@class, 'list-group-item list-group-item-action')]");
 
     private final By activeContractProjectCodes = By.xpath("//tbody[@id='HiredContracts']//td[4]");
     private final By activeContractJobNames = By.xpath("//tbody[@id='HiredContracts']//td[3]");
@@ -46,6 +44,8 @@ public class ContractManagementPage extends BasePage {
     private final By archiveEndDates = By.xpath("//tbody[@id='ArchiveContracts']//td[9]");
 
     private final By amendButtons = By.xpath("//button[text()='Amend']");
+    private final By activeContractAmendButtons = By.xpath("//tbody[@id='HiredContracts']//button[text()='Amend']");
+    private final By historyContractAmendButtons = By.xpath("//tbody[@id='CompletedContracts']//button[text()='Amend']");
 
     private final By manageContractsMainNav = By.xpath("(//li[@class='nav-item dropdown'])[3]");
     private final By contractManagementSubNav = By.xpath("//li[@class='nav-item']//a[text()='Contract Management']");
@@ -250,9 +250,9 @@ public class ContractManagementPage extends BasePage {
         click(activeContractTab);
 
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(amendButtons), "The amend buttons of active contract tab is not present");
+            Assert.assertTrue(isElementVisible(activeContractAmendButtons), "The amend buttons of active contract tab is not present");
         } else {
-            Assert.assertFalse(isElementVisible(amendButtons), "the amend buttons of active contract tab is present");
+            Assert.assertFalse(isElementVisible(activeContractAmendButtons), "the amend buttons of active contract tab is present");
         }
     }
 
@@ -262,9 +262,9 @@ public class ContractManagementPage extends BasePage {
         click(contractHistoryTab);
 
         if (isExpectedVisible) {
-            Assert.assertTrue(isElementVisible(amendButtons), "The amend buttons of contract history tab is not present");
+            Assert.assertTrue(isElementVisible(historyContractAmendButtons), "The amend buttons of contract history tab is not present");
         } else {
-            Assert.assertFalse(isElementVisible(amendButtons), "The amend buttons of contract history tab is present");
+            Assert.assertFalse(isElementVisible(historyContractAmendButtons), "The amend buttons of contract history tab is present");
         }
     }
 
@@ -352,11 +352,12 @@ public class ContractManagementPage extends BasePage {
     public void downloadExcelContracts() throws InterruptedException {
         hoverOverElement(activeContractTab);
         click(activeContractTab);
-        Thread.sleep(2000);
+        Thread.sleep(3000);
         hoverOverElement(exportToExcelButton);
         click(exportToExcelButton);
 
         Assert.assertTrue(isElementVisible(freelancerHeaderNav), "Downloading the contract is not successful");
+        Thread.sleep(3000);
     }
 
     public void downloadedContractFileIsSuccessful(String jobName, String projectCode, String freelancerName) {
