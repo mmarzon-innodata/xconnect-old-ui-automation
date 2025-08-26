@@ -8,23 +8,43 @@ A Selenium WebDriver test automation framework using Java, TestNG, Cucumber, and
 - Java 21+
 - Maven 3.6+
 - Chrome/Firefox/Edge browser (for local execution)
-- BrowserStack account (for cloud execution)
+[//]: # (- BrowserStack account &#40;for cloud execution&#41;)
 
 ### Setup
 1. Clone the repository
 2. Update `src/test/resources/testConfig.properties` with your configuration
-3. For BrowserStack: Set environment variables or update config with credentials
+[//]: # (3. For BrowserStack: Set environment variables or update config with credentials)
+
+### Test Data Management
+Before executing scenarios, it is important to validate and prepare the **test data** and checkout **[test data matrix documentation](docs/test-execution-commands.md)**.  
+This ensures reliable test execution and avoids failures due to missing or invalid data.
+
+#### Sources of Test Data
+- **Gherkin Examples tables** in `.feature` files (parameterized inputs).
+- **External data files** (CSV, JSON, Excel) under `src/test/resources/testdata/`.
+- **Dynamic test data** generated during runtime (unique emails, project codes, etc.).
+
+#### Validation Steps
+1. **Check required values** – ensure all mandatory fields (e.g., `username`, `password`, `projectCode`) are populated.
+2. **Ensure uniqueness** – dynamic values (emails, IDs) must not conflict with existing test data.
+3. **Environment consistency** – confirm data exists in the target environment (e.g., staging database, sandbox account).
+4. **Mapping to scenarios** – verify that each `Scenario Outline` is linked to valid input rows from the Examples table.
+
+#### How to Run Test Data Checks
+```bash
+# Run data validation before executing full suite
+mvn test -DsuiteXmlFile="testng-validate-testdata.xml"
 
 ### Run Tests
 ```bash
 # Local execution (with video recording)
 mvn test
 
-# BrowserStack execution (cloud)
-mvn test -DsuiteXmlFile=testng-browserstack.xml
+# Hand-rolled Selenium Grid (local) End-to-End tests
+mvn test -DsuiteXmlFile="testng-handroll-grid-end-to-end.xml"
 
-# Specific test suite
-mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
+# Smoke tests
+mvn test -DsuiteXmlFile="testng-handroll-grid-smoke-testing.xml"
 ```
 
 ## Key Features
@@ -163,6 +183,7 @@ Comprehensive documentation is available in the `docs/` folder:
 
 - **[Complete Documentation](docs/README.md)** - Start here for full framework overview
 - **[Test Execution Commands](docs/test-execution-commands.md)** - Complete guide to all test commands
+- **[Test Data Matrix](docs/test-data-matrix.md)** - User roles and data scenarios
 - **[Page Objects](docs/page-objects/)** - POM architecture and usage
 - **[Step Definitions](docs/step-definitions/)** - Cucumber step implementations  
 - **[Context Management](docs/context/)** - User switching and data sharing
