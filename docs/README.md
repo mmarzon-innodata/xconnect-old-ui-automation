@@ -2,7 +2,7 @@
 
 This documentation provides comprehensive information about the Selenium Java Test Automation Framework, including detailed descriptions of all Page Object Models (POMs), Step Definitions, Context Management, and Utilities.
 
-## 📁 Documentation Structure
+## Documentation Structure
 
 ```
 docs/
@@ -30,35 +30,35 @@ docs/
     └── test-runners.md                # TestNG runner configurations
 ```
 
-## 🎯 Quick Navigation
+## Quick Navigation
 
-### 📄 Page Object Models
+### Page Object Models
 - **[Base Pages](page-objects/base-pages.md)** - Foundation classes for all page objects
 - **[Freelancer Pages](page-objects/freelancer-pages.md)** - Freelancer-specific page implementations
 - **[Admin Pages](page-objects/admin-pages.md)** - Admin-specific page implementations
 - **[Shared Pages](page-objects/shared-pages.md)** - Common page objects used across contexts
 
-### 🔄 Step Definitions
+### Step Definitions
 - **[Base Steps](step-definitions/base-steps.md)** - Core step definitions and context management
 - **[Freelancer Steps](step-definitions/freelancer-steps.md)** - Freelancer workflow step definitions
 - **[Admin Steps](step-definitions/admin-steps.md)** - Admin workflow step definitions
 - **[Mixed Context Steps](step-definitions/mixed-context-steps.md)** - Cross-context workflow steps
 
-### 🧠 Context Management
+### Context Management
 - **[Test Context](context/test-context.md)** - Test data and state management
 - **[User Context](context/user-context.md)** - User authentication and switching
 
-### 🛠️ Utilities
+### Utilities
 - **[Driver Management](utilities/driver-management.md)** - WebDriver factory and lifecycle
 - **[Web Interactions](utilities/web-interactions.md)** - Element interaction utilities
 - **[Browser Operations](utilities/browser-operations.md)** - Browser-specific operations
 - **[File Operations](utilities/file-operations.md)** - File handling and uploads
 
-### 🏃‍♂️ Test Execution
+### Test Execution
 - **[Test Execution Commands](test-execution-commands.md)** - Complete guide to all test execution commands
 - **[Test Runners](runners/test-runners.md)** - TestNG configuration and execution
 
-## 🚀 Getting Started
+## Getting Started
 
 1. **Framework Overview**: Start with this README to understand the overall structure
 2. **Test Execution**: Review [Test Execution Commands](test-execution-commands.md) for running tests
@@ -67,7 +67,7 @@ docs/
 5. **Context Management**: Learn about user switching and data sharing
 6. **Utilities**: Explore the utility classes for common operations
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 The framework follows these key patterns:
 
@@ -91,32 +91,32 @@ The framework follows these key patterns:
 - **Main Source**: Located in `src/main/java` for reusability
 - **Error Handling**: Comprehensive exception handling and logging
 
-## 📊 Framework Benefits
+## Framework Benefits
 
-### **🔄 Multi-User Context Support**
+### **Multi-User Context Support**
 - Switch between Freelancer, Admin, and Client contexts
 - Maintain separate authentication states
 - Support mixed-context scenarios
 
-### **🛠️ Comprehensive Utilities**
+### **Comprehensive Utilities**
 - Web element interactions with advanced waits
 - File operations and uploads
 - Browser management and navigation
 - Window and tab management
 - Advanced user interactions (Actions)
 
-### **📱 Execution Modes**
+### **Execution Modes**
 - **Local Execution**: With video recording and screenshots
 - **BrowserStack Cloud**: With built-in debugging features
 - **Smart Feature Management**: Automatic mode detection
 
-### **🧪 Test Organization**
+### **Test Organization**
 - Clear separation of concerns
 - Reusable components
 - Maintainable test structure
 - Comprehensive reporting
 
-## 🔍 Key Features
+## Key Features
 
 - ✅ **Multi-browser support** (Chrome, Firefox, Edge)
 - ✅ **Cloud execution** (BrowserStack integration)
@@ -127,7 +127,7 @@ The framework follows these key patterns:
 - ✅ **Allure reporting** (detailed test reports)
 - ✅ **Cucumber BDD** (Gherkin scenarios)
 
-## 📝 Contributing
+## Contributing
 
 When adding new features or pages:
 
@@ -137,7 +137,7 @@ When adding new features or pages:
 4. **Add Examples**: Provide usage examples in documentation
 5. **Test Thoroughly**: Ensure compatibility with existing features
 
-## 🆘 Support
+## Support
 
 For questions or issues:
 
