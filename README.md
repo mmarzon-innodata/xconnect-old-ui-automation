@@ -1,4 +1,4 @@
-# **[Unnamed Project]** Selenium Java Test Automation Framework
+# **XConnect** Selenium Java Test Automation Framework
 
 A Selenium WebDriver test automation framework using Java, TestNG, Cucumber, and Maven with support for multiple user contexts (Freelancer, Admin, Client), mixed-context scenarios, and both local and BrowserStack cloud execution.
 
@@ -38,18 +38,18 @@ mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
 ### **Smart Execution Modes**
 
 #### **Local Execution**
-- ✅ Custom video recording (JCodec at 3 FPS)
-- ✅ Screenshot capture on failure
-- ✅ Browser console log collection
-- ✅ Allure report attachments
-- ✅ WebDriverManager for automatic driver setup
+- Custom video recording (JCodec at 3 FPS)
+- Screenshot capture on failure
+- Browser console log collection
+- Allure report attachments
+- WebDriverManager for automatic driver setup
 
 #### **BrowserStack Cloud Execution**  
-- ✅ Built-in video recording and screenshots
-- ✅ Automatic console and network logs
-- ✅ Cross-browser and cross-platform testing
-- ✅ Test status marking and session annotations
-- ❌ No local recording conflicts
+- Built-in video recording and screenshots
+- Automatic console and network logs
+- Cross-browser and cross-platform testing
+- Test status marking and session annotations
+- No local recording conflicts
 
 ### **Comprehensive Utilities (Main Source)**
 Located in `src/main/java/org/innodata/utils/` for reusability:
@@ -67,7 +67,7 @@ Located in `src/main/java/org/innodata/utils/` for reusability:
 - **AdminBasePage**: Admin-specific navigation  
 - **Modular Pages**: Focused, single-responsibility pages
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -161,21 +161,21 @@ file_path=src/test/resources/upload-files/
 
 Comprehensive documentation is available in the `docs/` folder:
 
-- **[📖 Complete Documentation](docs/README.md)** - Start here for full framework overview
-- **[⚡ Test Execution Commands](docs/test-execution-commands.md)** - Complete guide to all test commands
-- **[🏗️ Page Objects](docs/page-objects/)** - POM architecture and usage
-- **[🔄 Step Definitions](docs/step-definitions/)** - Cucumber step implementations  
-- **[🧠 Context Management](docs/context/)** - User switching and data sharing
-- **[🛠️ Utilities](docs/utilities/)** - Utility classes and operations
-- **[🏃‍♂️ Test Runners](docs/runners/)** - Execution configurations
+- **[Complete Documentation](docs/README.md)** - Start here for full framework overview
+- **[Test Execution Commands](docs/test-execution-commands.md)** - Complete guide to all test commands
+- **[Page Objects](docs/page-objects/)** - POM architecture and usage
+- **[Step Definitions](docs/step-definitions/)** - Cucumber step implementations  
+- **[Context Management](docs/context/)** - User switching and data sharing
+- **[Utilities](docs/utilities/)** - Utility classes and operations
+- **[Test Runners](docs/runners/)** - Execution configurations
 
 ## Key Benefits
 
 ### **Utils in Main Source**
-- ✅ **Reusable** across projects and modules
-- ✅ **Distributable** as separate JAR
-- ✅ **Maven Best Practice** - proper separation of concerns
-- ✅ **IDE Support** - better autocomplete and navigation
+- **Reusable** across projects and modules
+- **Distributable** as separate JAR
+- **Maven Best Practice** - proper separation of concerns
+- **IDE Support** - better autocomplete and navigation
 
 ### **Smart Feature Management**
 - **Local Mode**: Custom recording, screenshots, detailed logging
