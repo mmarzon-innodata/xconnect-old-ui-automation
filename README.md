@@ -24,7 +24,7 @@ mvn test
 mvn test -DsuiteXmlFile=testng-browserstack.xml
 
 # Specific test suite
-mvn test -DsuiteXmlFile=testng-freelancer.xml
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
 ```
 
 ## Key Features
@@ -91,7 +91,7 @@ docs/                                 # Comprehensive documentation
 ### **Basic Test Execution**
 ```bash
 # Run all freelancer tests locally
-mvn test -DsuiteXmlFile=testng-freelancer.xml
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
 
 # Run admin tests on BrowserStack
 mvn test -DsuiteXmlFile=testng-admin.xml -Dexecution.mode=browserstack

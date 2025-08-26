@@ -1,0 +1,26 @@
+package org.innodata.runners;
+
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+
+@CucumberOptions(
+        features = {
+                "src/test/resources/features/17_contract_management.feature",
+                "src/test/resources/features/18_contract_management.feature"
+        },
+        glue = "org.innodata.stepdefs",
+        plugin = {
+                "pretty",
+                "html: reports/cucumber-html-report.html",
+                "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
+        }
+        // Tag expression examples:
+        // Use "and" to run scenarios that have both tags: "@admin and @jobm"
+        // Use "or" to run scenarios that have either tag: "@admin or @jobm"
+        // Use "not" to exclude a tag: "not @wip"
+        // Combine as needed: "@admin and not @wip"
+)
+
+public class TestRunAdminContractManagement extends AbstractTestNGCucumberTests {
+
+}
