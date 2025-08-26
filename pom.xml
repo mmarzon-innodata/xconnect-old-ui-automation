@@ -29,7 +29,7 @@
         <project.build.directory>${basedir}/target</project.build.directory>
         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
         <surefire.reports.directory>${project.build.directory}/surefire-reports</surefire.reports.directory>
-        <surefire.suite.xml>testng-production-smoke-testing.xml</surefire.suite.xml>
+        <surefire.suite.xml>testng-handroll-grid-smoke-testing.xml</surefire.suite.xml>
     </properties>
 
     <!-- Repositories for Dependencies -->

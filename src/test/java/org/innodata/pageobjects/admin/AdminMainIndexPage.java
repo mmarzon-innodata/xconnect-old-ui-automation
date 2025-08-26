@@ -34,8 +34,7 @@ public class AdminMainIndexPage extends BasePage {
 
     public void hireAnApplicant(String applicantName) {
         String hireButtonXpath = String.format(
-                "//div[@class='post'][.//a[contains(text(), '%s')]]//button[contains(text(), 'Hire')]",
-                applicantName);
+                "//div[@class='post'][.//a[contains(text(), '%s')]]//button[contains(text(), 'Hire')]", applicantName);
 
         long startTime = currentTimeMillis();
         long timeout = 100_000; // 100 seconds

@@ -47,13 +47,13 @@ mvn test -q
 ### **👤 Freelancer Tests**
 ```bash
 # Run all freelancer tests
-mvn test -DsuiteXmlFile=testng-freelancer.xml
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
 
 # Run freelancer tests with specific browser
-mvn test -DsuiteXmlFile=testng-freelancer.xml -Dbrowser=chrome
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml -Dbrowser=chrome
 
 # Run freelancer tests in headless mode
-mvn test -DsuiteXmlFile=testng-freelancer.xml -Dheadless=true
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml -Dheadless=true
 ```
 
 ### **🔧 Admin Tests**
@@ -512,7 +512,7 @@ mvn test -Dresource.monitoring=true
 ```bash
 # Complete local development test run
 mvn clean test \
-  -DsuiteXmlFile=testng-freelancer.xml \
+  -DsuiteXmlFile=testng-freelancer-profile.xml \
   -Dexecution.mode=local \
   -Dbrowser=chrome \
   -Dheadless=false \
@@ -622,7 +622,7 @@ mvn test
 mvn test -Dexecution.mode=browserstack
 
 # Freelancer tests only
-mvn test -DsuiteXmlFile=testng-freelancer.xml
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml
 
 # Admin tests only
 mvn test -DsuiteXmlFile=testng-admin.xml
@@ -643,7 +643,7 @@ mvn test allure:report
 ### **🎯 Test Suite Quick Commands**
 ```bash
 # All suites
-mvn test -DsuiteXmlFile=testng-freelancer.xml   # Freelancer only
+mvn test -DsuiteXmlFile=testng-freelancer-profile.xml   # Freelancer only
 mvn test -DsuiteXmlFile=testng-admin.xml        # Admin only
 mvn test -DsuiteXmlFile=testng-local.xml        # Local execution
 mvn test -DsuiteXmlFile=testng-browserstack.xml # BrowserStack execution
