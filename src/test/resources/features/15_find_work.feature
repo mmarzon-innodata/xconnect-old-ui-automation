@@ -71,7 +71,7 @@ Feature: Find Work Page Features
       |<projectName>|
     Examples:
       |jobTitle|projectName|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|signatureUpload|
-      |SQA Tester 12|Software Development in Tests|Marvin Marzon|08/01/2025|08/30/2025|10|tests|sample-signature.svg|
+      |SQA Tester 10|Software Development in Tests|Marvin Marzon|08/01/2025|08/30/2025|10|tests|sample-signature.svg|
 
   @freelancer @current_projects
   Scenario Outline: Verify that the "Current Project" panel displays the correct active project and excludes unrelated projects
@@ -83,7 +83,7 @@ Feature: Find Work Page Features
       |<notJobTitle2>|
     Examples:
       |jobTitle1|notJobTitle1|notJobTitle2|
-      |SQA Tester 12|Something that is not job|Something that is not|
+      |SQA Tester 10|Something that is not job|Something that is not|
 
   @freelancer @job_invites
   Scenario: Verify that the "Job Invites" panel appropriately indicates when no job invites have been received
