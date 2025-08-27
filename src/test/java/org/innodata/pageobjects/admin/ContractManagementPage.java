@@ -150,7 +150,7 @@ public class ContractManagementPage extends BasePage {
     }
 
     private By expiryContractRowRecord(String jobName, String projectCode, String freelancerName) {
-        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]", jobName, projectCode, freelancerName);
+        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][contains(normalize-space(),'%s')] and td[4][contains(normalize-space(),'%s')] and td[5][normalize-space()='%s']]", jobName, projectCode, freelancerName);
         return By.xpath(elementXpath);
     }
 
@@ -527,7 +527,6 @@ public class ContractManagementPage extends BasePage {
         hoverOverElement(expiryContractTab);
         click(expiryContractTab);
 
-        Thread.sleep(2000);
         hoverOverElement(expiryContractRowRecord(jobName, projectCode, freelancerName));
         click(expiryArchiveButton(jobName, projectCode, freelancerName));
 
