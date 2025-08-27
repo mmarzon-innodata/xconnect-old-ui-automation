@@ -145,7 +145,7 @@ public class ContractManagementPage extends BasePage {
     }
 
     private By expiryArchiveButton(String jobName, String projectCode, String freelancerName) {
-        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]//button[text()='Amend']", jobName, projectCode, freelancerName);
+        String elementXpath = String.format("//tbody[@id='ExpiryContracts']//tr[td[3][normalize-space()='%s'] and td[4][normalize-space()='%s'] and td[5][normalize-space()='%s']]//button[text()='Archive']", jobName, projectCode, freelancerName);
         return By.xpath(elementXpath);
     }
 
