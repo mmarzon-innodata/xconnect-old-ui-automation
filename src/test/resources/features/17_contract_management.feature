@@ -83,52 +83,52 @@ Feature: Contract Management Feature
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
 
-#/** NOT IMPLEMENTED YET
-#  # Contract Templates
-#  Scenario Outline: Verify that the new template button is accessible and functional
-#    When the user navigates to the "Contract Template" tab
-#    And clicks the "New Template" button
-#    And enters a template name and content
-#      | templateName   | location   | branchCode | contractSignatory | templateContent   |
-#      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
-#    And clicks "Save"
-#    Then the new contract template should be saved and visible in the list
-#      | templateName   | location   |
-#      | <templateName> | <location> |
-#    Examples:
-#      | templateName | location | branchCode | contractSignatory | templateContent |
-#      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 |  empty |This is a sample content from a test automation. |
-#
-#  Scenario Outline: Verify that the user can update the added template
-#    When the user navigates to the "Contract Template" tab
-#    And selects a template to edit
-#      | templateName   | location   |
-#      | <templateName> | <location> |
-#    And clicks the "Update" of '<templateName>' button
-#    And modifies the template details
-#      | templateName   | location   | branchCode | contractSignatory | templateContent   |
-#      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
-#    And clicks "Save"
-#    Then the changes should be reflected in the template list
-#      | templateName   | location   |
-#      | <templateName> | <location> |
-#    Examples:
-#      | templateName | location | branchCode | contractSignatory | templateContent |
-#      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 | [empty] | This is an updated sample content from a test automation. |
-#
-#  Scenario Outline: Verify that the user can delete the added template
-#    When the user navigates to the "Contract Template" tab
-#    And selects a template to delete
-#      | templateName   | location   |
-#      | <templateName> | <location> |
-#    And clicks the "Delete" of '<templateName>' button
-#    Then the template should be removed from the list
-#      | templateName   | location   |
-#      | <templateName> | <location> |
-#    Examples:
-#      | templateName | location |
-#      | Test Automation Sample Contract Template | Philippines |
-#**/
+""" /** NOT IMPLEMENTED YET
+  # Contract Templates
+  Scenario Outline: Verify that the new template button is accessible and functional
+    When the user navigates to the "Contract Template" tab
+    And clicks the "New Template" button
+    And enters a template name and content
+      | templateName   | location   | branchCode | contractSignatory | templateContent   |
+      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
+    And clicks "Save"
+    Then the new contract template should be saved and visible in the list
+      | templateName   | location   |
+      | <templateName> | <location> |
+    Examples:
+      | templateName | location | branchCode | contractSignatory | templateContent |
+      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 |  empty |This is a sample content from a test automation. |
+
+  Scenario Outline: Verify that the user can update the added template
+    When the user navigates to the "Contract Template" tab
+    And selects a template to edit
+      | templateName   | location   |
+      | <templateName> | <location> |
+    And clicks the "Update" of '<templateName>' button
+    And modifies the template details
+      | templateName   | location   | branchCode | contractSignatory | templateContent   |
+      | <templateName> | <location> |<branchCode>|<contractSignatory>| <templateContent> |
+    And clicks "Save"
+    Then the changes should be reflected in the template list
+      | templateName   | location   |
+      | <templateName> | <location> |
+    Examples:
+      | templateName | location | branchCode | contractSignatory | templateContent |
+      | Test Automation Sample Contract Template | Philippines |TEST-AUTO-PHI-1 | [empty] | This is an updated sample content from a test automation. |
+
+  Scenario Outline: Verify that the user can delete the added template
+    When the user navigates to the "Contract Template" tab
+    And selects a template to delete
+      | templateName   | location   |
+      | <templateName> | <location> |
+    And clicks the "Delete" of '<templateName>' button
+    Then the template should be removed from the list
+      | templateName   | location   |
+      | <templateName> | <location> |
+    Examples:
+      | templateName | location |
+      | Test Automation Sample Contract Template | Philippines |
+"""
 
   # Archive Contract
   @admin @archive_contract
