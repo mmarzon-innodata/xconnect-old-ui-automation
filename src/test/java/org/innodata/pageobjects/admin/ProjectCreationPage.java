@@ -181,7 +181,7 @@ public class ProjectCreationPage extends BasePage {
     }
 
     public boolean isProjectRowPresent(String code) {
-        By row = By.xpath("//tbody[@id='ActiveProject']//tr[td[contains(normalize-space(),'" + code + "')]]");
+        By row = By.xpath(String.format("//tbody[@id='ActiveProject']//tr[td[contains(normalize-space(),'%s')]]", code));
         return isElementVisible(row);
     }
 
