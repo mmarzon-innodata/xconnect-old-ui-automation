@@ -523,10 +523,11 @@ public class ContractManagementPage extends BasePage {
         hoverOverElement(contractTemplateRowRecord(templateName, location));
     }
 
-    public void clickExpiryContractArchiveButton(String jobName, String projectCode, String freelancerName) {
+    public void clickExpiryContractArchiveButton(String jobName, String projectCode, String freelancerName) throws InterruptedException {
         hoverOverElement(expiryContractTab);
         click(expiryContractTab);
 
+        Thread.sleep(2000);
         hoverOverElement(expiryContractRowRecord(jobName, projectCode, freelancerName));
         click(expiryArchiveButton(jobName, projectCode, freelancerName));
 
