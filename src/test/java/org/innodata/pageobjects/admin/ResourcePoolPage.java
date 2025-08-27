@@ -39,7 +39,7 @@ public class ResourcePoolPage extends BasePage {
     private By appliedForAssessmentButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'For Assessment')]");
     private By appliedHireButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'Hire')]");
     private By appliedDeclineButtons = By.xpath("//div[@id='dvApplied']//following-sibling::div[@class='btn-group']//button[contains(text(), 'Decline')]");
-    private By forAssessmentInterviewButtons = By.xpath("//div[@id='dvAssessment']/following-sibling::div[@class='btn-group']//button[contains(text(), 'For Interview (Level 1)')]");
+    private By forAssessmentInterviewButtons = By.xpath("//div[@id='dvForAssessment']//div[@class='btn-group']//button[contains(text(),'For Interview (Level 1)')]");
 
     private By bestMatchSendInviteButton(String freelancerName) {
         String sendInviteButtonXpath = String.format("(//div[@class='post'][.//a[normalize-space()='%s']]//button[contains(@onclick, \"SendInvite(\")])[1]", freelancerName);
