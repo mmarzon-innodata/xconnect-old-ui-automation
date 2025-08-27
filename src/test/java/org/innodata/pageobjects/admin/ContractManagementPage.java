@@ -338,8 +338,7 @@ public class ContractManagementPage extends BasePage {
         enterTextJSThenPressEnter(searchBar, jobName);
         hoverOverElement(activeContractTab);
         click(activeContractTab);
-        hoverOverElement(managementRowRecord(jobName,projectCode, freelancerName));
-
+        Thread.sleep(500);
         click(managementCheckbox(jobName,projectCode, freelancerName));
         Thread.sleep(3000);
         click(downloadContractButton);
