@@ -355,7 +355,7 @@ public class ContractManagementSteps {
     }
 
     @And("clicks the \"Archive\" button on a contract")
-    public void clicksTheArchiveButtonOnAContract(DataTable dataTable) {
+    public void clicksTheArchiveButtonOnAContract(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String jobName = userData.get("jobName");
