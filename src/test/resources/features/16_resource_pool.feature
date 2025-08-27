@@ -122,7 +122,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |Marvin           |Marzon        |SQA Tester 11|
+      |Marvin           |Marzon        |SQA Tester 14|
 
   @admin @access_for_interview
   Scenario Outline: Verify that a user without "Resource Pool - Interview" access cannot view or access the functionality
@@ -135,4 +135,4 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Interview|Marvin           |Marzon        |SQA Tester 11|
+      |j3d@innodata.com|Resource-Interview|Marvin           |Marzon        |SQA Tester 14|
