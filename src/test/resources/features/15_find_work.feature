@@ -71,7 +71,7 @@ Feature: Find Work Page Features
       |<projectName>|
     Examples:
       |jobTitle|projectName|freelancerName|dateStarted|dateEnded|rateInUSD|contractTemplate|signatureUpload|
-      |SQA Tester 10|Software Development in Tests|Marvin Marzon|08/01/2025|08/30/2025|10|tests|sample-signature.svg|
+      |SQA Tester 12|Software Development in Tests|Marvin Marzon|08/01/2025|08/30/2025|10|tests|sample-signature.svg|
 
   @freelancer @current_projects
   Scenario Outline: Verify that the "Current Project" panel displays the correct active project and excludes unrelated projects
