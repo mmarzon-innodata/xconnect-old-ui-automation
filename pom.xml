@@ -182,7 +182,7 @@
                     <parallel>tests</parallel>
                     <threadCount>4</threadCount>
                     <suiteXmlFiles>
-                        <suiteXmlFile>${Xml}</suiteXmlFile>
+                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
                     <useFile>true</useFile>
                     <reportsDirectory>${surefire.reports.directory}</reportsDirectory>
