@@ -4,6 +4,7 @@ import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
@@ -69,13 +70,18 @@ public class ContractManagementPage extends BasePage {
     private final By updateTemplateButtons = By.xpath("//button[contains(@onclick, 'showUpdateTempModal(')]");
     private final By deleteTemplateButtons = By.xpath("//button[@style='display:inline;' and contains(@onclick, 'showDeleteModal(')]");
 
-
     private List<String> getElementsTexts(By locator) {
-        List<WebElement> elements = findVisibleElements(locator);
-
-        return elements.stream()
-                .map(el -> el.getText().trim())
-                .toList();
+        for (int i = 0; i < 3; i++) {
+            try {
+                return driver.findElements(locator).stream()
+                        .map(el -> el.getText().trim())
+                        .filter(text -> !text.isEmpty())
+                        .toList();
+            } catch (StaleElementReferenceException e) {
+                System.out.println("Retrying getElementsTexts due to stale element... attempt " + (i + 1));
+            }
+        }
+        throw new RuntimeException("Failed to fetch texts after retries for: " + locator);
     }
 
     private By contractTemplateRowRecord(String templateName, String location) {
