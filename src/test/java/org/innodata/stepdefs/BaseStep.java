@@ -1,6 +1,7 @@
 package org.innodata.stepdefs;
 
 import io.cucumber.java.After;
+import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Allure;
@@ -16,6 +17,7 @@ import org.testng.ITestContext;
 import org.testng.ITestResult;
 
 import java.awt.*;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -151,13 +153,6 @@ public class BaseStep {
         }
     }
 
-//    @Before(order = 1)
-//    public void setInitialUserContext(Scenario scenario) {
-//        TestContext.UserType initialUserType = determineInitialUserTypeFromScenario(scenario);
-//        testContext.setCurrentUserType(initialUserType);
-//        userContext.switchToUser(initialUserType);
-//    }
-
     private void startVideoRecording(Scenario scenario) {
         // Only record videos for local execution - BrowserStack has built-in recording
         if (!isBrowserStackExecution) {
@@ -170,65 +165,6 @@ public class BaseStep {
                 // Don't fail the test if recording fails to start
             }
         }
-    }
-
-    /**
-     * Switch to a different user context during test execution
-     */
-    protected void switchToUser(TestContext.UserType userType) {
-        System.out.println("🔄 Switching to user type: " + userType);
-        testContext.setCurrentUserType(userType);
-        userContext.switchToUser(userType);
-    }
-
-    /**
-     * Switch to admin user context
-     */
-    protected void switchToAdmin() {
-        switchToUser(TestContext.UserType.ADMIN);
-    }
-
-    /**
-     * Switch to freelancer user context
-     */
-    protected void switchToFreelancer() {
-        switchToUser(TestContext.UserType.FREELANCER);
-    }
-
-    /**
-     * Get current user type
-     */
-    protected TestContext.UserType getCurrentUserType() {
-        return testContext.getCurrentUserType();
-    }
-
-    /**
-     * Check if currently authenticated as specific user type
-     */
-    protected boolean isCurrentUser(TestContext.UserType userType) {
-        return testContext.getCurrentUserType() == userType;
-    }
-
-    private TestContext.UserType determineInitialUserTypeFromScenario(Scenario scenario) {
-        String scenarioName = scenario.getName().toLowerCase();
-        List<String> tags = scenario.getSourceTagNames().stream()
-                .map(String::toLowerCase)
-                .toList();
-
-        // Check tags first
-        if (tags.contains("@admin")) {
-            return TestContext.UserType.ADMIN;
-        } else if (tags.contains("@freelancer")) {
-            return TestContext.UserType.FREELANCER;
-        }
-
-        // Check scenario name
-        if (scenarioName.contains("admin")) {
-            return TestContext.UserType.ADMIN;
-        }
-
-        // Default to freelancer
-        return TestContext.UserType.FREELANCER;
     }
 
     @After(order = 1)
@@ -280,16 +216,29 @@ public class BaseStep {
     }
 
     private void captureScreenshot(Scenario scenario) {
+        if (driver == null) {
+            System.err.println("⚠️ Driver is null, skipping screenshot");
+            return;
+        }
+
+        // Check if the session is alive
+        try {
+            driver.getTitle(); // will throw if session is dead
+        } catch (Exception e) {
+            System.err.println("⚠️ WebDriver session already closed, cannot take screenshot");
+            return;
+        }
+
         try {
             String sanitizedScenarioName = scenario.getName().replaceAll("[^a-zA-Z0-9_-]", "_");
             String screenshotPath = Screenshot.takeScreenshot(driver, sanitizedScenarioName);
 
             if (screenshotPath != null) {
-                try (InputStream screenshotInputStream = new FileInputStream(screenshotPath)) {
+                File screenshotFile = new File(screenshotPath);
+
+                try (InputStream screenshotInputStream = new FileInputStream(screenshotFile)) {
                     Allure.addAttachment("Screenshot on Failure", "image/png", screenshotInputStream, "png");
                     System.out.println("📸 Screenshot captured: " + screenshotPath);
-                } catch (IOException e) {
-                    System.err.println("⚠️ Failed to attach screenshot: " + e.getMessage());
                 }
             }
         } catch (Exception e) {

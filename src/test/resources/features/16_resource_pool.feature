@@ -62,7 +62,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |Marvin           |Marzon        |SQA Tester 10|
+      |Marvin           |Marzon        |SQA Tester 11|
 
   @admin @access_hire
   Scenario Outline: Verify that a user without "Resource Pool - Hire" access cannot view or access the functionality
@@ -75,7 +75,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Hire|Marvin           |Marzon        |SQA Tester 10|
+      |j3d@innodata.com|Resource-Hire|Marvin           |Marzon        |SQA Tester 11|
 
   @admin @access_decline
   Scenario Outline: Verify that a user with the "Resource Pool - Decline" access right can access and use the "Decline" functionality
@@ -85,7 +85,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |freelancerFirstName|freelancerLastName|jobTitle|
-      |Marvin           |Marzon        |SQA Tester 10|
+      |Marvin           |Marzon        |SQA Tester 11|
 
   @admin @access_decline
   Scenario Outline: Verify that a user without "Resource Pool - Decline" access cannot view or access the functionality
@@ -98,7 +98,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Decline|Marvin           |Marzon       |SQA Tester 10|
+      |j3d@innodata.com|Resource-Decline|Marvin           |Marzon       |SQA Tester 11|
 
 #/** COULD NOT BE TESTED DUE TO UNAVAILABLE FUNCTIONALITY
 #  @admin @auto_decline
