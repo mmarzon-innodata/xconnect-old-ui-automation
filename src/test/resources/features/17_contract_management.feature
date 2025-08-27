@@ -83,7 +83,8 @@ Feature: Contract Management Feature
     When the user navigates to the "Expiring Contracts" tab
     Then only contracts expiring within the next month should be listed
 
-""" /** NOT IMPLEMENTED YET
+"""
+## NOT IMPLEMENTED YET
   # Contract Templates
   Scenario Outline: Verify that the new template button is accessible and functional
     When the user navigates to the "Contract Template" tab
