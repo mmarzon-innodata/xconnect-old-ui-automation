@@ -300,7 +300,7 @@ public class PostJobPage extends BasePage {
     }
 
     public void addInterviewer(String interviewerName) {
-        selectDropdownByVisibleText(selectInterviewer, interviewerName);
+        selectDropdownByTextWithinLocator(selectInterviewer, interviewerName);
         click(interviewerAddBtn);
     }
 
