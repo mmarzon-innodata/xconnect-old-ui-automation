@@ -90,12 +90,6 @@ public class DriverFactory {
                 System.out.println("🌐 Initializing Chrome driver");
                 WebDriverManager.chromedriver().setup();
                 ChromeOptions chromeOptions = createChromeOptions();
-                Map<String, Object> prefs = new HashMap<>();
-                prefs.put("download.default_directory", System.getProperty("user.home") + File.separator + "Downloads");
-                prefs.put("download.prompt_for_download", false);
-                prefs.put("download.directory_upgrade", true);
-                prefs.put("safebrowsing.enabled", true);
-                chromeOptions.setExperimentalOption("prefs", prefs);
                 driver = new ChromeDriver(chromeOptions);
                 System.out.println("✅ Chrome driver created successfully");
                 break;
@@ -170,12 +164,24 @@ public class DriverFactory {
     public static void quitDriver() {
         WebDriver driver = driverThreadLocal.get();
         if (driver != null) {
+            try {
+                // Small ping to check if session is still alive
+                driver.getTitle();
+            } catch (Exception e) {
+                System.err.println("⚠️ Driver session already gone: " + e.getMessage());
+            }
+
             String executionMode = System.getProperty("execution.mode", "local");
             if ("browserstack".equalsIgnoreCase(executionMode)) {
                 BrowserStackDriverFactory.quitDriver();
             } else {
-                System.out.println("🔚 Quitting driver: " + driver.getClass().getSimpleName() + " on thread: " + Thread.currentThread().getName());
-                driver.quit();
+                try {
+                    System.out.println("🔚 Quitting driver: " + driver.getClass().getSimpleName() +
+                            " on thread: " + Thread.currentThread().getName());
+                    driver.quit();
+                } catch (Exception e) {
+                    System.err.println("⚠️ Error during driver.quit(): " + e.getMessage());
+                }
             }
             driverThreadLocal.remove();
         }

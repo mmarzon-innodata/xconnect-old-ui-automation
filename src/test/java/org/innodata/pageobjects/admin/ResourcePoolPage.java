@@ -129,6 +129,8 @@ public class ResourcePoolPage extends BasePage {
             Assert.assertTrue(isElementVisible(appliedForAssessmentButtons),
                     "The for assessment button is not present in the applied tab given the freelancer name " +
                             freelancerName + " and job name " + jobName);
+            click(forAssessmentButton(freelancerName, jobName));
+            Assert.assertTrue(successNotification(), "The success notification is not present");
         }
         else {
             Assert.assertFalse(isElementVisible(appliedForAssessmentButtons),
