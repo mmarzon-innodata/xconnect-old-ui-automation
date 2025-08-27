@@ -45,7 +45,6 @@ Feature: Job Management Feature
       |<appName>|<link>|
     And I select interviewer
       | interviewerName  |
-      |<interviewerName1>|
       |<interviewerName2>|
     Then I select a contract approver
       | contractApproverName |
