@@ -236,8 +236,8 @@ public class UserManagementSteps {
 
         userManagementPage.checkAccessRight(accessString);
 
-        Thread.sleep(2000);
         userManagementPage.waitForSuccessMessageInvisible();
+        Thread.sleep(1000);
     }
 
     @And("the \"User Management\" menu should be visible and accessible")
