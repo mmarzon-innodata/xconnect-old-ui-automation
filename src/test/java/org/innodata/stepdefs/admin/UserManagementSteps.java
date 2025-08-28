@@ -236,7 +236,7 @@ public class UserManagementSteps {
 
         userManagementPage.checkAccessRight(accessString);
 
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         userManagementPage.waitForSuccessMessageInvisible();
     }
 
