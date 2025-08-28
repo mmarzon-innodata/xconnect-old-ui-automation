@@ -256,10 +256,7 @@ public class WebElementUtils {
             scrollAndFocus(dropdownElement);
             dropdownElement.click();
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            scrollAndFocus(optionElement);
-            optionElement.click();
+            waitForElementToBeClickable(By.xpath(optionXpath)).click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
         }
@@ -276,9 +273,7 @@ public class WebElementUtils {
             dropdownElement.click();
 
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            scrollAndFocus(optionElement);
-            optionElement.click();
+            waitForElementToBeClickable(By.xpath(optionXpath)).click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
         }
@@ -297,9 +292,7 @@ public class WebElementUtils {
             String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
                     dropdownXpath, visibleText);
 
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            scrollAndFocus(optionElement);
-            optionElement.click();
+            waitForElementToBeClickable(By.xpath(optionXpath)).click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
         }
