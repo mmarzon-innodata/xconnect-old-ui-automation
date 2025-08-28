@@ -250,13 +250,21 @@ public class WebElementUtils {
     public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
-        
+
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
             scrollAndFocus(dropdownElement);
             dropdownElement.click();
+
+            // Finding the option element by visible text
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
-            waitForElementToBeClickable(By.xpath(optionXpath)).click();
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+
+            // Scroll the option element into view
+            scrollAndFocus(optionElement);
+
+            // Click the option
+            optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
         }
@@ -272,8 +280,15 @@ public class WebElementUtils {
             scrollAndFocus(dropdownElement);
             dropdownElement.click();
 
+            // Finding the option element by visible text and postfix
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
-            waitForElementToBeClickable(By.xpath(optionXpath)).click();
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+
+            // Scroll the option element into view
+            scrollAndFocus(optionElement);
+
+            // Click the option
+            optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
         }
@@ -292,7 +307,13 @@ public class WebElementUtils {
             String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
                     dropdownXpath, visibleText);
 
-            waitForElementToBeClickable(By.xpath(optionXpath)).click();
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+
+            // Scroll the option element into view
+            scrollAndFocus(optionElement);
+
+            // Click the option
+            optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
         }
