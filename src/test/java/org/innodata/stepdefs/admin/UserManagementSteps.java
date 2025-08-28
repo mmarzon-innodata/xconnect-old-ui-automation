@@ -28,32 +28,32 @@ public class UserManagementSteps {
     }
 
     @When("the user has access to the Job Management functionality")
-    public void theUserHasAccessToTheJobManagementFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheJobManagementFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
     @When("the user has access to the Resource Pool functionality")
-    public void theUserHasAccessToTheResourcePoolFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheResourcePoolFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
     @When("the user has access to the Contract Management functionality")
-    public void theUserHasAccessToTheContractManagementFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheContractManagementFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
     @When("the user has access to the Task Management functionality")
-    public void theUserHasAccessToTheTaskManagementFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheTaskManagementFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
     @When("the user has access to the User Management functionality")
-    public void theUserHasAccessToTheUserManagementFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheUserManagementFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
     @When("the user has access to the Project Management functionality")
-    public void theUserHasAccessToTheProjectManagementFunctionality(DataTable dataTable) {
+    public void theUserHasAccessToTheProjectManagementFunctionality(DataTable dataTable) throws InterruptedException {
         singleAccessRightSelection(dataTable);
     }
 
