@@ -13,8 +13,8 @@ public class TaskManagementPage extends BasePage {
     private final By createTaskModal = By.xpath("(//div[@class='modal-content'])[2]");
     private final By addNewTaskModal = By.xpath("//div[@class='modal fade show' and @id='modal-Task' and contains(@style, 'display: block;')]//div[@class='modal-content']");
 
-    private final By projectCodeSelect = By.id("projectSelect");
-    private final By jobCodeSelect = By.id("jobSelect");
+    private final By projectCodeSelect = By.xpath("//select[@id='projectSelect' and @name='ProjectId']");
+    private final By jobCodeSelect = By.xpath("//select[@id='jobSelect' and @name='JobId']");
     private final By taskDescriptionTextArea = By.name("TaskDescription");
     private final By createTaskSaveButton = By.xpath("(//button[text()='Save'])[2]");
     private final By successfulTaskMessage = By.xpath("//div[contains(text(), 'task(s) added successfully')]");
