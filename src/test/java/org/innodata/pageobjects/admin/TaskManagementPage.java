@@ -98,8 +98,8 @@ public class TaskManagementPage extends BasePage {
         waitForElementsVisibility(createTaskModal);
         selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
-        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
         enterText(taskDescriptionTextArea, taskDescription);
+        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
         click(selectFreelancer(freelancerName));
 
         click(createTaskSaveButton);
