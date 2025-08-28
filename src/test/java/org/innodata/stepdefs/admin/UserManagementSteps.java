@@ -224,7 +224,7 @@ public class UserManagementSteps {
                 "The access rights changes on save notification is not present");
     }
 
-    private void singleAccessRightSelection(DataTable dataTable) {
+    private void singleAccessRightSelection(DataTable dataTable) throws InterruptedException {
         Map<String, String> userData = dataTable.asMaps().getFirst();
 
         String userEmail = userData.get("adminEmail");
@@ -235,6 +235,8 @@ public class UserManagementSteps {
         userManagementPage.clickUpdateButton(userEmail);
 
         userManagementPage.checkAccessRight(accessString);
+
+        Thread.sleep(1000);
         userManagementPage.waitForSuccessMessageInvisible();
     }
 
