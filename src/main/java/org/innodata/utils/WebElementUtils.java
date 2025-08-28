@@ -289,29 +289,20 @@ public class WebElementUtils {
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
-            // Wait for the dropdown to be visible and open it
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);  // Optional: Scroll to dropdown first
-            dropdownElement.click();  // Open the dropdown
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
 
-            // Generate XPath for the option based on visible text
             String dropdownXpath = toSelectXpath(dropdownLocator);
-            String optionXpath = String.format("%s//option[normalize-space(text())='%s']", dropdownXpath, visibleText);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
+                    dropdownXpath, visibleText);
 
-            // Find the option element
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            // Use JavaScript to scroll the option element into view
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", optionElement);
-
-            // Use JavaScript to simulate mouse hover over the option element to trigger the hover effects
-            ((JavascriptExecutor) driver).executeScript("var evt = new MouseEvent('mouseover', { 'bubbles': true, 'cancelable': true }); arguments[0].dispatchEvent(evt);", optionElement);
-
-            // Now click the option element
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", optionElement);
-
+            scrollAndFocus(optionElement);
+            optionElement.click();
+            Thread.sleep(2000);
         } catch (Exception e) {
-            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s'", visibleText), e);
+            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
         }
     }
 
