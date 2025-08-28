@@ -96,7 +96,8 @@ public class TaskManagementPage extends BasePage {
         click(createTaskButton);
 
         waitForElementsVisibility(createTaskModal);
-        selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
+        Thread.sleep(1000);
+        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
         Thread.sleep(2000);
         selectNativeDropdownByVisibleText(jobCodeSelect, jobCode);
         enterText(taskDescriptionTextArea, taskDescription);
