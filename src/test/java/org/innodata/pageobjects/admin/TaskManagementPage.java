@@ -2,6 +2,8 @@ package org.innodata.pageobjects.admin;
 
 import org.innodata.pageobjects.BasePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 
 public class TaskManagementPage extends BasePage {
@@ -95,8 +97,10 @@ public class TaskManagementPage extends BasePage {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
-        waitForElementsVisibility(createTaskModal);
         selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
+        Select projecSelect = new Select(waitForElementToBeClickable(projectCodeSelect));
+
+        projecSelect.selectByVisibleText(projectCode);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
         enterText(taskDescriptionTextArea, taskDescription);
         selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
