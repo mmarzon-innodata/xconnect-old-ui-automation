@@ -91,12 +91,13 @@ public class TaskManagementPage extends BasePage {
         }
     }
 
-    public void setCreateTask(String projectCode, String jobCode, String taskDescription, String freelancerName) {
+    public void setCreateTask(String projectCode, String jobCode, String taskDescription, String freelancerName) throws InterruptedException {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
         waitForElementsVisibility(createTaskModal);
-        selectDropdownByVisibleTextWithPostfix(projectCodeSelect, projectCode, 1);
+        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
+        Thread.sleep(2000);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
         enterText(taskDescriptionTextArea, taskDescription);
         click(selectFreelancer(freelancerName));
