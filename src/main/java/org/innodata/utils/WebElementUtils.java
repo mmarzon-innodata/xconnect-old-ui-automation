@@ -289,20 +289,31 @@ public class WebElementUtils {
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
+            // Wait for the dropdown to be visible and open it
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);
-            dropdownElement.click();
+            scrollAndFocus(dropdownElement);  // Optional: Scroll to dropdown first
+            dropdownElement.click();  // Open the dropdown
 
+            // Generate XPath for the option based on visible text
             String dropdownXpath = toSelectXpath(dropdownLocator);
-            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
-                    dropdownXpath, visibleText);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']", dropdownXpath, visibleText);
 
+            // Find the option element
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            scrollAndFocus(optionElement);
-            optionElement.click();
-            Thread.sleep(2000);
+
+            // Forcefully scroll the option into view
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoViewIfNeeded(true);", optionElement);
+
+            // Ensure the element is visible and interactable
+            if (optionElement.isDisplayed() && optionElement.isEnabled()) {
+                // Use JavaScript to simulate the click
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", optionElement);
+            } else {
+                throw new RuntimeException("Option element is not clickable: " + visibleText);
+            }
+
         } catch (Exception e) {
-            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
+            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s'", visibleText), e);
         }
     }
 
