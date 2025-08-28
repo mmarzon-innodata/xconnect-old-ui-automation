@@ -289,49 +289,42 @@ public class WebElementUtils {
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
+            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            scrollAndFocus(dropdownElement);
+            dropdownElement.click();
+
+            String dropdownXpath = toSelectXpath(dropdownLocator);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
+                    dropdownXpath, visibleText);
+
+            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+            scrollAndFocus(optionElement);
+            optionElement.click();
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
+        }
+    }
+
+    public void selectDropdownByTextWithinLocatorWithoutFocus(By dropdownLocator, String visibleText) {
+        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+        Assert.assertNotNull(visibleText, "Visible text cannot be null");
+
+        try {
             // Wait for the dropdown to be visible and open it
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);  // Optional: Scroll to dropdown first
             dropdownElement.click();  // Open the dropdown
-
-            // Wait for all options to be loaded (if options are loaded dynamically)
-            waitForAllOptionsToLoad(dropdownLocator);
 
             // Generate XPath for the option based on visible text
             String dropdownXpath = toSelectXpath(dropdownLocator);
             String optionXpath = String.format("%s//option[normalize-space(text())='%s']", dropdownXpath, visibleText);
 
-            // Find the option element
+            // Wait for the option to be clickable and click it
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            // Forcefully scroll the option into view (scroll within the dropdown container)
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoViewIfNeeded(true);", optionElement);
-
-            // Ensure the element is visible and interactable
-            if (optionElement.isDisplayed() && optionElement.isEnabled()) {
-                // Use JavaScript to simulate the click
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", optionElement);
-            } else {
-                throw new RuntimeException("Option element is not clickable: " + visibleText);
-            }
-
+            optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option with text '%s'", visibleText), e);
         }
     }
-
-    // Wait for all options to load (important for dynamic AJAX-loaded dropdowns)
-    private void waitForAllOptionsToLoad(By dropdownLocator) {
-        WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-
-        // Wait until the dropdown options are populated, assuming options are <option> elements
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//select[@id='" + dropdownLocator + "']/option")));
-
-        // If options are loaded dynamically, you may want to wait until a specific option appears
-        // wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//option[text()='Some Option']")));
-    }
-
 
     private String toSelectXpath(By locator) {
         String locatorStr = locator.toString();
