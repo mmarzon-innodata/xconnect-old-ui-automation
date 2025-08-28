@@ -253,17 +253,12 @@ public class WebElementUtils {
 
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);  // Scroll to dropdown first
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
-
-            // Find the option by visible text
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
 
-            // Simulate mouse scroll to the option element before clicking
-            scrollToOption(optionElement);  // Scroll the mouse to the option element
-
-            // Click the option
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
@@ -277,17 +272,12 @@ public class WebElementUtils {
 
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);  // Scroll to dropdown first
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
 
-            // Find the option by visible text and position
             String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            // Simulate mouse scroll to the option element before clicking
-            scrollToOption(optionElement);  // Scroll the mouse to the option element
-
-            // Click the option
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
@@ -300,7 +290,7 @@ public class WebElementUtils {
 
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);  // Scroll to dropdown first
+            scrollAndFocus(dropdownElement);
             dropdownElement.click();
 
             String dropdownXpath = toSelectXpath(dropdownLocator);
@@ -308,27 +298,11 @@ public class WebElementUtils {
                     dropdownXpath, visibleText);
 
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            // Simulate mouse scroll to the option element before clicking
-            scrollToOption(optionElement);  // Scroll the mouse to the option element
-
-            // Click the option
+            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
         }
-    }
-
-    public void scrollToOption(WebElement optionElement) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", optionElement);
-    }
-
-
-    public void scrollWithMouseToElement(WebElement element) {
-        Actions actions = new Actions(driver);
-
-        // Scroll down by a specific amount (e.g., 500 pixels)
-        actions.moveToElement(element).moveByOffset(0, 500).perform();
     }
 
     private String toSelectXpath(By locator) {
