@@ -75,7 +75,7 @@ public class TaskManagementSteps {
     }
 
     @And("create a task for a specific user")
-    public void createATaskForASpecificUser(DataTable dataTable) {
+    public void createATaskForASpecificUser(DataTable dataTable) throws InterruptedException {
         landingPage.navigateToTaskManagement();
 
         Map<String, String> taskData = dataTable.asMaps().getFirst();
