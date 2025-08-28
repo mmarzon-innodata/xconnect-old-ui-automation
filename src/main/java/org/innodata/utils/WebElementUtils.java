@@ -261,7 +261,7 @@ public class WebElementUtils {
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
 
             // Simulate mouse scroll to the option element before clicking
-            scrollWithMouseToElement(optionElement);  // Scroll the mouse to the option element
+            scrollToOption(optionElement);  // Scroll the mouse to the option element
 
             // Click the option
             optionElement.click();
@@ -285,7 +285,7 @@ public class WebElementUtils {
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
 
             // Simulate mouse scroll to the option element before clicking
-            scrollWithMouseToElement(optionElement);  // Scroll the mouse to the option element
+            scrollToOption(optionElement);  // Scroll the mouse to the option element
 
             // Click the option
             optionElement.click();
@@ -310,7 +310,7 @@ public class WebElementUtils {
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
 
             // Simulate mouse scroll to the option element before clicking
-            scrollWithMouseToElement(optionElement);  // Scroll the mouse to the option element
+            scrollToOption(optionElement);  // Scroll the mouse to the option element
 
             // Click the option
             optionElement.click();
@@ -318,6 +318,11 @@ public class WebElementUtils {
             throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
         }
     }
+
+    public void scrollToOption(WebElement optionElement) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", optionElement);
+    }
+
 
     public void scrollWithMouseToElement(WebElement element) {
         Actions actions = new Actions(driver);
