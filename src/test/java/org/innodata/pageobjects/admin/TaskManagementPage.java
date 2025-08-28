@@ -100,6 +100,7 @@ public class TaskManagementPage extends BasePage {
         selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
         enterText(taskDescriptionTextArea, taskDescription);
         selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
+        selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
         click(selectFreelancer(freelancerName));
 
         click(createTaskSaveButton);
