@@ -26,5 +26,5 @@ import io.cucumber.testng.CucumberOptions;
         // Combine as needed: "@admin and not @wip"
         tags = "@admin"
 )
-public class TestRunAdminSide extends AbstractTestNGCucumberTests {
+public class TestRunAdminContractManagement extends AbstractTestNGCucumberTests {
 }
