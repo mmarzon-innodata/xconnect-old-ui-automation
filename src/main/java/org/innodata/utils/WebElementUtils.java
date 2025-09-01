@@ -305,24 +305,39 @@ public class WebElementUtils {
         }
     }
 
-    public void selectDropdownByTextWithinLocatorWithoutFocus(By dropdownLocator, String visibleText) {
+    public void selectDropdownByTextWithinLocatorWithScroll(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
-            // Wait for the dropdown to be visible and open it
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            dropdownElement.click();  // Open the dropdown
 
-            // Generate XPath for the option based on visible text
+            // ✅ Scroll down by the dropdown’s Y position before clicking
+            int deltaY = dropdownElement.getRect().y;
+            new Actions(driver)
+                    .scrollByAmount(0, deltaY)
+                    .perform();
+
+            dropdownElement.click();  // Open dropdown
+
+            // Build option XPath
             String dropdownXpath = toSelectXpath(dropdownLocator);
-            String optionXpath = String.format("%s//option[normalize-space(text())='%s']", dropdownXpath, visibleText);
+            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
+                    dropdownXpath, visibleText);
 
-            // Wait for the option to be clickable and click it
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
+
+            // ✅ Scroll to the option’s Y position before clicking
+            int optionY = optionElement.getRect().y;
+            new Actions(driver)
+                    .scrollByAmount(0, optionY)
+                    .perform();
+
             optionElement.click();
         } catch (Exception e) {
-            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s'", visibleText), e);
+            throw new RuntimeException(
+                    String.format("Failed to select dropdown option with text '%s'", visibleText), e
+            );
         }
     }
 

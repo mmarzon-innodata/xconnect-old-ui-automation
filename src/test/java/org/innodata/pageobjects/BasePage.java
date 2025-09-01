@@ -117,8 +117,8 @@ public abstract class BasePage {
         elementUtils.selectDropdownByTextWithinLocator(locator, visibleText);
     }
 
-    protected void selectDropdownByTextWithinLocatorWithoutFocus(By locator, String visibleText) {
-        elementUtils.selectDropdownByTextWithinLocatorWithoutFocus(locator, visibleText);
+    protected void selectDropdownByTextWithinLocatorWithScroll(By locator, String visibleText) {
+        elementUtils.selectDropdownByTextWithinLocatorWithScroll(locator, visibleText);
     }
 
     // File operations - delegated to FileUtils
