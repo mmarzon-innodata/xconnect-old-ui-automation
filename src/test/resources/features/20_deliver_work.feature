@@ -24,8 +24,8 @@ Feature: Deliver Work Feature
       |<taskDescription>|
     Examples:
       |adminEmail|accessRight|projectCode|jobName|taskDescription|freelancerName|
-      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 12|Task - Sample Feature 4|Marvin Marzon|
-      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 12|Task - Sample Feature 5|Marvin Marzon|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 4|Marvin Marzon|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 5|Marvin Marzon|
 
   @start_job
   Scenario Outline: Verify that the user can start an assigned job

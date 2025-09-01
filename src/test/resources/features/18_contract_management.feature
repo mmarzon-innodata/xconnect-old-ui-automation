@@ -134,6 +134,7 @@ Feature: Access Rights for Contract Management Feature
 #    And clicks the "Delete" button of template name '<templateName>'
 #    Then the contract template should be successfully deleted
 #    Examples:
+#    Examples:
 #      |templateName|
 #      |SQA Update  |
 #**/

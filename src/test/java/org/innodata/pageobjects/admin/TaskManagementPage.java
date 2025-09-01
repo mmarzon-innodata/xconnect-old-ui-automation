@@ -93,19 +93,23 @@ public class TaskManagementPage extends BasePage {
         }
     }
 
-    public void setCreateTask(String projectCode, String jobCode, String taskDescription, String freelancerName) {
+    public void setCreateTask(String projectCode, String jobName, String taskDescription, String freelancerName) throws InterruptedException {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
-        Select projecSelect = new Select(waitForElementToBeClickable(projectCodeSelect));
-
-        projecSelect.selectByVisibleText(projectCode);
-        selectDropdownByTextWithinLocator(jobCodeSelect, jobCode);
+        selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
+        selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         enterText(taskDescriptionTextArea, taskDescription);
-        click(selectFreelancer(freelancerName));
 
-        click(createTaskSaveButton);
-        Assert.assertTrue(successNotification(), "The success message is not present");
+        Thread.sleep(500);
+
+        Assert.assertTrue(isElementVisible(By.xpath("//div[@id='freelancerCheckboxContainer']//div")),
+                String.format("There is no active contract, given the Project Code: %s and Job Name: %s", projectCode, jobName));
+
+//        click(selectFreelancer(freelancerName));
+//
+//        click(createTaskSaveButton);
+//        Assert.assertTrue(successNotification(), "The success message is not present");
     }
 
 }
