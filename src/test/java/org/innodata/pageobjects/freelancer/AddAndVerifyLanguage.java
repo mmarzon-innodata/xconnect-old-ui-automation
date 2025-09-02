@@ -63,7 +63,6 @@ public class AddAndVerifyLanguage extends BasePage {
             By languageLocator = By.xpath(String.format("//a[contains(text(), '%s')]", languageText));
             By proficiencyLocator = By.xpath(String.format("//span[contains(@class, " +
                     "'description') and contains(text(), '%s')]", proficiencyText));
-
             waitForElementVisibility(languageLocator);
             waitForElementVisibility(proficiencyLocator);
             return true;

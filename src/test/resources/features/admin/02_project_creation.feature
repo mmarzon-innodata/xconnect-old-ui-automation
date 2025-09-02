@@ -27,7 +27,7 @@ Feature: Project Creation Feature
 
     Examples:
       |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
-      |SQA01      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
+      |SQA05      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
 
     @admin
     Scenario Outline: Verify that the user cannot add duplicate project
@@ -44,7 +44,7 @@ Feature: Project Creation Feature
 
       Examples:
         |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
-        |SQA01      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
+        |SQA05      |Software QA|Testing purposes only|Rhysand|Feyre  |FleetFloot  |Bat Boys     |
 
       @admin
       Scenario Outline: Verify that the user can update the project
@@ -67,9 +67,7 @@ Feature: Project Creation Feature
 
         Examples:
           |projectCode|projectName|projectDescription|projectManager|clientName|deliveryUnit|bUHead|
-          |SQA01      |Software Quality Assurance|Automation Testing|Pochi|FoodPanda  |Urban Corp  |Chichi     |
-
-
+          |SQA05      |Software Quality Assurance|Automation Testing|Pochi|FoodPanda  |Urban Corp  |Chichi     |
 
     @admin
     Scenario Outline: Verify that the user can delete project creation
@@ -81,7 +79,7 @@ Feature: Project Creation Feature
 
       Examples:
         |projectCode|
-        |SQA01      |
+        |SQA05      |
 
 
 

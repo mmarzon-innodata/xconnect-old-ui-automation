@@ -144,7 +144,7 @@ public class ResourcePoolPage extends BasePage {
         if (isExpectedSuccess) {
             Assert.assertTrue(successNotification(), "The success notification is not present");
         } else {
-            Assert.assertFalse(errorNotification(), "The error notification is not present");
+            Assert.assertFalse(errorMessageNotification(), "The error notification is not present");
         }
     }
 

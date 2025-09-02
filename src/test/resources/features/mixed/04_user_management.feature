@@ -12,7 +12,7 @@ Feature: Access Rights for User Management Feature
     Given logged-in user as 'admin'
     When the user has access to the User Management functionality
       |adminEmail|accessRight|
-      |j3d@innodata.com|UserManagement|
+      |i6m@innodata.com|UserManagement|
 
   # Access to User Management Menu
   @admin @user_management
@@ -29,7 +29,7 @@ Feature: Access Rights for User Management Feature
     And the "User Management" menu should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|UserManagement|
+      |i6m@innodata.com|UserManagement|
 
 #  # Approve Functionality (from Task Management)
 #  Scenario: Verify that a user with the "Task Management - Approve" access right can access the "Approve" button
@@ -56,7 +56,7 @@ Feature: Access Rights for User Management Feature
     And the "Add User" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|User-AddUser|
+      |i6m@innodata.com|User-AddUser|
 
   # Update User
   @admin @update_user
@@ -73,7 +73,7 @@ Feature: Access Rights for User Management Feature
     And the "User Management - Update" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|User-Update|
+      |i6m@innodata.com|User-Update|
 
   # Set as Inactive
   @admin @inactive_user
@@ -90,7 +90,7 @@ Feature: Access Rights for User Management Feature
     And the "Set as Inactive" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|User-Set|
+      |i6m@innodata.com|User-Set|
 
   # Upload Photo and e-Signature
   @admin @upload_photo_and_signature
@@ -102,7 +102,7 @@ Feature: Access Rights for User Management Feature
     And the photo and e-signature should be uploaded successfully
     Examples:
       |firstName|lastName|positionTitle|emailAddress|password|userType|photo|
-      |SampleUser|Sample |Test Automation|sample12345@samle.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
+      |SampleUser|Sample |Test Automation|sample123@sample.com|23Six907|admin|pexels-rodolfoclix-1615776.jpg|
 
 #  # Update Added User Details
 #  Scenario: Verify that the user can update the added user details

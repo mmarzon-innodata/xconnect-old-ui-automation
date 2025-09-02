@@ -162,7 +162,7 @@ public class FindWorkPage extends BasePage {
         Assert.assertTrue(isElementVisible(successContractSignMessage), "The success message after confirm button is not present");
     }
 
-    private void assertSignContractFailed() { Assert.assertTrue(errorNotification(), "The failure message is not present"); }
+    private void assertSignContractFailed() { Assert.assertTrue(errorNotifDisplay(), "The failure message is not present"); }
 
     public void verifyJobPresentInApplicationPanel(String jobTitle) {
         Assert.assertTrue(isJobPresentInApplicationPanel(jobTitle),

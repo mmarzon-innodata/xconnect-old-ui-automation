@@ -92,7 +92,7 @@ public class ProjectCreationPage extends BasePage {
 
     public void waitSuccessNotificationNotPresent() { waitForElementInvisibility(successToast); }
 
-    public boolean duplicateErrorMessage(){ return errorNotification(); }
+    public boolean duplicateErrorMessage(){ return errorNotifDisplay(); }
 
     public void searchProject(String code) {
         enterTextJSThenPressEnter(searchBar, code);

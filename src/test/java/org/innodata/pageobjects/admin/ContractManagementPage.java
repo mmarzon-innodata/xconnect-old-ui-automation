@@ -203,7 +203,7 @@ public class ContractManagementPage extends BasePage {
         if (isSuccessExpected) {
             Assert.assertTrue(successNotification(), "The success notification is not present");
         } else {
-            Assert.assertFalse(errorNotification(), "The error notification is not present");
+            Assert.assertFalse(errorNotifDisplay(), "The error notification is not present");
         }
     }
 

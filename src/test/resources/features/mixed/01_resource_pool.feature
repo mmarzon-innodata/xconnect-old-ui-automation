@@ -13,7 +13,7 @@ Feature: Access Rights for Resource Pool Feature
     Given logged-in user as 'admin'
     And the user has access to the Resource Pool functionality
       |adminEmail|accessRight|
-      |j3d@innodata.com|ResourcePool|
+      |i6m@innodata.com|ResourcePool|
 
   @admin @access_resource_pool
   Scenario: Verify that a user with the "Resource Pool" access right can view and access the menu
@@ -29,7 +29,7 @@ Feature: Access Rights for Resource Pool Feature
     Then the "Resource Pool" menu should not be visible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Assessment|
+      |i6m@innodata.com|Assessment|
 
   @admin @access_for_assessment
   Scenario Outline: Verify that a user without "For Assessment" access cannot view or access the functionality
@@ -42,7 +42,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Assessment|TestUser           |Automation        |SQA Tester 08|
+      |i6m@innodata.com|Assessment|TestUser           |Automation        |SQA Tester 08|
 
   @admin @access_for_assessment
   Scenario Outline: Verify that a user with the "For Assessment" access right can access and use the "For Assessment" functionality
@@ -75,7 +75,7 @@ Feature: Access Rights for Resource Pool Feature
       |<freelancerFirstName>|<freelancerLastName>|<jobTitle>|
     Examples:
       |adminEmail|accessRight|freelancerFirstName|freelancerLastName|jobTitle|
-      |j3d@innodata.com|Resource-Hire|TestUser           |Automation        |SQA Tester 08|
+      |i6m@innodata.com|Resource-Hire|TestUser           |Automation        |SQA Tester 08|
 
   @admin @access_decline
   Scenario Outline: Verify that a user with the "Resource Pool - Decline" access right can access and use the "Decline" functionality

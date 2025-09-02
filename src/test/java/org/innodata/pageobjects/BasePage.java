@@ -2,9 +2,7 @@ package org.innodata.pageobjects;
 
 import org.innodata.context.TestContext;
 import org.innodata.utils.*;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 
 import java.util.List;
 
@@ -256,7 +254,17 @@ public abstract class BasePage {
         return elementUtils.successNotification();
     }
 
-    protected boolean errorNotification() {
+    public boolean isElementDisplayed(By locator) {
+        try {
+            return driver.findElement(locator).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+
+
+    protected boolean errorNotifDisplay() {
         return elementUtils.errorNotification();
     }
 
@@ -271,5 +279,11 @@ public abstract class BasePage {
         String xp = "//*[@id='%s']/tr[td[1][normalize-space()='%s']]";
         return By.xpath(String.format(xp, tableBodyId, col1));
     }
+
+    public boolean errorMessageNotification() {
+        return elementUtils.errorNotification();
+    }
+
+
 
 }

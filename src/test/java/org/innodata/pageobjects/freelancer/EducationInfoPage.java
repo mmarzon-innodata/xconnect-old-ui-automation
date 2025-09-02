@@ -160,15 +160,6 @@ public class EducationInfoPage extends BasePage {
         }
     }
 
-    public void errorMessageNotification() {
-        try {
-            waitForElementVisibility(errorToast);
-            Assert.assertTrue(true, "Error toast is visible.");
-        } catch (Exception e) {
-            Assert.fail("Expected error toast was not displayed.");
-        }
-    }
-
     private void customSelect(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "The dropdown locator cannot be null");
         Assert.assertNotNull(visibleText, "The visible text to select cannot be null");

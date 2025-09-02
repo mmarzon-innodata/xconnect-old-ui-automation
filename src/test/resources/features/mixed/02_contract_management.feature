@@ -12,7 +12,7 @@ Feature: Access Rights for Contract Management Feature
     Given logged-in user as 'admin'
     When the user has access to the Contract Management functionality
       |adminEmail|accessRight|
-      |j3d@innodata.com|ContractManagement|
+      |i6m@innodata.com|ContractManagement|
 
   # Access to Contract Management Menu
   @admin @contract_management
@@ -29,7 +29,7 @@ Feature: Access Rights for Contract Management Feature
     Then the "Contract Management" menu should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|ContractManagement|
+      |i6m@innodata.com|ContractManagement|
 
   # Download Contracts
   @admin @download_contracts
@@ -46,7 +46,7 @@ Feature: Access Rights for Contract Management Feature
     And the "Download Contracts" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Download|
+      |i6m@innodata.com|Contract-Download|
 
   # Export Excel
   @admin @export_excel
@@ -63,7 +63,7 @@ Feature: Access Rights for Contract Management Feature
     Then the "Export Excel" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Export|
+      |i6m@innodata.com|Contract-Export|
 
 
   # Amend Contracts
@@ -81,7 +81,7 @@ Feature: Access Rights for Contract Management Feature
     And the "Amend" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Amend|
+      |i6m@innodata.com|Contract-Amend|
 
   # New Template
   @admin @new_template
@@ -98,7 +98,7 @@ Feature: Access Rights for Contract Management Feature
     And the "New Template" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-New|
+      |i6m@innodata.com|Contract-New|
 
   # Update Contracts
   @admin @update_template
@@ -122,7 +122,7 @@ Feature: Access Rights for Contract Management Feature
     And the "Contract Template - Update" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Update|
+      |i6m@innodata.com|Contract-Update|
 
   # Delete Contracts
   @admin @delete_template
@@ -143,4 +143,4 @@ Feature: Access Rights for Contract Management Feature
     And the "Contract Template - Delete" button should not be visible or accessible
     Examples:
       |adminEmail|accessRight|
-      |j3d@innodata.com|Contract-Delete|
+      |i6m@innodata.com|Contract-Delete|

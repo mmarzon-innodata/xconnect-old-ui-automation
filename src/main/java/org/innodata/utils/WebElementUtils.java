@@ -9,7 +9,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.time.Duration;
-import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -26,7 +25,7 @@ public class WebElementUtils {
     }
 
     // Scroll and Focus
-    void scrollAndFocus(WebElement element) {
+    private void scrollAndFocus(WebElement element) {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
     }
@@ -54,19 +53,6 @@ public class WebElementUtils {
                 () -> wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator)),
                 "Failed to wait for elements visibility: " + locator
         );
-    }
-
-    public List<WebElement> findVisibleElements(By locator) {
-        Assert.assertNotNull(locator, "Locator cannot be null");
-        try {
-            return wait.until(driver -> {
-                List<WebElement> elements = driver.findElements(locator);
-                return elements.stream().allMatch(WebElement::isDisplayed) ? elements : null;
-            });
-        } catch (TimeoutException e) {
-            // Return empty list if nothing was found
-            return Collections.emptyList();
-        }
     }
 
     public void waitUntilElementNotVisible(By locator) {
@@ -159,11 +145,11 @@ public class WebElementUtils {
         Assert.assertNotNull(locator, "Locator cannot be null");
 
         try {
-            WebElement element = driver.findElement(locator); // No visibility/clickable wait
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+            WebElement element = waitForElementToBeClickable(locator);
+            scrollAndFocus(element);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         } catch (Exception e) {
-            throw new RuntimeException("JavaScript click failed for locator: " + locator, e);
+            throw new RuntimeException("JavaScript click failed: " + locator, e);
         }
     }
 
@@ -176,7 +162,8 @@ public class WebElementUtils {
             WebElement element = waitForElementVisibility(locator);
 
             // Scroll and focus the element using JavaScript
-            scrollAndFocus(element);
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block: 'center'}); arguments[0].focus();", element);
 
             // Optional: click if needed (only after focus)
             element.click();
@@ -195,14 +182,13 @@ public class WebElementUtils {
         }
     }
 
+
     public void enterTextSimple(By locator, String text) {
         Assert.assertNotNull(locator, "Locator cannot be null");
         Assert.assertNotNull(text, "Text cannot be null");
 
         try {
             WebElement element = waitForElementVisibility(locator);
-
-            scrollAndFocus(element);
             element.click(); // Step 1: Click the element
 
             Actions actions = new Actions(driver); // make sure 'driver' is accessible
@@ -215,33 +201,6 @@ public class WebElementUtils {
         }
     }
 
-    public void enterTextJSThenPressEnter(By locator, String text) {
-        Assert.assertNotNull(locator, "Locator cannot be null");
-        Assert.assertNotNull(text, "Text cannot be null");
-
-        try {
-            WebElement element = waitForElementVisibility(locator);
-            scrollAndFocus(element);
-
-            // Set value using JavaScript
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].value = '';" +
-                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
-                            "arguments[0].value = arguments[1];" +
-                            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
-                            "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
-                    element, text
-            );
-
-            // Then press Enter using Actions
-            Actions actions = new Actions(driver);
-            actions.moveToElement(element).click().sendKeys(Keys.ENTER).perform();
-
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to JS enter text and press ENTER: " + locator, e);
-        }
-    }
-
     // Dropdown methods
     public void selectDropdownByVisibleText(By dropdownLocator, String visibleText) {
         Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
@@ -249,74 +208,12 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);
             dropdownElement.click();
-            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[1]", visibleText);
+            String optionXpath = String.format("//option[normalize-space(text())='%s']", visibleText);
             WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            scrollAndFocus(optionElement);
             optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException("Failed to select dropdown option: " + visibleText, e);
-        }
-    }
-
-    public void selectDropdownByVisibleTextWithPostfix(By dropdownLocator, String visibleText, int postFix) {
-        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
-        Assert.assertNotNull(visibleText, "Visible text cannot be null");
-        Assert.assertTrue(postFix > 0, "Postfix (index) must be greater than 0");
-
-        try {
-            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);
-            dropdownElement.click();
-
-            String optionXpath = String.format("(//option[normalize-space(text())='%s'])[%d]", visibleText, postFix);
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            scrollAndFocus(optionElement);
-            optionElement.click();
-        } catch (Exception e) {
-            throw new RuntimeException(String.format("Failed to select dropdown option: '%s' at position %d", visibleText, postFix), e);
-        }
-    }
-
-    public void selectDropdownByTextWithinLocator(By dropdownLocator, String visibleText) {
-        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
-        Assert.assertNotNull(visibleText, "Visible text cannot be null");
-
-        try {
-            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            scrollAndFocus(dropdownElement);
-            dropdownElement.click();
-
-            String dropdownXpath = toSelectXpath(dropdownLocator);
-            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
-                    dropdownXpath, visibleText);
-
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-            scrollAndFocus(optionElement);
-            optionElement.click();
-        } catch (Exception e) {
-            throw new RuntimeException(String.format("Failed to select dropdown option with text '%s' and", visibleText), e);
-        }
-    }
-
-    private String toSelectXpath(By locator) {
-        String locatorStr = locator.toString();
-
-        if (locatorStr.startsWith("By.id: ")) {
-            String id = locatorStr.replace("By.id: ", "").trim();
-            return String.format("//select[@id='%s']", id);
-
-        } else if (locatorStr.startsWith("By.cssSelector: #")) {
-            String id = locatorStr.replace("By.cssSelector: #", "").trim();
-            return String.format("//select[@id='%s']", id);
-
-        } else if (locatorStr.startsWith("By.xpath: ")) {
-            return locatorStr.replace("By.xpath: ", "").trim();
-
-        } else {
-            throw new IllegalArgumentException("Unsupported locator type for XPath conversion: " + locatorStr);
         }
     }
 
@@ -326,17 +223,14 @@ public class WebElementUtils {
         
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
-            
-            scrollAndFocus(dropdownElement);
             Select dropdown = new Select(dropdownElement);
-
             dropdown.selectByVisibleText(visibleText);
         } catch (Exception e) {
             throw new RuntimeException("Failed to select native dropdown option: " + visibleText, e);
         }
     }
 
-    // General checks for success notification
+    // Utility methods
     public boolean successNotification() {
         By successToast = By.cssSelector(".toast-success");
         try {
@@ -356,6 +250,7 @@ public class WebElementUtils {
             return false;
         }
     }
+
 
     // Error handling helper
     private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
