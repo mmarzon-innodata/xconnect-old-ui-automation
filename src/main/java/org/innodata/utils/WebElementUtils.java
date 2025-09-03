@@ -311,34 +311,26 @@ public class WebElementUtils {
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
 
-            // ✅ Scroll down by the dropdown’s Y position before clicking
+            // Scroll into view before interacting
             int deltaY = dropdownElement.getRect().y;
             new Actions(driver)
                     .scrollByAmount(0, deltaY)
                     .perform();
 
-            dropdownElement.click();  // Open dropdown
+            // Use Select class for native <select>
+            Select select = new Select(dropdownElement);
+            select.selectByVisibleText(visibleText);
 
-            // Build option XPath
-            String dropdownXpath = toSelectXpath(dropdownLocator);
-            String optionXpath = String.format("%s//option[normalize-space(text())='%s']",
-                    dropdownXpath, visibleText);
+            // (Optional) Press TAB to trigger change + move focus
+            dropdownElement.sendKeys(Keys.TAB);
 
-            WebElement optionElement = waitForElementToBeClickable(By.xpath(optionXpath));
-
-            // ✅ Scroll to the option’s Y position before clicking
-            int optionY = optionElement.getRect().y;
-            new Actions(driver)
-                    .scrollByAmount(0, optionY)
-                    .perform();
-
-            optionElement.click();
         } catch (Exception e) {
             throw new RuntimeException(
                     String.format("Failed to select dropdown option with text '%s'", visibleText), e
             );
         }
     }
+
 
     private String toSelectXpath(By locator) {
         String locatorStr = locator.toString();
