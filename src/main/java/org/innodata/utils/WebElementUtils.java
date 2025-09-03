@@ -159,11 +159,10 @@ public class WebElementUtils {
         Assert.assertNotNull(locator, "Locator cannot be null");
         try {
             WebElement element = new WebDriverWait(driver, Duration.ofSeconds(10))
-                    .until(ExpectedConditions.elementToBeClickable(locator));
+                    .until(ExpectedConditions.presenceOfElementLocated(locator));
             ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         } catch (StaleElementReferenceException e) {
-            // retry once if stale
             WebElement element = driver.findElement(locator);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         } catch (Exception e) {
