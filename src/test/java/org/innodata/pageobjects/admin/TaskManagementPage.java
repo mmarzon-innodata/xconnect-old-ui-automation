@@ -98,19 +98,20 @@ public class TaskManagementPage extends BasePage {
         click(createTaskButton);
 
         selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
-        Thread.sleep(500);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         enterText(taskDescriptionTextArea, taskDescription);
 
+        selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
+        selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         Thread.sleep(500);
 
         Assert.assertTrue(isElementVisible(By.xpath("//div[@id='freelancerCheckboxContainer']//div")),
                 String.format("There is no active contract, given the Project Code: %s and Job Name: %s", projectCode, jobName));
 
-//        click(selectFreelancer(freelancerName));
-//
-//        click(createTaskSaveButton);
-//        Assert.assertTrue(successNotification(), "The success message is not present");
+        click(selectFreelancer(freelancerName));
+
+        click(createTaskSaveButton);
+        Assert.assertTrue(successNotification(), "The success message is not present");
     }
 
 }
