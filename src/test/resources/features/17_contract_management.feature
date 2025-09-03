@@ -62,7 +62,7 @@ Feature: Contract Management Feature
     Examples:
       | projectCode | jobName       |
       | SQA TEST 03 | SQA Tester 12 |
-      | SQA TEST 03 | SQA Tester 10 |
+      | SQA TEST 03 | SQA Tester 16 |
 
   # Contract History
   @admin @contract_history @smoke
@@ -157,4 +157,4 @@ Feature: Contract Management Feature
       | <dateFrom> | <dateTo> |
     Examples:
       | dateFrom | dateTo |
-      | 08/01/2025 | 08/30/2025 |
+      | 09/01/2025 | 09/30/2025 |
