@@ -117,10 +117,6 @@ public abstract class BasePage {
         elementUtils.selectDropdownByTextWithinLocator(locator, visibleText);
     }
 
-    protected void selectDropdownByTextWithinLocatorWithoutFocus(By locator, String visibleText) {
-        elementUtils.selectDropdownByTextWithinLocatorWithoutFocus(locator, visibleText);
-    }
-
     // File operations - delegated to FileUtils
     protected void uploadFiles(By locator, List<String> relativePathsInTarget) {
         fileUtils.uploadFiles(locator, relativePathsInTarget);
