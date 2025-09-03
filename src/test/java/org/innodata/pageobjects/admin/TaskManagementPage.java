@@ -97,12 +97,12 @@ public class TaskManagementPage extends BasePage {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
-        selectDropdownByTextWithinLocator(projectCodeSelect, projectCode);
+        Select jobSelect = new Select(waitForElementToBeClickable(projectCodeSelect));
+        jobSelect.selectByVisibleText(projectCode);
+
         selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         enterText(taskDescriptionTextArea, taskDescription);
 
-        selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
-        selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         Thread.sleep(500);
 
         Assert.assertTrue(isElementVisible(By.xpath("//div[@id='freelancerCheckboxContainer']//div")),
