@@ -24,8 +24,8 @@ Feature: Deliver Work Feature
       |<taskDescription>|
     Examples:
       |adminEmail|accessRight|projectCode|jobName|taskDescription|freelancerName|
-      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 8|Marvin Marzon|
-      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 9|Marvin Marzon|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 10|Marvin Marzon|
+      |j3d@innodata.com|TaskManagement|SQA TEST 03|SQA Tester 16|Task - Sample Feature 11|Marvin Marzon|
 
   @start_job
   Scenario Outline: Verify that the user can start an assigned job
@@ -35,7 +35,7 @@ Feature: Deliver Work Feature
 
     Examples:
       |taskDescription|
-      |Task - Sample Feature 4|
+      |Task - Sample Feature 10|
 
   @start_job_status
   Scenario Outline: Verify that clicking "Start" updates the job status to "On-Going"
@@ -44,7 +44,7 @@ Feature: Deliver Work Feature
     Then the task status should be updated to '<taskStatus>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature 8|On-going|
+      |Task - Sample Feature 10|On-going|
 
 #/** NOT APPLICABLE AND NOT IMPLEMENTED
 #  @complete_job_validation
@@ -70,7 +70,7 @@ Feature: Deliver Work Feature
     Then the active task should be updated to '<taskStatus>' for the task '<taskDescription>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature 8|Pending|
+      |Task - Sample Feature 10|Pending|
 
   @resume_pending_job
   Scenario Outline: Verify that the user can resume a pending job
@@ -79,7 +79,7 @@ Feature: Deliver Work Feature
     Then the job status should revert to '<taskStatus>'
     Examples:
       |taskDescription|taskStatus|
-      |Task - Sample Feature 8|On-going|
+      |Task - Sample Feature 10|On-going|
 
   @hold_job
   Scenario Outline: Verify that the user can set a job as hold
@@ -90,7 +90,7 @@ Feature: Deliver Work Feature
     And the task '<taskDescription>' should appear in the "Hold" tab
     Examples:
       |taskDescription|remarks|
-      |Task - Sample Feature 8|this is a tests remarks|
+      |Task - Sample Feature 10|this is a tests remarks|
 
   @hold_job_remarks
   Scenario Outline: Verify that the hold job displays the entered remarks
@@ -98,7 +98,7 @@ Feature: Deliver Work Feature
     Then the task '<taskDescription>' should include the value '<remarks>' from the "remarks" field
     Examples:
       |taskDescription|remarks|
-      |Task - Sample Feature 8|this is a tests remarks|
+      |Task - Sample Feature 10|this is a tests remarks|
 
   @complete_job
   Scenario Outline: Verify that the user can complete a job with all required fields filled
@@ -108,7 +108,7 @@ Feature: Deliver Work Feature
     And the task '<taskDescription>' should appear in the "Completed" tab
     Examples:
       |taskDescription|remarks|
-      |Task - Sample Feature 9|this is a tests remarks|
+      |Task - Sample Feature 11|this is a tests remarks|
 
   @completed_jobs
   Scenario Outline: Verify that the Completed tab contains all completed jobs
@@ -116,7 +116,7 @@ Feature: Deliver Work Feature
     Then the tab should list all task '<taskDescription>' marked as completed
     Examples:
       |taskDescription|
-      |Task - Sample Feature 9|
+      |Task - Sample Feature 11|
 
 #/** NOT APPLICABLE IN TEST AUTOMATION
 #  @timesheet_template
