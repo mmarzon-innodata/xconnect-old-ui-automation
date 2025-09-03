@@ -2,6 +2,7 @@ package org.innodata.utils;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Select;
@@ -304,35 +305,61 @@ public class WebElementUtils {
         }
     }
 
-    public void selectCustomDropdownOption(By optionLocator, String visibleText) {
-        Assert.assertNotNull(optionLocator, "Option locator cannot be null");
+    public void selectByTypingThenClick(By selectLocator, String visibleText) {
+        Assert.assertNotNull(selectLocator, "Select locator cannot be null");
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
-            // Find the option by text inside the custom dropdown
-            By optionBy = By.xpath(String.format(
-                    "%s//*[normalize-space(text())='%s']",
-                    optionLocator.toString().replace("By.xpath: ", ""),
-                    visibleText
-            ));
-            WebElement optionElement = waitForElementVisibility(optionBy);
+            WebElement selectEl = waitForElementVisibility(selectLocator);
 
-            // ✅ Scroll the option into view (like the scrollbar in your screenshot)
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", optionElement);
+            // 1) Focus/open the dropdown
+            new Actions(driver).moveToElement(selectEl).click().perform();
 
-            // Pause so you can see the scroll happening
-            Thread.sleep(1000);
+            // 2) Type the whole text to jump to it (native type-ahead)
+            //    (Sending as one string keeps it within the browser's typeahead timeout)
+            selectEl.sendKeys(visibleText);
 
-            // ✅ Click the option
-            optionElement.click();
+            // tiny pause so the highlight moves (kept small to avoid slowing tests)
+            Thread.sleep(150);
+
+            // 3) Locate the exact option
+            String selectXpath = toSelectXpath(selectLocator);
+            By optionBy = By.xpath(String.format("%s//option[normalize-space(text())='%s']",
+                    selectXpath, visibleText));
+
+            // Ensure the option exists in DOM
+            WebElement optionEl = new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.presenceOfElementLocated(optionBy));
+
+            // Try a normal click first (often flaky on Chrome)
+            try {
+                optionEl.click();
+            } catch (ElementNotInteractableException | MoveTargetOutOfBoundsException ignored) {
+                // Fallback: select via JS and dispatch events so app JS reacts
+                JavascriptExecutor js = (JavascriptExecutor) driver;
+                js.executeScript(
+                        "var opt=arguments[0], sel=opt.parentElement;" +
+                                "opt.selected=true;" +
+                                "sel.dispatchEvent(new Event('input',{bubbles:true}));" +
+                                "sel.dispatchEvent(new Event('change',{bubbles:true}));",
+                        optionEl
+                );
+            }
+
+            // Verify it’s selected; if not, final fallback to Selenium Select API
+            if (!optionEl.isSelected()) {
+                new Select(selectEl).selectByVisibleText(visibleText);
+            }
+
+            // Optional: TAB out to trigger any blur/next-field logic
+            selectEl.sendKeys(Keys.TAB);
 
         } catch (Exception e) {
             throw new RuntimeException(
-                    String.format("Failed to select custom dropdown option with text '%s'", visibleText), e
+                    String.format("Failed to select dropdown option with text '%s'", visibleText), e
             );
         }
     }
-
 
     private String toSelectXpath(By locator) {
         String locatorStr = locator.toString();
