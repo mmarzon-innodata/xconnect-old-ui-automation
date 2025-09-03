@@ -7,7 +7,7 @@ public class LandingSteps {
     private final LandingPage landingPage;
 
     public LandingSteps(){
-        landingPage = new LandingPage();
+        this.landingPage = new LandingPage();
     }
 
     @Given("I am in the freelancer landing page")

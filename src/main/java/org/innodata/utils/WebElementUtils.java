@@ -397,18 +397,6 @@ public class WebElementUtils {
         }
     }
 
-
-    // General checks for error notification
-    public boolean errorNotification() {
-        try {
-            By errorToast = By.cssSelector(".toast-error, .alert-danger");
-            waitForElementVisibility(errorToast); // timeout: 5 sec
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
     // Error handling helper
     private <T> T handleWait(Supplier<T> waitAction, String errorMessage) {
         try {
