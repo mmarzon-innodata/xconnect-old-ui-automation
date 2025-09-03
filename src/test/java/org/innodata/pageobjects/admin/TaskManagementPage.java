@@ -97,7 +97,7 @@ public class TaskManagementPage extends BasePage {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
-        selectDropdownByTextWithinLocatorWithScroll(projectCodeSelect, projectCode);
+        selectCustomDropdownOption(projectCodeSelect, projectCode);
         waitForElementVisibility(By.xpath("//select[@id='jobSelect' and @name='JobId']//option[contains(text(), 'Select Job')]"));
         selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
         enterText(taskDescriptionTextArea, taskDescription);

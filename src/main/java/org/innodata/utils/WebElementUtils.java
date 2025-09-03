@@ -304,30 +304,35 @@ public class WebElementUtils {
         }
     }
 
-    public void selectDropdownByTextWithinLocatorWithScroll(By dropdownLocator, String visibleText) {
-        Assert.assertNotNull(dropdownLocator, "Dropdown locator cannot be null");
+    public void selectCustomDropdownOption(By optionLocator, String visibleText) {
+        Assert.assertNotNull(optionLocator, "Option locator cannot be null");
         Assert.assertNotNull(visibleText, "Visible text cannot be null");
 
         try {
-            WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
+            // Find the option by text inside the custom dropdown
+            By optionBy = By.xpath(String.format(
+                    "%s//*[normalize-space(text())='%s']",
+                    optionLocator.toString().replace("By.xpath: ", ""),
+                    visibleText
+            ));
+            WebElement optionElement = waitForElementVisibility(optionBy);
 
-            // ✅ Scroll the dropdown into view (inside modal or page)
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", dropdownElement);
-            Thread.sleep(1000); // pause for visual confirmation
+            // ✅ Scroll the option into view (like the scrollbar in your screenshot)
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", optionElement);
 
-            // ✅ Use Select class for native <select>
-            Select select = new Select(dropdownElement);
-            select.selectByVisibleText(visibleText);
+            // Pause so you can see the scroll happening
+            Thread.sleep(1000);
 
-            // (Optional) Press TAB to trigger change + move focus
-            dropdownElement.sendKeys(Keys.TAB);
+            // ✅ Click the option
+            optionElement.click();
 
         } catch (Exception e) {
             throw new RuntimeException(
-                    String.format("Failed to select dropdown option with text '%s'", visibleText), e
+                    String.format("Failed to select custom dropdown option with text '%s'", visibleText), e
             );
         }
     }
+
 
     private String toSelectXpath(By locator) {
         String locatorStr = locator.toString();
