@@ -99,7 +99,7 @@ public class TaskManagementPage extends BasePage {
 
         selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
-        enterTextSimple(taskDescriptionTextArea, taskDescription);
+        enterTextByPasting(taskDescriptionTextArea, taskDescription);
 
         Assert.assertTrue(isElementVisible(By.xpath("//div[@id='freelancerCheckboxContainer']//div")),
                 String.format("There is no active contract, given the Project Code: %s and Job Name: %s", projectCode, jobName));
