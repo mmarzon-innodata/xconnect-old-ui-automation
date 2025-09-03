@@ -311,13 +311,11 @@ public class WebElementUtils {
         try {
             WebElement dropdownElement = waitForElementVisibility(dropdownLocator);
 
-            // Scroll into view before interacting
-            int deltaY = dropdownElement.getRect().y;
-            new Actions(driver)
-                    .scrollByAmount(0, deltaY)
-                    .perform();
+            // ✅ Scroll the dropdown into view (inside modal or page)
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", dropdownElement);
+            Thread.sleep(1000); // pause for visual confirmation
 
-            // Use Select class for native <select>
+            // ✅ Use Select class for native <select>
             Select select = new Select(dropdownElement);
             select.selectByVisibleText(visibleText);
 
@@ -330,7 +328,6 @@ public class WebElementUtils {
             );
         }
     }
-
 
     private String toSelectXpath(By locator) {
         String locatorStr = locator.toString();
