@@ -47,7 +47,11 @@ public class JcodecRecorder {
 
         // Initialize screen capture components
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        Rectangle captureSize = new Rectangle(0, 0, screenSize.width, screenSize.height);
+        int captureWidth = (screenSize.width % 2 == 0) ? screenSize.width : screenSize.width - 1;
+        int captureHeight = (screenSize.height % 2 == 0) ? screenSize.height : screenSize.height - 1;
+
+        Rectangle captureSize = new Rectangle(0, 0, captureWidth, captureHeight);
+
         Robot robot = new Robot();
 
         isRecording.set(true);
