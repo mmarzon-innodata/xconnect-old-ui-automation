@@ -74,7 +74,7 @@ Feature: Contract Management Feature
       | <dateFrom> | <dateTo> |
     Examples:
       | dateFrom | dateTo |
-      | 08/01/2025     | 08/30/2025   |
+      | 09/01/2025     | 09/30/2025   |
 
 
   # Expiring Contracts
