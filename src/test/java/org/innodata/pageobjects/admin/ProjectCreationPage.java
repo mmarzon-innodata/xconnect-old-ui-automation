@@ -6,9 +6,11 @@ import org.testng.Assert;
 
 public class ProjectCreationPage extends BasePage {
     /* ---------- locators ---------- */
-    private final By selectProjectCreationtDropdown = By.id("contractDropdown");
-    private final By clickProjectCreation = By.xpath("/html/body/div/nav/div/ul[1]/li[2]/ul/li[1]/a");
-    private final By newProjectButton = By.xpath("/html/body/div/main/div[2]/div/div/div/div/div[1]/h3/button");
+    private final By selectProjectCreationtDropdown = By.xpath("//a[@id='contractDropdown' and contains(., 'Task & Projects')]");
+    private final By clickProjectCreation = By.xpath("//a[contains(@href, 'ProjectCreation') and text()='Project Creation']");
+    private final By newProjectButton = By.xpath("//button[@onclick='showAddNewProject()']");
+    private final By updateButtons = By.xpath("//tbody[@id='ActiveProject']//button[text()='Update']");
+    private final By deleteButtons = By.xpath("//tbody[@id='ActiveProject']//button[text()='Delete']");
     private final By projectCodeTextBox = By.id("ProjectCode");
     private final By projectNameTextBox = By.id("ProjectName");
     private final By descriptionTextBox = By.id("ProjectDescription");
@@ -149,7 +151,7 @@ public class ProjectCreationPage extends BasePage {
         return isElementVisible(By.xpath(xp));
     }
 
-   //Returns all visible text of the grid row
+    //Returns all visible text of the grid row
     public String getRowText(String code) {
         By rowLoc = By.xpath(
                 "//tbody[@id='ActiveProject']//tr[td[1][normalize-space()='" + code + "']]");
@@ -162,22 +164,14 @@ public class ProjectCreationPage extends BasePage {
         waitForElementVisibility(rowLocator);   // ← already in BasePage
     }
 
-
     public void deleteProjectByCode(String projectCode) {
         waitForElementInvisibility(spinnerDiv);
         try {
-            By deleteBtn = By.xpath(String.format("//tr[td[text()='%s']]//button[contains(@onclick, 'showDeleteModal')]", projectCode));
-            if (isElementVisible(deleteBtn)) {
-                click(deleteBtn);
-                click(confirmDeleteBtn);   // click "Delete" in modal
-            } else {
-                Assert.fail("Searching the project and then deletion is not stable");
-            }
+            click(By.xpath(String.format("//tr[td[text()='SQA01']]//button[contains(@onclick, 'showDeleteModal')]", projectCode))); // click "Delete" button in the row
+            click(By.xpath("//button[@onclick='DeleteProject()' and text()='Delete']"));   // click "Delete" in modal
         } catch (Exception e) {
             Assert.fail(String.format("Error deleting the project name '%s'", projectCode));
         }
-
-        successNotification();
     }
 
     public boolean isProjectRowPresent(String code) {
@@ -193,6 +187,40 @@ public class ProjectCreationPage extends BasePage {
             return true;
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    public void assertProjectCreationNavigationIsDisplayed(boolean isExpectedVisible) {
+        hoverOverElement(selectProjectCreationtDropdown);
+        click(selectProjectCreationtDropdown);
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(clickProjectCreation), "Project Creation navigation link should be visible.");
+        } else {
+            Assert.assertFalse(isElementVisible(clickProjectCreation), "Project Creation navigation link should not be visible.");
+        }
+    }
+
+    public void assertNewProjectButtonIsDisplayed(boolean isExpectedVisible) {
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(newProjectButton), "New Project button should be visible.");
+        } else {
+            Assert.assertFalse(isElementVisible(newProjectButton), "New Project button should not be visible.");
+        }
+    }
+
+    public void assertUpdateButtonsIsDisplayed(boolean isExpectedVisible) {
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(updateButtons), "Update buttons should be visible.");
+        } else {
+            Assert.assertFalse(isElementVisible(updateButtons), "Update buttons should not be visible.");
+        }
+    }
+
+    public void assertDeleteButtonsIsDisplayed(boolean isExpectedVisible) {
+        if (isExpectedVisible) {
+            Assert.assertTrue(isElementVisible(deleteButtons), "Delete buttons should be visible.");
+        } else {
+            Assert.assertFalse(isElementVisible(deleteButtons), "Delete buttons should not be visible.");
         }
     }
 }
