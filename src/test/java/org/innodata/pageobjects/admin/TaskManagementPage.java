@@ -97,12 +97,9 @@ public class TaskManagementPage extends BasePage {
         hoverOverElement(createTaskButton);
         click(createTaskButton);
 
-        selectByTypingThenClick(projectCodeSelect, projectCode);
-        waitForElementVisibility(By.xpath("//select[@id='jobSelect' and @name='JobId']//option[contains(text(), 'Select Job')]"));
+        selectNativeDropdownByVisibleText(projectCodeSelect, projectCode);
         selectDropdownByTextWithinLocator(jobCodeSelect, jobName);
-        enterText(taskDescriptionTextArea, taskDescription);
-
-        Thread.sleep(1000);
+        enterTextSimple(taskDescriptionTextArea, taskDescription);
 
         Assert.assertTrue(isElementVisible(By.xpath("//div[@id='freelancerCheckboxContainer']//div")),
                 String.format("There is no active contract, given the Project Code: %s and Job Name: %s", projectCode, jobName));
