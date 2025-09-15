@@ -16,7 +16,7 @@ A Selenium WebDriver test automation framework using Java, TestNG, Cucumber, and
 [//]: # (3. For BrowserStack: Set environment variables or update config with credentials)
 
 ### Test Data Management
-Before executing scenarios, it is important to validate and prepare the **test data** and checkout **[test data matrix documentation](docs/test-execution-commands.md)**.  
+Before executing scenarios, it is important to validate and prepare the **test data** and checkout **[test data matrix documentation](docs/test-data-matrix.md)**.  
 This ensures reliable test execution and avoids failures due to missing or invalid data.
 
 #### Sources of Test Data
