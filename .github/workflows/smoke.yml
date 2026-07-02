@@ -1,0 +1,67 @@
+name: Smoke
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [develop]
+
+concurrency:
+  group: smoke-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  DOWNLOAD_PATH: /tmp/downloads
+
+jobs:
+  smoke:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Create download directory
+        run: mkdir -p $DOWNLOAD_PATH
+
+      - name: Run smoke tests
+        env:
+          PHPSESSID: ${{ secrets.PHPSESSID }}
+          ADMIN_PHPSESSID: ${{ secrets.ADMIN_PHPSESSID }}
+        run: mvn test -DsuiteXmlFile="testng-handroll-grid-smoke-testing.xml" -Dheadless=true -Dbrowser=chrome
+
+      - name: Generate Allure report
+        if: always()
+        run: mvn allure:report
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-smoke
+          path: target/site/allure-maven-plugin/
+          retention-days: 14
+
+      - name: Upload surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-smoke
+          path: target/surefire-reports/
+          retention-days: 14
+
+      - name: Publish test results
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Smoke Results
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+          fail-on-error: false
